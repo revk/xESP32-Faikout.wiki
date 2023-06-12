@@ -9,3 +9,4 @@ The code should work were a `BRP069B41`, `BRP069C41`, or similar WiFi modules wo
 |FTXS12LVJU|||
 |FTXS09LVJU|||
 |CTXS07LVJU|||
+|CTXS09HVJU|||
