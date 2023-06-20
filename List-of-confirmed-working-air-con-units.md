@@ -12,6 +12,6 @@ Mostly models will be `S21` unless otherwise specified. Please do add more detai
 |FTXS09LVJU|||
 |FTXS24LVJU|||
 |CTXS07LVJU|||
-|CTXS09HVJU|||
+|CTXS09HVJU|Wall mount|S21 connector present, lead not pre-installed|
 |ADEA71A2VEB|Sky Air, Ducted|Needs cable, uses X35A (power supply) and X50A (communication) ports|
 |FTXM20R2V1B|[Perfera wall-mounted](https://www.daikin.co.uk/en_gb/residential/products-and-advice/product-categories/air-conditioners/perfera-wall-mounted.html)|Has S21 socket but not tested yet|
