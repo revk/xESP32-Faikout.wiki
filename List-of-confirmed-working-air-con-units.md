@@ -15,3 +15,4 @@ Mostly models will be `S21` unless otherwise specified. Please do add more detai
 |CTXS09HVJU|Wall mount|S21 connector present, lead not pre-installed|
 |ADEA71A2VEB|Sky Air, Ducted|Needs cable, uses X35A (power supply) and X50A (communication) ports|
 |FTXM20R2V1B|[Perfera wall-mounted](https://www.daikin.co.uk/en_gb/residential/products-and-advice/product-categories/air-conditioners/perfera-wall-mounted.html)|Working with S21 socket - see [#49](https://github.com/revk/ESP32-Faikin/discussions/49)|
+|FTXM20D5V1B|[Sensira wall-mounted]|Tested with [ESP8266 port](https://github.com/Sonic-Amiga/ESP8266-Faikin)|
