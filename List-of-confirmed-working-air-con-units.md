@@ -16,3 +16,5 @@ Mostly models will be `S21` unless otherwise specified. Please do add more detai
 |ADEA71A2VEB|Sky Air, Ducted|Needs cable, uses X35A (power supply) and X50A (communication) ports|
 |FTXM20R2V1B|[Perfera wall-mounted](https://www.daikin.co.uk/en_gb/residential/products-and-advice/product-categories/air-conditioners/perfera-wall-mounted.html)|Working with S21 socket - see [#49](https://github.com/revk/ESP32-Faikin/discussions/49)|
 |FTXF20D5V1B|Sensira wall-mounted|Working with [ESP8266 port](https://github.com/Sonic-Amiga/ESP8266-Faikin)|
+|FTXF35D5V1B| Sensira wall-mounted | |
+|FTXF42D5V1B| Sensira wall-mounted | |
