@@ -18,3 +18,6 @@ Mostly models will be `S21` unless otherwise specified. Please do add more detai
 |FTXF20D5V1B|Sensira wall-mounted|Working with [ESP8266 port](https://github.com/Sonic-Amiga/ESP8266-Faikin)|
 |FTXF35D5V1B| Sensira wall-mounted | |
 |FTXF42D5V1B| Sensira wall-mounted | |
+|FVXG25K2V1B| Nexura Series Floor Standing Unit | S21, No radiant heating control (as with official controller) |
+|FVXG35K2V1B| Nexura Series Floor Standing Unit | S21, No radiant heating control (as with official controller) |
+|FDXS50CVMB| Slim Concealed Ceiling Unit | S21, Older unit (2008) |
