@@ -4,6 +4,20 @@ The code should work were a `BRP069B41`, `BRP069C41`, or similar WiFi modules wo
 
 Mostly models will be `S21` unless otherwise specified. Please do add more detail if you can, or ask in a discussion.
 
+# Connector
+
+The connection to the Faikin module is S21, which will usually have 4 or 5 wires.
+
+|Pin|Meaning|
+|---|-------|
+|1|5V - not always connected|
+|2|Tx from aircon - 5V logic|
+|3|Rx to aircon - 5V logic but most models accept 3.3V|
+|4|12V, or 14V, or some such - used to power Faikin|
+|5|GND|
+
+# Known working models
+
 |Model|Description|Notes|
 |-----|-----------|-----|
 |FTXJ25MV1BS|Wall mount|Fits inside the case, lead seems to be pre-installed|
