@@ -21,4 +21,4 @@ Mostly models will be `S21` unless otherwise specified. Please do add more detai
 |FVXG25K2V1B| Nexura Series Floor Standing Unit | S21, No radiant heating control (as with official controller) |
 |FVXG35K2V1B| Nexura Series Floor Standing Unit | S21, No radiant heating control (as with official controller) |
 |FDXS50CVMB| Slim Concealed Ceiling Unit | S21, Older unit (2008) |
-|FTXJ20A2V1BW| Daikin Emura 3 | Photos in issue #54 - bought an EKRS21 cable, had to join s21 male-to-male |
+|FTXJ20A2V1BW| Daikin Emura 3 | Photos in [#54] - bought an EKRS21 cable, had to join s21 male-to-male |
