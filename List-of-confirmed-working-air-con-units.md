@@ -22,3 +22,7 @@ Mostly models will be `S21` unless otherwise specified. Please do add more detai
 |FVXG35K2V1B| Nexura Series Floor Standing Unit | S21, No radiant heating control (as with official controller) |
 |FDXS50CVMB| Slim Concealed Ceiling Unit | S21, Older unit (2008) |
 |FTXJ20A2V1BW| Daikin Emura 3 | [Photos](https://github.com/revk/ESP32-Faikin/issues/54) - bought an EKRS21 cable, had to join s21 male-to-male |
+
+Any not working - please advise.
+
+At present there is at least one model that needed 3.3V/5V level converters but I plan to have a later model that addresses this soon.
