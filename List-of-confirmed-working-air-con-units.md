@@ -36,7 +36,7 @@ The connection to the Faikin module is S21, which will usually have 4 or 5 wires
 |FVXG35K2V1B| Nexura Series Floor Standing Unit | S21, No radiant heating control (as with official controller) |
 |FDXS50CVMB| Slim Concealed Ceiling Unit | S21, Older unit (2008) |
 |FTXJ20A2V1BW| Daikin Emura 3 | [Photos](https://github.com/revk/ESP32-Faikin/issues/54) - bought an EKRS21 cable, had to join s21 male-to-male |
-|FTXSxxG2V1B| Daikin Perfera | S21 socket with no 5V power (only 14.5). TTL 3.3V compatible. Does not allow Powerful and Eco modes, Fan, Mode, Power, H and V swing, Ext-Int-Coil temp, compressor idle state ok |
+|FTXSxxG2V1B| Daikin Perfera | S21 socket with no 5V power (only 14.5). TTL 3.3V compatible. Does not allow Powerful and Eco modes. Fan, Mode, Power, H and V swing, Ext-Int-Coil temp, compressor idle state working|
 
 Any not working - please advise.
 
