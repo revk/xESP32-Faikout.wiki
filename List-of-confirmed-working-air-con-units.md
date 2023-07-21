@@ -37,7 +37,7 @@ The connection to the Faikin module is S21, which will usually have 4 or 5 wires
 |FDXS50CVMB| Slim Concealed Ceiling Unit | S21, Older unit (2008) |
 |FTXJ20A2V1BW| Daikin Emura 3 | [Photos](https://github.com/revk/ESP32-Faikin/issues/54) - bought an EKRS21 cable, had to join s21 male-to-male |
 |FTXSxxG2V1B| Daikin Perfera | S21 socket with no 5V power (only 14.5). TTL 3.3V compatible. Does not allow Powerful and Eco modes. Fan, Mode, Power, H and V swing, Ext-Int-Coil temp, compressor idle state working|
-|FTXPxxMxxxxx| Daikin Comfora| S21 (no lead installed), does not work with 3.3V signals. Works with 5V signal or open drain signal. See [#62](https://github.com/revk/ESP32-Faikin/issues/62)|
+|FTXPxxMxxxxx| Daikin Comfora| S21 (no lead installed), does not work with 3.3V signals. Works with 5V signal or open drain signal, not yet on amazon. See [#62](https://github.com/revk/ESP32-Faikin/issues/62)|
 |FTX25K2V1B||Needs newest model, not yet on amazon, with 5V Tx working|
 
 Any not working - please advise.
