@@ -4,6 +4,8 @@ The code should work were a `BRP069B41`, `BRP069C41`, or similar WiFi modules wo
 
 Mostly models will be `S21` unless otherwise specified. Please do add more detail if you can, or ask in a discussion.
 
+Current [Amazon listing (UK)](https://www.amazon.co.uk/dp/B0C2ZYXNYQ) - this is the older boards with 3.3V Tx which works with most, but not all, S21 interfaces. More boards expected early Aug 2023, with 5V Tx working.
+
 # Connector
 
 The connection to the Faikin module is S21, which will usually have 4 or 5 wires.
