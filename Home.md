@@ -8,7 +8,7 @@ If you want to query something or start a discussion, well, use discussions.
 
 If you think there is a bug, do raise an issue.
 
-[List of working models](List-of-confirmed-working-air-con-units)
+[List of working models](List-of-confirmed-working-air-con-units)  **<--- CHECK THIS**
 
 ## Debugging - adding features
 
