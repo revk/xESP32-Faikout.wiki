@@ -22,7 +22,7 @@ e.g.
 info/nameof/s21 {"G1":"03@3","G2":"=;\u0000?","G3":"000\u0000","G4":"0??0","G5":"000?","G6":"0000","G7":"00@;","G8":"0200","GA":"5D80","GB":"0330","GC":"57D0","GG":"0C00","GK":"q{51","GM":"1C64","GN":"0000","GP":"5A00","GQ":"1D00","GS":"0000","GT":"5000","SH":"022+","SI":"551+","Sa":"581+","SL":"000","Sd":"910","SN":"500-","SX":"081+","SD":"000"}
 ```
 
-3. Note, a lot of numbers are backwards, a value of "512+" is typically 21.5℃
+3. Note, a lot of numbers are backwards, a value of `"581+"` is typically +18.5℃
 4. You can poke commands at the air-con by sending `command/nameofac/send` and the command code, e.g. `D62000`. This allows you to try different command to try and provoke the mode or request the status you want.
 
 If you work out what is needed to control the setting or report the status you want, I can then add to the code.
