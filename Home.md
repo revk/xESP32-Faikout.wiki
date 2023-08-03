@@ -16,6 +16,12 @@ The protocols are reverse engineered, so it is all a bit of guesswork. Sometimes
 
 1. Sending `setting/nameofac/debug 1` will turn on debug. (send `0` to turn off). This will log the various status messages sent to the air-con, and the responses.
 2. If you can change the setting you want via remote, get before and after debug logs. The clue may be in there as to which field covers what you want.
+
+e.g.
+```
+info/GuestAC/s21 {"G1":"03@3","G2":"=;\u0000?","G3":"000\u0000","G4":"0??0","G5":"000?","G6":"0000","G7":"00@;","G8":"0200","GA":"5D80","GB":"0330","GC":"57D0","GG":"0C00","GK":"q{51","GM":"1C64","GN":"0000","GP":"5A00","GQ":"1D00","GS":"0000","GT":"5000","SH":"022+","SI":"551+","Sa":"581+","SL":"000","Sd":"910","SN":"500-","SX":"081+","SD":"000"}
+```
+
 3. Note, a lot of numbers are backwards, a value of "512+" is typically 21.5℃
 4. You can poke commands at the air-con by sending `command/nameofac/send` and the command code, e.g. `D62000`. This allows you to try different command to try and provoke the mode or request the status you want.
 
