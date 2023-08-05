@@ -41,7 +41,7 @@ The connection to the Faikin module is S21, which will usually have 4 or 5 wires
 |FTXSxxG2V1B| Daikin Perfera | S21 socket with no 5V power (only 14.5). TTL 3.3V compatible. Does not allow Powerful and Eco modes. Fan, Mode, Power, H and V swing, Ext-Int-Coil temp, compressor idle state working|
 |FTXPxxMxxxxx| Daikin Comfora| S21 (no lead installed), does not work with 3.3V signals. Works with 5V signal or open drain signal. See [#62](https://github.com/revk/ESP32-Faikin/issues/62)|
 |FTX25K2V1B||Needs newest model, with 5V Tx working|
-|CTXMxxRxV1B| Perfera 2022 | new (smaller) S21 port, original Daikin adapter cable to old S21 EKRS21, all 5 cables need to be connected, usable place for original wifi module 45mm X 36mm (cut PCB to size) |
-|FTXMxxRxV1B| Perfera 2022 | new (smaller) S21 port, original Daikin adapter cable to old S21 EKRS21, all 5 cables need to be connected, usable place for original wifi module 45mm X 36mm (cut PCB to size) |
+|CTXMxxRxV1B| Perfera 2022 | new (smaller) S21 port, original Daikin adapter cable to old S21 P/N EKRS21, all 5 cables need to be connected, usable place for original wifi module 45mm X 36mm (cut PCB to size) |
+|FTXMxxRxV1B| Perfera 2022 | new (smaller) S21 port, original Daikin adapter cable to old S21 P/N EKRS21, all 5 cables need to be connected, usable place for original wifi module 45mm X 36mm (cut PCB to size) |
 
 Any not working - please advise.
