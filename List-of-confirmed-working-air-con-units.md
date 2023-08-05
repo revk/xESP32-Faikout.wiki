@@ -43,5 +43,3 @@ The connection to the Faikin module is S21, which will usually have 4 or 5 wires
 |FTX25K2V1B||Needs newest model, with 5V Tx working|
 
 Any not working - please advise.
-
-At present there is at least one model that needed 3.3V/5V level converters but I plan to have a later model that addresses this soon.
