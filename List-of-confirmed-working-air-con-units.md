@@ -43,6 +43,6 @@ The connection to the Faikin module is S21, which will usually have 4 or 5 wires
 |FTX25K2V1B||Needs newest model, with 5V Tx working|
 |CTXMxxRxV1B| Perfera 2022 | new (smaller) S21 port (PAP-05V-S), original Daikin adapter cable to old S21 P/N: EKRS21, all 5 cables need to be connected, usable place for original wifi module 45mm X 36mm (cut PCB to size) below metal shield ([pictures](https://mega.nz/folder/aBlETAwZ#UwIzLawwljJ0Xh9-jTLTZw)) |
 |FTXMxxRxV1B| Perfera 2022 | new (smaller) S21 port (PAP-05V-S), original Daikin adapter cable to old S21 P/N: EKRS21, all 5 cables need to be connected, usable place for original wifi module 45mm X 36mm (cut PCB to size) below metal shield ([pictures](https://mega.nz/folder/aBlETAwZ#UwIzLawwljJ0Xh9-jTLTZw)) |
-|FTXS35CVMB8| Old 2006 model | connection via S21 port, all seems to be working except for "Powerfull" mode. Home Leave, Silent and Sensor are not available options |
+|FTXS35CVMB8| Old 2006 wall mount model | connection via S21 port, all seems to be working except for "Powerfull" mode. Home Leave, Silent and Sensor are not available options |
 
 Any not working - please advise.
