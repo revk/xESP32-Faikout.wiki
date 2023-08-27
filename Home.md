@@ -10,12 +10,6 @@ If you think there is a bug, do raise an issue.
 
 [List of working models](List-of-confirmed-working-air-con-units)  **<--- CHECK THIS**
 
-## Cabling
-
-There have been various discussions on this - Daikin appear to have a *standard* connector that is `S21`. They seem to have this in models that even have build in WiFi modules (see image). You need a JST-EH 5 way connector for `S21`. However the module can also be wired to units that have an `X50A` connector, with slightly different cabling. The discussions have various comments on this, but please do ask.
-
-![251828896-0d572c0d-d937-43cf-9d39-6c7f4d853075](https://github.com/revk/ESP32-Faikin/assets/996983/45a4cb59-da3f-47ab-9d0b-f99bdbcca763)
-
 ## Debugging - adding features
 
 The protocols are reverse engineered, so it is all a bit of guesswork. Sometimes people find features they want, but as I don't have their air-con unit, I cannot see what they need. So there are tools to help debug. You need MQTT. Most of you will be working with `S21` protocol.
