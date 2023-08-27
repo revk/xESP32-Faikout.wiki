@@ -22,6 +22,7 @@ The connection to the Faikin module is S21, which will usually have 4 or 5 wires
 
 |Model|Description|Notes|
 |-----|-----------|-----|
+|FTXB12BXVJU|Entra wall mount|S21, lead not pre-installed, fits inside the case|
 |FTXJ25MV1BS|Wall mount|Fits inside the case, lead seems to be pre-installed|
 |FTXM25F3V1B9|Ducted|Needs cable, uses X50 port|
 |FTXS12LVJU|||
