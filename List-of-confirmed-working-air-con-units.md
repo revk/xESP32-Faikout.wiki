@@ -47,6 +47,6 @@ The connection to the Faikin module is S21, which will usually have 4 or 5 wires
 |FTXS35CVMB8| Old 2006 wall mount model | connection via S21 port, all seems to be working except for "Powerfull" mode. Home Leave, Silent and Sensor are not available options |
 |FNA35A2VEB9| FAN-A9 Concealed floor standing unit | S21 port, ducted outside of unit |
 |FTXV50SVLT| Wall-Mount | S21 Port (JST EHR-5) with ESP32-s3-n4r2|
-|FTXV36SVLT| Wall-Mount | S21 Port (JST EHR-5) with ESP32-s3-n4r2|
+|FTXV41SVLT| Wall-Mount | S21 Port (JST EHR-5) with ESP32-s3-n4r2|
 
 Any not working - please advise.
