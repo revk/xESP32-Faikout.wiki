@@ -48,6 +48,6 @@ The connection to the Faikin module is S21, which will usually have 4 or 5 wires
 |FNA35A2VEB9| FAN-A9 Concealed floor standing unit | S21 port, ducted outside of unit |
 |FTXV50SVLT| Wall-Mount | w/ ESP32-s3-n4r2|
 |FTXV41SVLT| Wall-Mount | w/ ESP32-s3-n4r2|
-|FTKS35DVMT| Wall-Mount | |
+|FTKS35DVMT| Wall-Mount | Old Model(2005)|
 
 Any not working - please advise.
