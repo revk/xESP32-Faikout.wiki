@@ -50,6 +50,7 @@ The connection to the Faikin module is S21, which will usually have 4 or 5 wires
 |FTXV41SVLT| Wall-Mount | w/ ESP32-s3-n4r2|
 |FTKS35DVMT| Wall-Mount | Old Model(2005)|
 |FBQ50C7VEB| Concealed Ceiling Unit | Uses X50 port |
+|FTXS71LVMA| |S21 Connector present, I used 4 F-F jumper leads between main board and faikin. |
 
 
 Any not working - please advise.
