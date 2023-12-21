@@ -51,6 +51,9 @@ The connection to the Faikin module is S21, which will usually have 4 or 5 wires
 |FTKS35DVMT| Wall-Mount | Old Model(2005)|
 |FBQ50C7VEB| Concealed Ceiling Unit | Uses X50 port |
 |FTXS71LVMA| |S21 Connector present, I used 4 F-F jumper leads between main board and faikin. |
+|FTXA42A2V1| Stylish 2022 | S21 Connector present, used 1x 5016537, 1x EKRS21. fits perfectly in place of the original WiFi module
+|CTXM15R| Perfera 2021 | S21 Connector present, used 1x 5016537, 1x EKRS21. fits perfectly in place of the original WiFi module
+|FTXM20R| Perfera 2021 | S21 Connector present, used 1x 5016537, 1x EKRS21. fits perfectly in place of the original WiFi module
 
 
 Any not working - please advise.
