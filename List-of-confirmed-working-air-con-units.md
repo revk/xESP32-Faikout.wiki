@@ -57,6 +57,6 @@ The connection to the Faikin module is S21, which will usually have 4 or 5 wires
 |CTXM15R| Perfera 2021 | S21 Connector present, used 1x 5016537, 1x EKRS21. fits perfectly in place of the original WiFi module
 |FTXM20R| Perfera 2021 | S21 Connector present, used 1x 5016537, 1x EKRS21. fits perfectly in place of the original WiFi module
 |FTXR42EV| Wall-Mount | S21 Connector. Everything working correctly except specific humidity modes and outside air renewal of Ururu Sarara models.
-
+|FTXR12WVJUW9|Wall-Mount Emura Series| S21 connector. Cable was factory provided. Module easily fits in mounting location for OEM module.
 
 Any not working - please advise.
