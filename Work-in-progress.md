@@ -1,4 +1,6 @@
-There are not release versions, but this page is intended to show what I am working on and explain recent charges.
+There are no formal release versions, they are all dated.
+
+This page is intended to show what I am working on and explain recent charges.
 
 ## 2024-01
 
