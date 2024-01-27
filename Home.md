@@ -10,6 +10,10 @@ If you think there is a bug, do raise an issue.
 
 [List of working models](List-of-confirmed-working-air-con-units)  **<--- CHECK THIS**
 
+## Work in progress
+
+See [Work in progress](Work-in-progress) for details of changes and pre-release test.
+
 ## Debugging - adding features
 
 The protocols are reverse engineered, so it is all a bit of guesswork. Sometimes people find features they want, but as I don't have their air-con unit, I cannot see what they need. So there are tools to help debug. You need MQTT. Most of you will be working with `S21` protocol.
