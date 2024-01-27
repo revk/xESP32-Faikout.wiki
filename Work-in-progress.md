@@ -1,5 +1,3 @@
-# Work in progress
-
 There are not release versions, but this page is intended to show what I am working on and explain recent charges.
 
 ## 2024-01
