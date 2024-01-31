@@ -10,9 +10,11 @@ New software is normally updated automatically. But there are there stages to re
 
 You can leave on *beta* if you like. These should be stable, but are issued more often than the full release.
 
-## 2024-01 beta release
+## 2024-01-31
 
-New beta release feature added
+- Option to switch to beta s/w release.
+- Demand control not enabled when seeing 99% (some units seem to report this).
+- Option to disable demand control when it is detected.
 
 ## 2024-01 library work
 
@@ -26,6 +28,4 @@ This is an interface on some models and there are several people helping me with
 
 The main change I am working on at the moment is *demand control*. This is, apparently, a feature in the Daikin app, and has been requested. As such, devices which handle this, using `S21` show a demand control slider on the web interface now. I am not an expert on what it does, but seems to be to reduce the load on the external unit (and hence noise).
 
-I am working on adding to HA at present.
-
-I have added an option to turn this feature off.
+I am working on adding to HA at present - but not sure I have sensible config for this yet.
