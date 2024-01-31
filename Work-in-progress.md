@@ -2,11 +2,17 @@ There are no formal release versions, they are all just dated and git version. T
 
 This page is intended to show what I am working on and explain recent charges. So an informal release note. Latest at the top.
 
-Normal releases use the `otahost` of `ota.revk.uk`. For testing you can access the latest test builds using an `otahost` of `test.revk.uk` - these may not be stable so only do so if needed to work with me on test builds.
+New software is normally updated automatically. But there are there stages to release.
+
+1. You can set `otahost` to `test.revk.uk` instead of `ota.revk.uk` to access *current dev build*. This may not be stable so only do this if working with me on a feature our bug, and put back to `ota.revk.uk` when done.
+2. There is a setting on the web interface to switch to *beta* release.
+3. Normally, when not set to *beta* and `otahost` set to `eta.revk.uk` you get the tested release.
+
+You can leave on *beta* if you like. These should be stable, but are issued more often than the full release.
 
 ## 2024-01 beta release
 
-I am planning to make it easier to switch to the beta test release with a simple setting. Bear with me.
+New beta release feature added
 
 ## 2024-01 library work
 
@@ -22,4 +28,4 @@ The main change I am working on at the moment is *demand control*. This is, appa
 
 I am working on adding to HA at present.
 
-However, some people have reported issues and some find it unnecessary or confusing so I am adding some options, including just turning off the feature.
+I have added an option to turn this feature off.
