@@ -6,7 +6,7 @@ New software is normally updated automatically. But there are three levels of re
 
 1. *Factory* release, this is on `ota.revk.uk` for normal automatic updates.
 2. *Beta* release, more often, tested first, new features - you can set your unit to load *beta* release.
-3. *Test* live builds, this is on `test.revk.uk` and may not be stable, only use I ask you to.
+3. *Test* live builds, this is on `test.revk.uk` and may not be stable, only use if I ask you to.
 
 ## 2024-01-31
 
