@@ -8,8 +8,6 @@ New software is normally updated automatically. But there are three levels of re
 2. *Beta* release, more often, tested first, new features - you can set your unit to load *beta* release.
 3. *Test* live builds, this is on `test.revk.uk` and may not be stable, only use I ask you to.
 
-You can leave on *beta* if you like. These should be stable, but are issued more often than the full release.
-
 ## 2024-01-31
 
 - Option to switch to beta s/w release.
