@@ -12,7 +12,7 @@ If you think there is a bug, do raise an issue.
 
 ## Work in progress
 
-See [Work in progress](Work-in-progress) for details of changes and pre-release test.
+See [Work in progress and releases](Work-in-progress) for details of changes and pre-release test.
 
 ## Debugging - adding features
 
