@@ -2,11 +2,11 @@ There are no formal release versions, they are all just dated and git version. T
 
 This page is intended to show what I am working on and explain recent charges. So an informal release note. Latest at the top.
 
-New software is normally updated automatically. But there are there stages to release.
+New software is normally updated automatically. But there are three levels of release.
 
-1. You can set `otahost` to `test.revk.uk` instead of `ota.revk.uk` to access *current dev build*. This may not be stable so only do this if working with me on a feature our bug, and put back to `ota.revk.uk` when done.
-2. There is a setting on the web interface to switch to *beta* release.
-3. Normally, when not set to *beta* and `otahost` set to `eta.revk.uk` you get the tested release.
+1. *Factory* release, this is on `ota.revk.uk` and normally automatic updates.
+2. *Beta* release, more often, tested first, new features - you can set your unit to load *beta* release.
+3. *Test* live builds, this is on `test.revk.uk` and may not be stable, only use I ask you to.
 
 You can leave on *beta* if you like. These should be stable, but are issued more often than the full release.
 
