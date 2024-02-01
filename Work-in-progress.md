@@ -12,6 +12,8 @@ New software is normally updated automatically. But there are three levels of re
 
 My main underlying library has had a major rework for settings management. This should all be compatible. I have issued a beta release with this for people to test. Do let me know any issues.
 
+Oddly enough my main issue is the blinking LED. If you have any issues, let me know.
+
 ## 2024-01-31 Minor tweaks
 
 - Option to switch to beta s/w release.
