@@ -8,15 +8,15 @@ New software is normally updated automatically. But there are three levels of re
 2. *Beta* release, more often, tested first, new features - you can set your unit to load *beta* release.
 3. *Test* live builds, this is on `test.revk.uk` and may not be stable, only use if I ask you to.
 
-## 2024-01-31
+## 2024-02-01 Library update
+
+My main underlying library has had a major rework for settings management. This should all be compatible. I have issued a beta release with this for people to test. Do let me know any issues.
+
+## 2024-01-31 Minor tweaks
 
 - Option to switch to beta s/w release.
 - Demand control not enabled when seeing 99% (some units seem to report this).
 - Option to disable demand control when it is detected.
-
-## 2024-01 library work
-
-Not directly related to Faikin but I am working in the underlying RevK library. Hopefully not breaking anything in Failin. But this means other changes will be delayed a few days at least while I finish that and do lots of testing.
 
 ## 2024-01 CN_WIRED
 
