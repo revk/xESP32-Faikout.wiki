@@ -12,6 +12,9 @@ New software is normally updated automatically. But there are three levels of re
 
 I have had a lot of requests whilst away on holiday, so expect various beta releases over the next few days.
 
+- Prettier (slider) on/off settings in the settings page
+- Allow `appass` to be set, without `apssid` to set a password on the AP mode when not on wifi.
+
 ## 2024-02-01 Library update
 
 My main underlying library has had a major rework for settings management. This should all be compatible. I have issued a beta release with this for people to test. Do let me know any issues.
