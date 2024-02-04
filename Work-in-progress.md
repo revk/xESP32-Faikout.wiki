@@ -8,6 +8,10 @@ New software is normally updated automatically. But there are three levels of re
 2. *Beta* release, more often, tested first, new features - you can set your unit to load *beta* release.
 3. *Test* live builds, this is on `test.revk.uk` and may not be stable, only use if I ask you to.
 
+## 2024-02 Various
+
+I have had a lot of requests whilst away on holiday, so expect various beta releases over the next few days.
+
 ## 2024-02-01 Library update
 
 My main underlying library has had a major rework for settings management. This should all be compatible. I have issued a beta release with this for people to test. Do let me know any issues.
