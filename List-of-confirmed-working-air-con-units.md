@@ -60,5 +60,6 @@ The connection to the Faikin module is S21, which will usually have 4 or 5 wires
 |FTXR12WVJUW9|Wall-Mount Emura Series| S21 connector. Cable was factory provided. Module easily fits in mounting location for OEM module.
 |FTXS25LVMA| | S21 Connector present, used 5x F-F dupont jumper cables
 |FTXNG09AXVJU| | S21 Connector present, joined two s21 (EH) male-to-male cables
+|FVXMxxA3V1B| Perfera Floor Standing Unit | New S21 PA Connector, needs JST EH to PA (PAP-05V-S) cable (same as new Perfera Wall-Mount). Fits in place of the original WiFi module. Most things working. Not working: Heat+ and Floor Warming mode. Use setting swingmodes 2. |
 
 Any not working - please advise.
