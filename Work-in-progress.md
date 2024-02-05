@@ -8,13 +8,14 @@ New software is normally updated automatically. But there are three levels of re
 2. *Beta* release, more often, tested first, new features - you can set your unit to load *beta* release.
 3. *Test* live builds, this is on `test.revk.uk` and may not be stable, only use if I ask you to.
 
-## 2024-02 Various
+## 2024-02 Various (in beta)
 
 I have had a lot of requests whilst away on holiday, so expect various beta releases over the next few days.
 
-- Prettier (slider) on/off settings in the settings page
+- Prettier (slider) on/off settings in the settings page and other layout tweaks.
 - Allow `appass` to be set, without `apssid` to set a password on the AP mode when not on wifi.
 - A load of settings to turn off features that your unit does not do, e.g `noswingw`, `nosensor`, etc.
+- I am still catching up with 4 days holiday, so bear with me.
 
 ## 2024-02-01 Library update
 
