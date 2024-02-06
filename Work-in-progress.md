@@ -15,11 +15,15 @@ I have had a lot of requests whilst away on holiday, so expect various beta rele
 - Prettier (slider) on/off settings in the settings page and other layout tweaks.
 - Allow `appass` to be set, without `apssid` to set a password on the AP mode when not on wifi.
 - A load of settings to turn off features that your unit does not do, e.g `noswingw`, `nosensor`, etc.
+- Web control settings with *Advanced* menu.
 - I am still catching up with 4 days holiday, so bear with me.
 - An `led` control settings now.
 - More work on HA for demand control
 - `coolback`/`coolover` may have been incorrectly applied.
 - Password protections on settings (not sent securely, use carefully on local network you control).
+- Separate controls for web controls and web settings now.
+
+Hoping to make a *factory* release soon. Do give me feedback.
 
 ## 2024-02-01 Library update
 
