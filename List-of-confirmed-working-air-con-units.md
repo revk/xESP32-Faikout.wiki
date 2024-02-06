@@ -25,13 +25,13 @@ The connection to the Faikin module is S21, which will usually have 4 or 5 wires
 |FTXB12BXVJU|Entra wall mount|S21, lead not pre-installed, fits inside the case|
 |FTXJ25MV1BS|Wall mount|Fits inside the case, lead seems to be pre-installed|
 |FTXM25F3V1B9|Ducted|Needs cable, uses X50 port|
-|FTXS12LVJU|||
-|FTXS09LVJU|||
-|FTXS24LVJU|||
-|FTXS15WVJU9||S21, fits inside the case|
-|FTXS09WVJU9||S21, fits inside the case|
-|CTXS07LVJU|||
-|CTXS07WVJU9||S21, fits inside the case|
+|FTXS12LVJU|Wall-Mount||
+|FTXS09LVJU|Wall-Mount||
+|FTXS24LVJU|Wall-Mount||
+|FTXS15WVJU9|Wall-Mount|S21, fits inside the case|
+|FTXS09WVJU9|Wall-Mount|S21, fits inside the case|
+|CTXS07LVJU|Wall-Mount||
+|CTXS07WVJU9|Wall-Mount|S21, fits inside the case|
 |CTXS09HVJU|Wall mount|S21 connector present, lead not pre-installed|
 |ADEA71A2VEB|Sky Air, Ducted|Needs cable, uses X35A (power supply) and X50A (communication) ports|
 |FTXM20R2V1B|[Perfera wall-mounted](https://www.daikin.co.uk/en_gb/residential/products-and-advice/product-categories/air-conditioners/perfera-wall-mounted.html)|Working with S21 socket - see [#49](https://github.com/revk/ESP32-Faikin/discussions/49)|
