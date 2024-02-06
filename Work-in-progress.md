@@ -7,6 +7,8 @@ New software is normally updated automatically. But there are three levels of re
 1. *Factory* release, this is on `ota.revk.uk` for normal automatic updates.
 2. *Beta* release, more often, tested first, new features - you can set your unit to load *beta* release.
 3. *Test* live builds, this is on `test.revk.uk` and may not be stable, only use if I ask you to.
+4. `coolback` was incorrectly applied to max not min?!
+5. Password protections on settings (not send securely, use carefully on local network you control).
 
 ## 2024-02 Various (in beta)
 
