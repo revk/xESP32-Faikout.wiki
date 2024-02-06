@@ -16,7 +16,7 @@ I have had a lot of requests whilst away on holiday, so expect various beta rele
 - Allow `appass` to be set, without `apssid` to set a password on the AP mode when not on wifi.
 - A load of settings to turn off features that your unit does not do, e.g `noswingw`, `nosensor`, etc.
 - I am still catching up with 4 days holiday, so bear with me.
-- Powered off LED (when not in `dark` mode now yellow)
+- An `led` control settings now.
 - More work on HA for demand control
 - `coolback`/`coolover` may have been incorrectly applied..
 - Password protections on settings (not send securely, use carefully on local network you control).
