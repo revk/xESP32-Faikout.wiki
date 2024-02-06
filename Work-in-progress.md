@@ -18,8 +18,8 @@ I have had a lot of requests whilst away on holiday, so expect various beta rele
 - I am still catching up with 4 days holiday, so bear with me.
 - An `led` control settings now.
 - More work on HA for demand control
-- `coolback`/`coolover` may have been incorrectly applied..
-- Password protections on settings (not send securely, use carefully on local network you control).
+- `coolback`/`coolover` may have been incorrectly applied.
+- Password protections on settings (not sent securely, use carefully on local network you control).
 
 ## 2024-02-01 Library update
 
