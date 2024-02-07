@@ -22,6 +22,7 @@ I have had a lot of requests whilst away on holiday, so expect various beta rele
 - `coolback`/`coolover` may have been incorrectly applied.
 - Password protections on settings (not sent securely, use carefully on local network you control).
 - Separate controls for web controls and web settings now.
+- Some slow progress on CN_WIRED
 
 Hoping to make a *factory* release soon. Do give me feedback.
 
