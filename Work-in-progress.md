@@ -24,8 +24,6 @@ I have had a lot of requests whilst away on holiday, so expect various beta rele
 - Separate controls for web controls and web settings now.
 - Some slow progress on CN_WIRED
 
-Hoping to make a *factory* release soon. Do give me feedback.
-
 ## 2024-02-01 Library update
 
 My main underlying library has had a major rework for settings management. This should all be compatible. I have issued a beta release with this for people to test. Do let me know any issues.
