@@ -8,7 +8,7 @@ New software is normally updated automatically. But there are three levels of re
 2. *Beta* release, more often, tested first, new features - you can set your unit to load *beta* releases.
 3. *Test* live builds, this is on `test.revk.uk` and may not be stable, only use if I ask you to by changing `otahost`.
 
-## 2024-02 Various (in beta)
+## 2024-02 Various - expecting to issue as factory release on 8th
 
 I have had a lot of requests whilst away on holiday, so expect various beta releases over the next few days.
 
