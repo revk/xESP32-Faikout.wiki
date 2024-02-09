@@ -12,7 +12,7 @@ New software is normally updated automatically. But there are three levels of re
 
 - More on demand control linking to HA
 - Slight tweak to S21 auto/quiet mode logic (tricky as S21 does not report quiet)
-- Slight tweak on legacy URLs
+- Slight tweak on legacy URLs for Domoticz Daikin plugin
 
 ## 2024-02-08 Release
 
