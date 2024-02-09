@@ -8,6 +8,10 @@ New software is normally updated automatically. But there are three levels of re
 2. *Beta* release, more often, tested first, new features - you can set your unit to load *beta* releases.
 3. *Test* live builds, this is on `test.revk.uk` and may not be stable, only use if I ask you to by changing `otahost`.
 
+## 2024-02 Beta
+
+- More on demand control linking to HA
+
 ## 2024-02-08 Release
 
 I have had a lot of requests whilst away on holiday, so expect various beta releases over the next few days.
@@ -43,5 +47,3 @@ This is an interface on some models and there are several people helping me with
 ## 2024-01 Demand control
 
 The main change I am working on at the moment is *demand control*. This is, apparently, a feature in the Daikin app, and has been requested. As such, devices which handle this, using `S21` show a demand control slider on the web interface now. I am not an expert on what it does, but seems to be to reduce the load on the external unit (and hence noise).
-
-I am working on adding to HA at present - but not sure I have sensible config for this yet.
