@@ -11,6 +11,7 @@ New software is normally updated automatically. But there are three levels of re
 ## 2024-02 Beta
 
 - More on demand control linking to HA
+- Slight tweak to S21 auto/quiet mode logic (tricky as S21 does not report quiet)
 
 ## 2024-02-08 Release
 
