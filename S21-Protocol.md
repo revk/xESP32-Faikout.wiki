@@ -5,7 +5,7 @@ Data Packets
 
 The data is a simple 8-bit serial at 2400 baud, even parity, two stop bits.
 
-The packet format uses ASCII a lot, and each packet starts with STX, ends with ETX and gets an ACK response. Very crude.
+The packet format uses ASCII a lot, and each packet starts with STX (`0x02`), ends with ETX (`0x03`) and gets an ACK (`0x06`) response. Very crude.
 
 **Packet format (example request)**
 | Hex  | Description       |
