@@ -1,8 +1,6 @@
 The S21 protocol was reverse engineered by inspecting the flows going between indoor air conditioning units and the standard wifi controllers. This appears to be a protocol referred to as S21, as it is the S21 connector to which the device connects. This is an older protocol, but one which there is some documentation on the Internet.
 
-Data Packets
-------------
-
+## Data Packets
 The data is a simple 8-bit serial at 2400 baud, even parity, two stop bits.
 
 The packet format uses ASCII a lot, and each packet starts with STX (`0x02`), ends with ETX (`0x03`) and gets an ACK (`0x06`) response. Very crude.
@@ -36,21 +34,28 @@ The packet format uses ASCII a lot, and each packet starts with STX (`0x02`), en
 | ---- | ----------------- |
 | `06` | Ack               |
 
-Unknown
--------
+## Unknown
 Lots of commands and responses are not 100% known.
 
-Commands
---------
+## Commands
 The basic polling loop seems to consist of F/G commands: 2, 1, 3, 4, 5, 8, 9, 6, 7, B, G, K, M, N, P, Q, S, T, U, U (again), X, and less frequently R/S commands: H, N, I, a, X, d, L
 
 Additional commands seen: H, X
 
 Most commands have no request payload, apart from F/U which is seen with strings `02` and `04`.
 
-Commands with data
-------------------
+## Commands with data
 The F/U command has string 02 or 04.
 The F/X command seems to regularly have a string progressing 00, 10, … C0, and repeating. Each provides a different response string.
 The D commands appear to be to change settings, and also appear not to get a response, i.e. no E message. However, whilst testing the app is reporting errors.
 
+### D1
+
+The D1 command sets the power, mode, temp, and fan rates. It has a 4 character payload.
+
+| Byte     | Values.              |
+| -------- | -------------------- |
+| 1: Power | 0: 0ff <br> 1: On    |
+| 2: Mode  | 0: ?<br/>1: Auto<br/>2: Dry<br/>3: Cool<br/>4: Heat<br/>6: Fan<br/>7: Auto (reported in status)?    |
+| 3: Temp  | @: 18.0C<br/>A: 18.5C<br/>…<br/>W: 29.5C<br/>X: 30.0C<br/>0x80: N/A (for dry mode)    |
+| 4: Fan   | 3: Low<br/>…<br/>7: High<br/>A: Auto<br/>B: Quiet or Q for Night?    |
