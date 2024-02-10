@@ -1,0 +1,56 @@
+The S21 protocol was reverse engineered by inspecting the flows going between indoor air conditioning units and the standard wifi controllers. This appears to be a protocol referred to as S21, as it is the S21 connector to which the device connects. This is an older protocol, but one which there is some documentation on the Internet.
+
+Data Packets
+------------
+
+The data is a simple 8-bit serial at 2400 baud, even parity, two stop bits.
+
+The packet format uses ASCII a lot, and each packet starts with STX, ends with ETX and gets an ACK response. Very crude.
+
+**Packet format (example request)**
+| Hex  | Description       |
+| ---- | ----------------- |
+| `02` | Packets start `02`  |
+| `46` | Indicates some sort of request, “F”, also seeing `52` “R”, and `44` “D”  |
+| `46` | Request code - this is "Q", seems to always be ASCII  |
+|      | Additional payload - often seems to be ASCII, but not always  |
+| `97` | Sum of bytes after `02` to end of payload |
+
+**Acknowledgement**
+| Hex  | Description       |
+| ---- | ----------------- |
+| `06` | Ack               |
+
+**Packet format (example reply)**
+| Hex  | Description       |
+| ---- | ----------------- |
+| `02` | Packets start 02  |
+| `47` | Indicates reply, “G”, one more than request, also seen `53` “S”, and `45` “E”  |
+| `51` | Matching request code - this is “Q”  |
+| `31` `44` `30` `30` | Payload. This example is `1D00`  |
+| `6D` | Sum of bytes after 02 to end of payload |
+
+
+**Acknowledgement**
+| Hex  | Description       |
+| ---- | ----------------- |
+| `06` | Ack               |
+
+Unknown
+-------
+Lots of commands and responses are not 100% known.
+
+Commands
+--------
+The basic polling loop seems to consist of F/G commands: 2, 1, 3, 4, 5, 8, 9, 6, 7, B, G, K, M, N, P, Q, S, T, U, U (again), X, and less frequently R/S commands: H, N, I, a, X, d, L
+
+Additional commands seen: H, X
+
+Most commands have no request payload, apart from F/U which is seen with strings `02` and `04`.
+
+Commands with data
+------------------
+The F/U command has string 02 or 04.
+The F/X command seems to regularly have a string progressing 00, 10, … C0, and repeating. Each provides a different response string.
+The D commands appear to be to change settings, and also appear not to get a response, i.e. no E message. However, whilst testing the app is reporting errors.
+
