@@ -50,12 +50,51 @@ The F/X command seems to regularly have a string progressing 00, 10, … C0, and
 The D commands appear to be to change settings, and also appear not to get a response, i.e. no E message. However, whilst testing the app is reporting errors.
 
 ### D1
-
 The D1 command sets the power, mode, temp, and fan rates. It has a 4 character payload.
 
-| Byte     | Values.              |
-| -------- | -------------------- |
-| 1: Power | 0: 0ff <br> 1: On    |
-| 2: Mode  | 0: ?<br/>1: Auto<br/>2: Dry<br/>3: Cool<br/>4: Heat<br/>6: Fan<br/>7: Auto (reported in status)?    |
-| 3: Temp  | @: 18.0C<br/>A: 18.5C<br/>…<br/>W: 29.5C<br/>X: 30.0C<br/>0x80: N/A (for dry mode)    |
-| 4: Fan   | 3: Low<br/>…<br/>7: High<br/>A: Auto<br/>B: Quiet or Q for Night?    |
+| Pos | Description        | Values               |
+| --- | ------------------ | -------------------- |
+| 1   | Power | 0: 0ff <br> 1: On    |
+| 2   | Mode  | 0: ?<br/>1: Auto<br/>2: Dry<br/>3: Cool<br/>4: Heat<br/>6: Fan<br/>7: Auto (reported in status)?    |
+| 3   | Temp  | @: 18.0C<br/>A: 18.5C<br/>…<br/>W: 29.5C<br/>X: 30.0C<br/>0x80: N/A (for dry mode)    |
+| 4   | Fan   | 3: Low<br/>…<br/>7: High<br/>A: Auto<br/>B: Quiet or Q for Night?    |
+
+### D5
+The D5 command controls the louvre. It has a 4 character payload.
+
+| Pos | Description        | Values               |
+| --- | ------------------ | -------------------- |
+| 1   | Swing   | 0: Off<br/>1: Vertical swing<br/>2: Horizontal swing<br/>7: Both swing    |
+| 1   | Swing?  | 0: Off<br/>?: On    |
+| 1   | Unknown | 0    |
+| 1   | Unknown | 0    |
+
+### D6
+The D6 command controls the “powerful” setting. It has a 4 character payload.
+
+| Pos | Description        | Values               |
+| --- | ------------------ | -------------------- |
+| 1   | Powerful | 0: Off<br/>2: On<br/>p: Comfort    |
+| 2   | Unknown  | 0       |
+| 3   | Unknown  | 0       |
+| 4   | Unknown  | 0? 4?   |
+
+### D6
+The D7 command controls the “econo” settings. It has a 4 character payload.
+
+| Pos | Description        | Values               |
+| --- | ------------------ | -------------------- |
+| 1   | Unknown  | 0       |
+| 2   | Econo    | 0: Off<br/>2: On  |
+| 3   | Unknown  | 0       |
+| 4   | Unknown  | 0       |
+
+### DH
+The DH command is unknown.
+
+| Pos | Description        | Values               |
+| --- | ------------------ | -------------------- |
+| 1   | Unknown            | 1       |
+| 2   | Unknown            | 1       |
+| 3   | Unknown            | 0       |
+| 4   | Unknown            | 0       |
