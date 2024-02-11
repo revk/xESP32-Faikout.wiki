@@ -139,13 +139,14 @@ More tests needed to work out the exact pattern.
 
 Most of the R/S responses are also 4 character strings, with a few exceptions. Notably the strings seem to be backwards, e.g. 581+ means +185 which is +18.5C.
 
-| Opcode | Description                        |
-| ------ | ---------------------------------- |
-| SH     | Home temperature                   |
-| Sa     | Outside temperature                |
-| SX     | Set temperature                    |
-| SI     | Liquid (refrigerant) temperature   |
-| SN     | Unknown temperature, seems low.    |
-| SX     | Unknown                            |
-| SL     | Indoor fan RPM (divided by 10)     |
-| Sd     | Compressor                         |
+| Opcode | Length | Description                        |
+| ------ | ------ | ---------------------------------- |
+| SH     | 4      | Home temperature                   |
+| Sa     | 4      | Outside temperature                |
+| SX     | 4      | Set temperature                    |
+| SI     | 4      | Liquid (refrigerant) temperature   |
+| Sd     | 3      | Compressor                         |
+| SL     | 3      | Indoor fan RPM (divided by 10)     |
+| SN     | 3      | Angle vertical swing               |
+| SX     | ?      | Unknown                            |
+
