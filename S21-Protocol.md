@@ -59,6 +59,13 @@ The D1 command sets the power, mode, temp, and fan rates. It has a 4 character p
 | 3   | Temp  | @: 18.0C<br/>A: 18.5C<br/>…<br/>W: 29.5C<br/>X: 30.0C<br/>0x80: N/A (for dry mode)    |
 | 4   | Fan   | 3: Low<br/>…<br/>7: High<br/>A: Auto<br/>B: Quiet or Q for Night?    |
 
+### D2
+The D2 command is unknown. It has a 1 character payload.
+
+| Pos | Description        | Values               |
+| --- | ------------------ | -------------------- |
+| 1   | Unknown            | 0                    |
+
 ### D5
 The D5 command controls the louvre. It has a 4 character payload.
 
@@ -98,3 +105,44 @@ The DH command is unknown.
 | 2   | Unknown            | 1       |
 | 3   | Unknown            | 0       |
 | 4   | Unknown            | 0       |
+
+## F/G Responses
+
+The F/G responses are various lengths. Mostly text, but not always.
+
+| Opcode | Description                                                       |
+| ------ | ----------------------------------------------------------------- |
+| G1     | Same as sent with D1                                              |
+| G3     | This seems to be related to start/stop controls, and so presumably can be set with D3  |
+| G5     | Same as sent with D5 but last byte is `0x80`                      |
+| G6     | Same as sent with D6                                              |
+| G7     | First two characters same as sent with D7, but the AG on the end. |
+| G9     | First two bytes appear to be temp (inside, outside) as 0x80+C*2   |
+
+
+G3 appears to be:-
+* 0/1/2/3 for none, start, stop, start+stop
+* Start time byte
+* Stop time byte
+* `0x80`
+
+The times appear to be 0xFE when not set, and these example values when set…
+* 23:00=b=98
+* 23:30=f=102
+* 06:00=8d=141=-115, or 0x80+13
+* 07:00=92=146=-110, or 0x80+18
+
+More tests needed to work out the exact pattern.
+
+
+## R/S Responses
+
+Most of the R/S responses are also 4 character strings, with a few exceptions. Notably the strings seem to be backwards, e.g. 581+ means +185 which is +18.5C.
+
+| Opcode | Description                        |
+| ------ | ---------------------------------- |
+| SH     | Home temperature                   |
+| Sa     | Outside temperature                |
+| SX     | Set temperature                    |
+| SI     | Unknown temperature                |
+| SN     | Unknown temperature, seems low.    |
