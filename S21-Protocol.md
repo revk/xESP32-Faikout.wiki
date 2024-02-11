@@ -144,5 +144,6 @@ Most of the R/S responses are also 4 character strings, with a few exceptions. N
 | SH     | Home temperature                   |
 | Sa     | Outside temperature                |
 | SX     | Set temperature                    |
-| SI     | Unknown temperature                |
+| SI     | Liquid (refrigerant) temperature   |
 | SN     | Unknown temperature, seems low.    |
+| SX     | Unknown                            |
