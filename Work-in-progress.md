@@ -8,7 +8,7 @@ New software is normally updated automatically. But there are three levels of re
 2. *Beta* release, more often, tested first, new features - you can set your unit to load *beta* releases.
 3. *Test* live builds, this is on `test.revk.uk` and may not be stable, only use if I ask you to by changing `otahost`.
 
-## 2024-02 Beta
+## 2024-02-11 Issue
 
 - More on demand control linking to HA
 - Slight tweak to S21 auto/quiet mode logic (tricky as S21 does not report quiet)
