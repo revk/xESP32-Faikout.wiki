@@ -147,3 +147,5 @@ Most of the R/S responses are also 4 character strings, with a few exceptions. N
 | SI     | Liquid (refrigerant) temperature   |
 | SN     | Unknown temperature, seems low.    |
 | SX     | Unknown                            |
+| SL     | Indoor fan RPM (divided by 10)     |
+| Sd     | Compressor                         |
