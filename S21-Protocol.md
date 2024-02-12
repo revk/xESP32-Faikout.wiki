@@ -8,11 +8,12 @@ The packet format uses ASCII a lot, and each packet starts with STX (`0x02`), en
 **Packet format (example request)**
 | Hex  | Description       |
 | ---- | ----------------- |
-| `02` | Packets start `02`  |
+| `02` | Packets start `02` (STX) |
 | `46` | Indicates some sort of request, “F”, also seeing `52` “R”, and `44` “D”  |
 | `46` | Request code - this is "Q", seems to always be ASCII  |
 |      | Additional payload - often seems to be ASCII, but not always  |
 | `97` | Sum of bytes after `02` to end of payload |
+| `03` | Packets end `03` (ETX)  |
 
 **Acknowledgement**
 | Hex  | Description       |
@@ -22,12 +23,12 @@ The packet format uses ASCII a lot, and each packet starts with STX (`0x02`), en
 **Packet format (example reply)**
 | Hex  | Description       |
 | ---- | ----------------- |
-| `02` | Packets start 02  |
+| `02` | Packets start `02` (STX) |
 | `47` | Indicates reply, “G”, one more than request, also seen `53` “S”, and `45` “E”  |
 | `51` | Matching request code - this is “Q”  |
 | `31` `44` `30` `30` | Payload. This example is `1D00`  |
 | `6D` | Sum of bytes after 02 to end of payload |
-
+| `03` | Packets end `03` (ETX)  |
 
 **Acknowledgement**
 | Hex  | Description       |
