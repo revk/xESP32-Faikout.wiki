@@ -11,6 +11,7 @@ New software is normally updated automatically. But there are three levels of re
 ## 2024-02 Beta
 
 - GoveeLife GVH5105 BLE support
+- More controls and options for CN_WIRED testing
 
 ## 2024-02-11 Issue
 
