@@ -13,6 +13,7 @@ New software is normally updated automatically. But there are three levels of re
 - GoveeLife GVH5105 BLE support
 - Much simpler controls for which protocol to use (`nos21`, `nox50a`, `nocnwired`, `noswaptx`, `noswaprx`)
 - More controls and options for CN_WIRED testing
+- Fix settings password stuff
 
 ## 2024-02-11 Issue
 
