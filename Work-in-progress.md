@@ -8,6 +8,13 @@ New software is normally updated automatically. But there are three levels of re
 2. *Beta* release, more often, tested first, new features - you can set your unit to load *beta* releases.
 3. *Test* live builds, this is on `test.revk.uk` and may not be stable, only use if I ask you to by changing `otahost`.
 
+## 2024-02 Beta
+
+- More work on CN_WIRED, we could do with a tester with an oscilloscope
+- Tweak to CN_WIRED swing/LED
+- Include copies of the 8266 back port binaries
+- Handling (ignoring) extra decimal places on setting temp for daikin auto over HA
+
 ## 2024-02-15 Release
 
 - GoveeLife GVH5105 BLE support
