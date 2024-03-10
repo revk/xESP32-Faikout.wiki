@@ -8,6 +8,11 @@ New software is normally updated automatically. But there are three levels of re
 2. *Beta* release, more often, tested first, new features - you can set your unit to load *beta* releases.
 3. *Test* live builds, this is on `test.revk.uk` and may not be stable, only use if I ask you to by changing `otahost`.
 
+## 2024-03 Beta
+
+- Started on Altherma_S handling
+- Minor tweaks to upgrade button
+
 ## 2024-02-28 Release
 
 - More work on CN_WIRED, we could do with a tester with an oscilloscope
