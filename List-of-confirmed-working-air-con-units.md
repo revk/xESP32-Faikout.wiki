@@ -52,6 +52,9 @@ The connection to the Faikin module is S21, which will usually have 4 or 5 wires
 |FTXS35CVMB8| Old 2006 wall mount model | connection via S21 port, all seems to be working except for "Powerful" mode. Home Leave, Silent and Sensor are not available options |
 |FTXS35GVMA| 2010 Wall-Mount | S21 port. Fits perfectly inside the case.
 |FNA35A2VEB9| FAN-A9 Concealed floor standing unit | S21 port, ducted outside of unit |
+|FBA71BVLT| Ceiling(TW) | X50A with X35 |
+|CDXS50DVMT| Ceiling(TW) | Original S21 adapter (JST EKR-5) |
+|FTXS25DVMT| Wall-Mount(TW) | Original S21 adapter (JST EKR-5) |
 |FTXV**SVLT| Wall-Mount(TW) | Original S21 adapter (JST EKR-5) |
 |FTXM**RVLT| Wall-Mount(TW) | Original S21 adapter (JST EKR-5) 
 |FTXM**VVLT| Wall-Mount(TW) | Mini S21 port (JST PAP-05V-S) |
