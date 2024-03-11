@@ -53,7 +53,10 @@ The connection to the Faikin module is S21, which will usually have 4 or 5 wires
 |FTXS35GVMA| 2010 Wall-Mount | S21 port. Fits perfectly inside the case.
 |FNA35A2VEB9| FAN-A9 Concealed floor standing unit | S21 port, ducted outside of unit |
 |FTXV**SVLT| Wall-Mount(TW) | Original S21 adapter (JST EKR-5) |
+|FTXM**RVLT| Wall-Mount(TW) | Original S21 adapter (JST EKR-5) 
 |FTXM**VVLT| Wall-Mount(TW) | Mini S21 port (JST PAP-05V-S) |
+|FTHF40VVLT| Wall-Mount(TW) | S403 Connector (JST PAP-10V-S) |
+|FTHF20RVLT| Wall-Mount(TW) | S403 Connector (JST PAP-10V-S) |
 |FTKS35DVMT| Wall-Mount | Old Model(2005)|
 |FBQ50C7VEB| Concealed Ceiling Unit | Uses X50 port |
 |FTXS71LVMA| |S21 Connector present, I used 4 F-F jumper leads between main board and faikin. |
