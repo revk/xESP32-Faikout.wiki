@@ -52,8 +52,8 @@ The connection to the Faikin module is S21, which will usually have 4 or 5 wires
 |FTXS35CVMB8| Old 2006 wall mount model | connection via S21 port, all seems to be working except for "Powerful" mode. Home Leave, Silent and Sensor are not available options |
 |FTXS35GVMA| 2010 Wall-Mount | S21 port. Fits perfectly inside the case.
 |FNA35A2VEB9| FAN-A9 Concealed floor standing unit | S21 port, ducted outside of unit |
-|FTXV50SVLT| Wall-Mount | w/ ESP32-s3-n4r2|
-|FTXV41SVLT| Wall-Mount | w/ ESP32-s3-n4r2|
+|FTXV**SVLT| Wall-Mount | Original S21 adapter (JST EKR-5) | BoBo
+|FTXM**VVLT| Wall-Mount | Mini S21 port (JST PAP-05V-S) | BoBo
 |FTKS35DVMT| Wall-Mount | Old Model(2005)|
 |FBQ50C7VEB| Concealed Ceiling Unit | Uses X50 port |
 |FTXS71LVMA| |S21 Connector present, I used 4 F-F jumper leads between main board and faikin. |
@@ -66,5 +66,6 @@ The connection to the Faikin module is S21, which will usually have 4 or 5 wires
 |FTXNG09AXVJU| | S21 Connector present, joined two s21 (EH) male-to-male cables
 |FVXMxxA3V1B| Perfera Floor Standing Unit | New S21 PA Connector, needs JST EH to PA (PAP-05V-S) cable (same as new Perfera Wall-Mount). Fits in place of the original WiFi module. Most things working. Not working: Heat+, Floor Warming mode. The Led/Eye brightness can be changed setting noled to false. |
 |FTKS35CVMB8| Wall-Mount | Old Model(2004) S21 Connector 5 pin, reversed connector orientation. |
+
 
 Any not working - please advise.
