@@ -56,7 +56,8 @@ The connection to the Faikin module is S21, which will usually have 4 or 5 wires
 |CDXS50DVMT| Ceiling(TW) | Original S21 adapter (JST EKR-5) |
 |FTXS25DVMT| Wall-Mount(TW) | Original S21 adapter (JST EKR-5) |
 |FTXV**SVLT| Wall-Mount(TW) | Original S21 adapter (JST EKR-5) |
-|FTXM**RVLT| Wall-Mount(TW) | Original S21 adapter (JST EKR-5) 
+|FTXM**RVLT| Wall-Mount(TW) | Original S21 adapter (JST EKR-5) |
+|FDXV**RVLT| Wall-Mount(TW) | Original S21 adapter (JST EKR-5) |
 |FTXM**VVLT| Wall-Mount(TW) | Mini S21 port (JST PAP-05V-S) |
 |FTHF40VVLT| Wall-Mount(TW) | S403 Connector (JST PAP-10V-S) |
 |FTHF20RVLT| Wall-Mount(TW) | S403 Connector (JST PAP-10V-S) |
