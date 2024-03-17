@@ -12,6 +12,7 @@ New software is normally updated automatically. But there are three levels of re
 
 - Started on Altherma_S handling
 - Minor tweaks to upgrade button
+- `heatover` and `coolover` now signed, this may cause them to reset to `6`, not sure.
 
 ## 2024-02-28 Release
 
