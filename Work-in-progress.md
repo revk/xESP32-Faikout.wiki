@@ -10,9 +10,10 @@ New software is normally updated automatically. But there are three levels of re
 
 ## 2024-03 Beta
 
-- Started on Altherma_S handling
-- Minor tweaks to upgrade button
+- Started on Altherma_S handling.
+- Minor tweaks to upgrade button.
 - `heatover` and `coolover` now signed.
+- Added a `Wh` meter report (S21), no HA config, etc, yet.
 
 ## 2024-02-28 Release
 
