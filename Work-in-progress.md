@@ -10,7 +10,7 @@ New software is normally updated automatically. But there are three levels of re
 
 ## 2024-03 Beta
 
-- Started on Altherma_S handling.
+- Started on Altherma_S handling - now sends polls and get replies, not processed yet.
 - Minor tweaks to upgrade button.
 - `heatover` and `coolover` now signed.
 - Added a `Wh` meter report (S21), no HA config, etc, yet.
