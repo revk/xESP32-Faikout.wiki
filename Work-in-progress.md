@@ -13,6 +13,8 @@ New software is normally updated automatically. But there are three levels of re
 - Started on Altherma_S handling - now sends polls and get replies, not processed yet.
 - Minor tweaks to upgrade button.
 - `heatover` and `coolover` now signed.
+- Fix on how heat/cool adjusts are applied, I think.
+- Option to not apply adjust for reference and measured temp difference
 - Added a `Wh` meter report (S21), no HA config, etc, yet.
 
 ## 2024-02-28 Release
