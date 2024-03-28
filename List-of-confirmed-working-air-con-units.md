@@ -8,7 +8,7 @@ Current [Amazon listing (UK)](https://www.amazon.co.uk/dp/B0C2ZYXNYQ) is the mod
 
 # Connector
 
-The connection to the Faikin module is S21, which will usually have 4 or 5 wires.
+The connection to the Faikin module is S21, which will usually have 4 or 5 wires, wired 1:1 from S21 to Faikin.
 
 |Pin|Meaning|
 |---|-------|
