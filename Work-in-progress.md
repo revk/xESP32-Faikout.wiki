@@ -17,6 +17,7 @@ New software is normally updated automatically. But there are three levels of re
 - Add a `tempnoflap` to limit time between target temp changes
 - Option to not apply adjust for reference and measured temp difference
 - Added a `Wh` meter report (S21), no HA config, etc, yet.
+- Improved legacy URLs data.
 
 ## 2024-02-28 Release
 
