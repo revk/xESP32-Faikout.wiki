@@ -1,0 +1,1 @@
+This is somewhere to collect comments and advice on wiring, leads, plugs/sockets, etc.
