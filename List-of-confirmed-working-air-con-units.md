@@ -76,6 +76,6 @@ The connection to the Faikin module is S21, which will usually have 4 or 5 wires
 |FTXS40JVLT| Wall-Mount | S21 |
 |FTXM50PVMA| Wall-Mount | S21 Connector present, used 5x F-F dupont jumper cables |
 |FTXM46RVMZ| Wall-Mount | S403 Connector present, requires 5V signals, used 5x F-F dupont jumper cables then connected to header |
-
+|CTXA15AW| Stylish Wall-Mount | New S21 PA Connector, needs JST EH to PA (PAP-05V-S) cable |
 
 Any not working - please advise.
