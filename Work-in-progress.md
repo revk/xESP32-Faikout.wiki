@@ -15,7 +15,7 @@ New software is normally updated automatically. But there are three levels of re
 - Started on Altherma_S handling - now sends polls and get replies, not processed yet.
 - Minor tweaks to upgrade button.
 - `heatover` and `coolover` now signed.
-- Fix on how heat/cool adjusts are applied, I think.
+- Fix on how heat/cool adjusts are applied, I think. See set point explanation in [Advanced](https://github.com/revk/ESP32-Faikin/blob/main/Manuals/Advanced.md).
 - Add a `tempnoflap` to limit time between target temp changes.
 - Option to not apply adjust for reference and measured temp difference.
 - Option to set target based on current temp as measured on aircon.
