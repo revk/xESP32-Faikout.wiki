@@ -10,7 +10,7 @@ New software is normally updated automatically. But there are three levels of re
 
 ## 2024-04 Beta
 
-## 2024-03-30 Release
+## 2024-03-30/31 Release
 
 - Started on Altherma_S handling - now sends polls and get replies, not processed yet.
 - Minor tweaks to upgrade button.
@@ -21,6 +21,7 @@ New software is normally updated automatically. But there are three levels of re
 - Option to set target based on current temp as measured on aircon.
 - Added a `Wh` meter report (S21), no HA config, etc, yet.
 - Improved legacy URLs data.
+- Release on 30th had incorrect default for `temp.track` and you should upgrade to later release if this impacts your usage.
 
 ## 2024-02-28 Release
 
