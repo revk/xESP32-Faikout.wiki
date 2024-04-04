@@ -10,6 +10,8 @@ New software is normally updated automatically. But there are three levels of re
 
 ## 2024-04 Beta
 
+- New `no.icons` option to not show the icons on the web UI.
+
 ## 2024-03-30/31 Release
 
 - Started on Altherma_S handling - now sends polls and get replies, not processed yet.
