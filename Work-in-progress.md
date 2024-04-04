@@ -10,7 +10,8 @@ New software is normally updated automatically. But there are three levels of re
 
 ## 2024-04 Beta
 
-- New `no.icons` option to not show the icons on the web UI. So put back the ⏼ (power on/off icon).
+- New `no.icons` option to not show the icons on the web UI. So put back the ⏼ (power on/off icon) and tweaked others.
+- Added kWh energy HA config template
 
 ## 2024-03-30/31 Release
 
