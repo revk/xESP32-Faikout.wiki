@@ -12,7 +12,7 @@ New software is normally updated automatically. But there are three levels of re
 
 - New `no.icons` option to not show the icons on the web UI. So put back the ⏼ (power on/off icon) and tweaked others.
 - Added kWh energy HA config template.
-- HA `hvac_action` is now controlled by a setting as only for Faikin auto mode, and causes confusion
+- HA `hvac_action` is now controlled by a setting `no.hvacaction` as only for Faikin auto mode, and causes confusion
 
 ## 2024-03-30/31 Release
 
