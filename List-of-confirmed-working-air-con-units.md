@@ -35,7 +35,7 @@ See [Wiring](https://github.com/revk/ESP32-Faikin/wiki/Wiring)
 |FVXG35K2V1B| Nexura Series Floor Standing Unit | S21, No radiant heating control (as with official controller) |
 |FDXS50CVMB| Slim Concealed Ceiling Unit | S21, Older unit (2008) |
 |FTXJ20A2V1BW| Daikin Emura 3 | [Photos](https://github.com/revk/ESP32-Faikin/issues/54) - bought an EKRS21 cable, had to join s21 male-to-male |
-|FTXSxxG2V1B| Daikin Perfera | S21 socket with no 5V power (only 14.5). TTL 3.3V compatible. Does not allow Powerful and Eco modes. Fan, Mode, Power, H and V swing, Ext-Int-Coil temp, compressor idle state working|
+|FTXSxxG2V1B| Daikin Perfera | S21 socket with no 5V power (only 14.5). TTL 3.3V compatible. Does not allow: Powerful and Eco modes control and reporting, Power consumption, FAN quiet mode, presence sensor. Fan, Mode, Power, H and V swing, Ext-Int-Coil temp, compressor idle state working|
 |FTXPxxMxxxxx| Daikin Comfora| S21 (no lead installed), does not work with 3.3V signals. Works with 5V signal or open drain signal. See [#62](https://github.com/revk/ESP32-Faikin/issues/62)|
 |FTXS50JVMA| 2010 wall-mount | S21 |
 |FTX25K2V1B||Needs newest model, with 5V Tx working|
