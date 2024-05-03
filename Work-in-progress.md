@@ -16,6 +16,7 @@ New software is normally updated automatically. But there are three levels of re
 - Slight tweak to `thermostat` mode to remove the `pushtemp`/`switchtemp` and make reference set point the hysteresis point.
 - Changed settings around, `debug` is main one for S21 debugging
 - Latest ESP IDF `5.2.1` (involved some BLE settings changes to compile, so please advise if any issues)
+- `"state_class":"key` in HA config
 
 ## 2024-03-30/31 Release
 
