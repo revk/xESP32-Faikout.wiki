@@ -17,6 +17,7 @@ New software is normally updated automatically. But there are three levels of re
 - Changed settings around, `debug` is main one for S21 debugging
 - Latest ESP IDF `5.2.1` (involved some BLE settings changes to compile, so please advise if any issues)
 - `"state_class":"key` in HA config
+- New library updates allowing re-ordering of MQTT topics.
 
 ## 2024-03-30/31 Release
 
