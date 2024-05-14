@@ -8,7 +8,11 @@ New software is normally updated automatically. But there are three levels of re
 2. *Beta* release, more often, tested first, new features - you can set your unit to load *beta* releases.
 3. *Test* live builds, this is on `test.revk.uk` and may not be stable, only use if I ask you to by changing `otahost`.
 
-## 2024-04 Beta
+## 2024-05 Beta
+
+- Nothing yet
+
+## 2024-05-14 Release
 
 - New `no.icons` option to not show the icons on the web UI. So put back the ⏼ (power on/off icon) and tweaked others.
 - Added kWh energy HA config template.
