@@ -10,7 +10,7 @@ New software is normally updated automatically. But there are three levels of re
 
 ## 2024-05 Beta
 
-- Nothing yet
+- Device class energy added (HA)
 
 ## 2024-05-14 Release
 
