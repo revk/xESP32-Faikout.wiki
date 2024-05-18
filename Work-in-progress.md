@@ -11,6 +11,7 @@ New software is normally updated automatically. But there are three levels of re
 ## 2024-05 Beta
 
 - Device class energy added (HA)
+- Fix DNS for manual IP settings
 
 ## 2024-05-14 Release
 
