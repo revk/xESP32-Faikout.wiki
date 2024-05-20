@@ -12,7 +12,7 @@ The connection to the Faikin module is S21, which will usually have 4 or 5 wires
 |4|12V, or 14V, or some such - used to power Faikin|
 |5|GND|
 
-## Cabling
+# Cabling
 
 If you have the existing Daikin wifi unit on a cable with 5 pin `S21` plug, it is simply a matter of changing it to the `Faikin` module. However, in other cases you may need to obtain a cable and connect to your air-con unit. The S21 cable is *one to one* wired, i.e. pin 1 to pin 1. Note that Pin 5 is ⏚.
 
