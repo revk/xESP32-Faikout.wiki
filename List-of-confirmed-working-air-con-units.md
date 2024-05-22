@@ -76,5 +76,5 @@ See [Wiring](https://github.com/revk/ESP32-Faikin/wiki/Wiring)
 |FTXA25C2V1BS| Stylish Wall-Mount | S21 (new style JST PAP-05V-S connector so requires a cable with that or the EKRS21 to convert it back to JST EH-5; pinout is the same either way). Built-in wifi has its own connector, not S21, so I left that alone. I used EHR-5, BEH-001T-P0.6, PAP-05V-S, SPHD-001T-P0.5 and 24 AWG multicore to make a cable (crimp tool required). Ideal cable length is 35-37cm. There's space underneath the end wiring panel to tape the Faikin to. |
 |FTXMxxA2V1B| Perfera 2024 | S21 Connector present
 |ATX35JV1B| Daikin 'Siesta' Wall-mount | No native S21, used a KRP980B1 wired remote interface board. |
-
+|FTXS35K3V1B| Wall-mount | Native S21, used an ESP C3 supermini with a tranformer from 14Vcc to 5Vcc and a logic TTL converter for Rx and Tx. |
 Any not working - please advise.
