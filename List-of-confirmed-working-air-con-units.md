@@ -1,6 +1,6 @@
 Please update this if you use the Faikin and find it works with your model.
 
-The code should work were a `BRP069B41`, `BRP069C41`, or similar WiFi modules work connecting to `S21` or `X50` ports.
+The code should work with a `BRP069B41`, `BRP069C41`, or similar WiFi modules work connecting to `S21` or `X50` ports.
 
 Mostly models will be `S21` unless otherwise specified. Please do add more detail if you can, or ask in a discussion.
 
