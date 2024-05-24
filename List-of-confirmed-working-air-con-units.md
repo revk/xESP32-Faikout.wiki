@@ -8,7 +8,7 @@ Current [Amazon listing (UK)](https://www.amazon.co.uk/dp/B0C2ZYXNYQ) is the mod
 
 # Connector
 
-See [Wiring](https://github.com/revk/ESP32-Faikin/wiki/Wiring)
+See [Wiring](https://github.com/revk/ESP32-Faikin/wiki/Wiring).
 
 # Known working models
 
