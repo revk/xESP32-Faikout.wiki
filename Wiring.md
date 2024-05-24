@@ -18,14 +18,16 @@ If you have the existing Daikin wifi unit on a cable with 5 pin `S21` plug, it i
 
 The S21 plug needed is a JST EH Female Connector, 2.5mm Pitch, 5 Way, 1 Row, which needs pins and crimps as well. JST crimps are expensive, other alternatives should be useable for the purpose.
 
+A JST EH male connector is present on the Faikin too.
+
 It is also possible to buy pre crimped cables in various lengths, to make up your own cables.
 
 | Part | Manuf. P/N | RS | DigiKey |
 | ---- | ------ | -- | ------- |
 | Female Connector | EHR-5 | [311-6237](https://uk.rs-online.com/web/p/wire-housings-plugs/3116237) | [455-1003-ND](https://www.digikey.co.uk/en/products/detail/jst-sales-america-inc/EHR-5/527227) |
 | Female Crimp Terminal | SEH-001T-P0.6 | [123-5946](https://uk.rs-online.com/web/p/crimp-contacts/1235946) (min qty 250) | [455-1042-1-ND](https://www.digikey.co.uk/en/products/detail/jst-sales-america-inc/SEH-001T-P0-6/527267) |
-| 12" Lead | ASEHSEH22K305 | | [455-3104-ND](https://www.digikey.co.uk/en/products/detail/jst-sales-america-inc/ASEHSEH22K305/6009480) |
-| 6" Lead | ASEHSEH22K152 | | [455-3103-ND](https://www.digikey.co.uk/en/products/detail/jst-sales-america-inc/ASEHSEH22K152/6009479) |
+| 12" EH Lead | ASEHSEH22K305 | | [455-3104-ND](https://www.digikey.co.uk/en/products/detail/jst-sales-america-inc/ASEHSEH22K305/6009480) |
+| 6" EH Lead | ASEHSEH22K152 | | [455-3103-ND](https://www.digikey.co.uk/en/products/detail/jst-sales-america-inc/ASEHSEH22K152/6009479) |
 
 **WARNING** Messing about in your air-con unit can be dangerous with live power, and could damage the unit. Take all precautions necessary and you mess with your air-con unit at your own risk! Note, `X403` is a non isolated version of `S21` so if you wire to that your Faikin will be live, so needs to be inside the case somewhere, and don't wire anything while the power is on... See [X403](https://github.com/revk/ESP32-Faikin/issues/208).
 
