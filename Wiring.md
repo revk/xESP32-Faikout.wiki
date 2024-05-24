@@ -20,14 +20,18 @@ The S21 plug needed is a JST EH Female Connector, 2.5mm Pitch, 5 Way, 1 Row, whi
 
 A JST EH male connector is present on the Faikin too.
 
+Note that for some models, the S21 socket may vary, and may not be a JST EH male connector (in some cases, it is a JST PAP). Some experience can be found across discussions and issues in this repo, and also on the [list of confirmed working air con units](https://github.com/revk/ESP32-Faikin/wiki/List-of-confirmed-working-air-con-units) page so check before ordering. Adapter cables can be sourced, but it is still possible to build your own.
+
 It is also possible to buy pre crimped cables in various lengths, to make up your own cables.
 
-| Part | Manuf. P/N | RS | DigiKey |
-| ---- | ------ | -- | ------- |
-| Female Connector | EHR-5 | [311-6237](https://uk.rs-online.com/web/p/wire-housings-plugs/3116237) | [455-1003-ND](https://www.digikey.co.uk/en/products/detail/jst-sales-america-inc/EHR-5/527227) |
-| Female Crimp Terminal | SEH-001T-P0.6 | [123-5946](https://uk.rs-online.com/web/p/crimp-contacts/1235946) (min qty 250) | [455-1042-1-ND](https://www.digikey.co.uk/en/products/detail/jst-sales-america-inc/SEH-001T-P0-6/527267) |
-| 12" EH Lead | ASEHSEH22K305 | | [455-3104-ND](https://www.digikey.co.uk/en/products/detail/jst-sales-america-inc/ASEHSEH22K305/6009480) |
-| 6" EH Lead | ASEHSEH22K152 | | [455-3103-ND](https://www.digikey.co.uk/en/products/detail/jst-sales-america-inc/ASEHSEH22K152/6009479) |
+| Part | Manuf. P/N | RS | DigiKey | Comment |
+| ---- | ------ | -- | ------- | ------- |
+| Female Connector (EH) | EHR-5 | [311-6237](https://uk.rs-online.com/web/p/wire-housings-plugs/3116237) | [455-1003-ND](https://www.digikey.co.uk/en/products/detail/jst-sales-america-inc/EHR-5/527227) | Used on the Faikin and older S21 connectors; probably the part you will want some of |
+| Female Crimp Terminal (EH) | SEH-001T-P0.6 | [123-5946](https://uk.rs-online.com/web/p/crimp-contacts/1235946) (min qty 250) | [455-1042-1-ND](https://www.digikey.co.uk/en/products/detail/jst-sales-america-inc/SEH-001T-P0-6/527267) | |
+| 12" EH Lead | ASEHSEH22K305 | | [455-3104-ND](https://www.digikey.co.uk/en/products/detail/jst-sales-america-inc/ASEHSEH22K305/6009480) | |
+| 6" EH Lead | ASEHSEH22K152 | | [455-3103-ND](https://www.digikey.co.uk/en/products/detail/jst-sales-america-inc/ASEHSEH22K152/6009479) | |
+| Female Connector (PH) | PAP-05V-S | | [455-1489-ND](https://www.digikey.co.uk/en/products/detail/jst-sales-america-inc/PAP-05V-S/759977) | Used on some newer S21 connectors |
+| Female Crimp Terminal (PH) | SPHD-001T-P0.5 | | [455-1325-1-ND](https://www.digikey.co.uk/en/products/detail/jst-sales-america-inc/SPHD-001T-P0-5/608766) | |
 
 **WARNING** Messing about in your air-con unit can be dangerous with live power, and could damage the unit. Take all precautions necessary and you mess with your air-con unit at your own risk! Note, `X403` is a non isolated version of `S21` so if you wire to that your Faikin will be live, so needs to be inside the case somewhere, and don't wire anything while the power is on... See [X403](https://github.com/revk/ESP32-Faikin/issues/208).
 
