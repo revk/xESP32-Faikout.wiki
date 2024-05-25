@@ -59,13 +59,13 @@ See [Wiring](https://github.com/revk/ESP32-Faikin/wiki/Wiring).
 |FTKS35DVMT| Wall-Mount | Old Model(2005)|
 |FBQ50C7VEB| Concealed Ceiling Unit | Uses X50 port |
 |FTXS71LVMA| |S21 Connector present, I used 4 F-F jumper leads between main board and faikin. |
-|FTXA42A2V1| Stylish 2022 | S21 Connector present, used 1x 5016537, 1x EKRS21. fits perfectly in place of the original WiFi module
-|CTXM15R| Perfera 2021 | S21 Connector present, used 1x 5016537, 1x EKRS21. fits perfectly in place of the original WiFi module
-|FTXM20R| Perfera 2021 | S21 Connector present, used 1x 5016537, 1x EKRS21. fits perfectly in place of the original WiFi module
-|FTXR42EV| Wall-Mount | S21 Connector. Everything working correctly except specific humidity modes and outside air renewal of Ururu Sarara models.
-|FTXR12WVJUW9|Wall-Mount Emura Series| S21 connector. Cable was factory provided. Module easily fits in mounting location for OEM module.
-|FTXS25LVMA| | S21 Connector present, used 5x F-F dupont jumper cables
-|FTXNG09AXVJU| | S21 Connector present, joined two s21 (EH) male-to-male cables
+|FTXA42A2V1| Stylish 2022 | S21 Connector present, used 1x 5016537, 1x EKRS21. fits perfectly in place of the original WiFi module |
+|CTXM15R| Perfera 2021 | S21 Connector present, used 1x 5016537, 1x EKRS21. fits perfectly in place of the original WiFi module |
+|FTXM20R| Perfera 2021 | S21 Connector present, used 1x 5016537, 1x EKRS21. fits perfectly in place of the original WiFi module |
+|FTXR42EV| Wall-Mount | S21 Connector. Everything working correctly except specific humidity modes and outside air renewal of Ururu Sarara models. |
+|FTXR12WVJUW9|Wall-Mount Emura Series| S21 connector. Cable was factory provided. Module easily fits in mounting location for OEM module. |
+|FTXS25LVMA| | S21 Connector present, used 5x F-F dupont jumper cables |
+|FTXNG09AXVJU| | S21 Connector present, joined two s21 (EH) male-to-male cables |
 |FVXMxxA3V1B| Perfera Floor Standing Unit | New S21 PA Connector, needs JST EH to PA (PAP-05V-S) cable (same as new Perfera Wall-Mount). Fits in place of the original WiFi module. Most things working. Not working: Heat+, Floor Warming mode. The Led/Eye brightness can be changed setting noled to false. |
 |FTKS35CVMB8| Wall-Mount | Old Model(2004) S21 Connector 5 pin, reversed connector orientation. |
 |FTXS40JVLT| Wall-Mount | S21 |
@@ -74,8 +74,8 @@ See [Wiring](https://github.com/revk/ESP32-Faikin/wiki/Wiring).
 |CTXA15AW| Stylish Wall-Mount | New S21 PA Connector, needs JST EH to PA (PAP-05V-S) cable |
 |FTXA50C2V1BW| Stylish Wall-Mount | S21, needs EKRS21, used 30cm 5xF-F Dupont, works with installed original wifi BRP069C4x | 
 |FTXA25C2V1BS| Stylish Wall-Mount | S21 (new style JST PAP-05V-S connector so requires a cable with that or the EKRS21 to convert it back to JST EH-5; pinout is the same either way). Built-in wifi has its own connector, not S21, so I left that alone. I used EHR-5, BEH-001T-P0.6, PAP-05V-S, SPHD-001T-P0.5 and 24 AWG multicore to make a cable (crimp tool required). Ideal cable length is 35-37cm. There's space underneath the end wiring panel to tape the Faikin to. |
-|FTXMxxA2V1B| Perfera 2024 | S21 Connector present
+|FTXMxxA2V1B| Perfera 2024 | S21 Connector present |
 |ATX35JV1B| Daikin 'Siesta' Wall-mount | No native S21, used a KRP980B1 wired remote interface board. |
-|FTXS35K3V1B| Wall-mount | Native S21, used an ESP C3 supermini with a tranformer from 14Vcc to 5Vcc and a logic TTL converter for Rx and Tx. |
+|FTXS35K3V1B| Wall-mount | Native S21, used an ESP C3 supermini with a transformer from 14Vcc to 5Vcc and a logic TTL converter for Rx and Tx. |
 |FTXA35C2V1B| Stylish Wall-Mount | S21 Connector present |
 Any not working - please advise.
