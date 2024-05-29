@@ -14,6 +14,7 @@ New software is normally updated automatically. But there are three levels of re
 - Fix DNS for manual IP settings
 - new `alwaysquiet` setting that sets night mode not auto
 - Library update, `prefix` changed to `topic` e.g. `topiccommand`
+- Library update, new `topicgroup` to allow multiple devices to be addressed with a single command
 - Library update, new `wifiuptime` to shut down WiFi after a time
 
 ## 2024-05-14 Release
