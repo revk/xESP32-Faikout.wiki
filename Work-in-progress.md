@@ -13,6 +13,8 @@ New software is normally updated automatically. But there are three levels of re
 - Device class energy added (HA)
 - Fix DNS for manual IP settings
 - new `alwaysquiet` setting that sets night mode not auto
+- Library update, `prefix` changed to `topic` e.g. `topiccommand`
+- Library update, new `wifiuptime` to shut down WiFi after a time
 
 ## 2024-05-14 Release
 
