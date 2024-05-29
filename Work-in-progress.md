@@ -12,6 +12,7 @@ New software is normally updated automatically. But there are three levels of re
 
 - Device class energy added (HA)
 - Fix DNS for manual IP settings
+- new `alwaysquiet` setting that sets night mode not auto
 
 ## 2024-05-14 Release
 
