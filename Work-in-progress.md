@@ -19,6 +19,7 @@ New software is normally updated automatically. But there are three levels of re
 - Library update, fix order off app/hostname when using `prefixapp` and `prefix host`
 - Update HA config to understand `prefixapp` and `prefixhost` settings
 - Update HA to use a `state` message, e.g. `state/hostname/ha`, instead of top level MAC
+- Minor tweaks to legacy URL handling
 
 ## 2024-05-14 Release
 
