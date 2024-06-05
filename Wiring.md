@@ -14,15 +14,23 @@ The connection to the Faikin module is S21, which will usually have 4 or 5 wires
 
 # Cabling
 
-If you have the existing Daikin wifi unit on a cable with 5 pin `S21` plug, it is simply a matter of changing it to the `Faikin` module. However, in other cases you may need to obtain a cable and connect to your air-con unit. The S21 cable is *one to one* wired, i.e. pin 1 to pin 1. Note that Pin 5 is ⏚.
+A JST EH Male Connector is present on the Faikin.
 
-The S21 plug needed is a JST EH Female Connector, 2.5mm Pitch, 5 Way, 1 Row, which needs pins and crimps as well. JST crimps are expensive, other alternatives should be useable for the purpose.
+If you have the existing Daikin wifi unit on a cable with 5 pin `S21` plug, it is simply a matter of changing it to the `Faikin` module. However, in other cases you may need to make/obtain a cable and connect to your air-con unit, and it is possible to use both the `Faikin` and the Daikin wifi unit at the same time.
 
-A JST EH male connector is present on the Faikin too.
+The S21 cable is *one to one* wired, i.e. Pin 1 to Pin 1. Note that Pin 5 is ⏚.
 
-Note that for some models, the S21 socket may vary, and may not be a JST EH male connector (in some cases, it is a JST PAP). Some experience can be found across discussions and issues in this repo, and also on the [list of confirmed working air con units](https://github.com/revk/ESP32-Faikin/wiki/List-of-confirmed-working-air-con-units) page so check before ordering. Adapter cables can be sourced, but it is still possible to build your own.
+On older models, the S21 plug that is therefore needed is a JST EH Female Connector, 2.5mm Pitch, 5 Way, 1 Row.
 
-It is also possible to buy pre crimped cables in various lengths, to make up your own cables.
+On newer models, the S21 plug is a JST PAP Male Connector.
+
+Some experience can be found across discussions and issues in this repo, and also on the [list of confirmed working air con units](https://github.com/revk/ESP32-Faikin/wiki/List-of-confirmed-working-air-con-units) page so check before ordering parts.
+
+While adapter cables can be sourced (from PAP to EH, such as the [EKRS21](https://aircon-online.co.uk/product/wire-harness-for-new-s21-port/)), it is still possible to build your own.
+
+It is also possible to buy pre crimped cables in various lengths. These can be trivially inserted into the plugs
+
+JST crimping tools are generally expensive, other alternatives should be useable for the purpose.
 
 | Part | Manuf. P/N | RS | DigiKey | Comment |
 | ---- | ------ | -- | ------- | ------- |
