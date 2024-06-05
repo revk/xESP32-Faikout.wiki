@@ -14,7 +14,7 @@ The connection to the Faikin module is S21, which will usually have 4 or 5 wires
 
 # Cabling
 
-A JST EH Male Connector is present on the Faikin.
+A JST EH Male 5 Way Connector is present on the Faikin.
 
 If you have the existing Daikin wifi unit on a cable with 5 pin `S21` plug, it is simply a matter of changing it to the `Faikin` module. However, in other cases you may need to make/obtain a cable and connect to your air-con unit, and it is possible to use both the `Faikin` and the Daikin wifi unit at the same time.
 
