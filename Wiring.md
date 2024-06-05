@@ -28,9 +28,9 @@ Some experience can be found across discussions and issues in this repo, and als
 
 While adapter cables can be sourced (from PAP to EH, such as the [EKRS21](https://aircon-online.co.uk/product/wire-harness-for-new-s21-port/)), it is still possible to build your own.
 
-It is also possible to buy pre crimped cables in various lengths. These can be trivially inserted into the plugs
+It is also possible to buy pre crimped cables (with PAP or EH pins on either end) in various lengths. These can be trivially inserted into the plugs.
 
-JST crimping tools are generally expensive, other alternatives should be useable for the purpose.
+JST crimping tools are generally expensive, other alternatives, such as the ENGINEER PA-09 should be suitable for the purpose.
 
 | Part | Manuf. P/N | RS | DigiKey | Comment |
 | ---- | ------ | -- | ------- | ------- |
