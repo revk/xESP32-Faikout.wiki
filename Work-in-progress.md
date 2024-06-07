@@ -19,8 +19,7 @@ New software is normally updated automatically. But there are three levels of re
 - new `alwaysquiet` setting that sets night mode not auto
 - Library update, `prefix` changed to `topic` e.g. `topiccommand`
 - Library update, new `topicgroup` to allow multiple devices to be addressed with a single command
-- Library update, new `wifiuptime` to shut down WiFi after a time
-- Library update, fix order off app/hostname when using `prefixapp` and `prefix host`
+- Library update, fix order of app/hostname when using `prefixapp` and `prefix host`
 - Update HA config to understand `prefixapp` and `prefixhost` settings
 - Update HA to use a `state` message, e.g. `state/hostname/ha`, instead of top level MAC
 - Minor tweaks to legacy URL handling
