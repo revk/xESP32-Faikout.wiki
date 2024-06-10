@@ -10,6 +10,10 @@ New software is normally updated automatically. But there are three levels of re
 
 ## 2024-06 Beta
 
+-
+
+## 2024-06-10 Release
+
 - New `noguessnight` mode which assumes nothing else will set auto when we have set night, so caching night mode
 - Corrected `action_topic` (broken in last release, sorry)
 
