@@ -10,7 +10,7 @@ New software is normally updated automatically. But there are three levels of re
 
 ## 2024-06 Beta
 
--
+- Changed `mode` for `auto` to `heat_cool`.
 
 ## 2024-06-10 Release
 
