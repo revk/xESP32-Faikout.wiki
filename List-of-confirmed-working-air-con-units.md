@@ -79,5 +79,6 @@ See [Wiring](https://github.com/revk/ESP32-Faikin/wiki/Wiring).
 |FTXS35K3V1B| Wall-mount | Native S21, used an ESP C3 supermini with a transformer from 14Vcc to 5Vcc and a logic TTL converter for Rx and Tx. |
 |FTXA35C2V1B| Stylish Wall-Mount | S21 Connector present |
 |FTKU35BV1MF| Daikin Deluxe (Wall-Mount) | S21 Connector present, used 30cm 5pin JST EHR 2.5mm to Dupont cable. Powerful, Eco+ mode not support |
+|ATXF25E| Siesta Wall-Mount | Used S403 Connector [with a pin-to-pin custom cable](https://github.com/revk/ESP32-Faikin/issues/208#issuecomment-2173356231)|
 
 Any not working - please advise.
