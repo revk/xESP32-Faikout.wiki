@@ -12,8 +12,9 @@ New software is normally updated automatically. But there are three levels of re
 
 - Changed `mode` for `auto` to `heat_cool`.
 - Correct S21 temp handing in Dry and Auto mode
-- Added HA availability (experimental)
-- Additional HA switches (experimental)
+- Added HA availability
+- Additional HA switches
+- HA topic change to base state topic (to allow for LWT and availability), HA should cope with change
 
 ## 2024-06-10 Release
 
