@@ -15,6 +15,7 @@ New software is normally updated automatically. But there are three levels of re
 - Added HA availability
 - Additional HA switches
 - HA topic change to base state topic (to allow for LWT and availability), HA should cope with change
+- Option to make fan frequency `rpm` not `Hz`
 
 ## 2024-06-10 Release
 
