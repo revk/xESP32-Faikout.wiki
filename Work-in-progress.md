@@ -10,7 +10,7 @@ New software is normally updated automatically. But there are three levels of re
 
 ## 2024-06 Beta
 
-- Changed `mode` for `auto` to `heat_cool`.
+- HA Changed `mode` for `auto` to `heat_cool`.
 - Correct S21 temp handing in Dry and Auto mode
 - HA Availability
 - HA Option for additional switches
