@@ -83,6 +83,7 @@ See [Wiring](https://github.com/revk/ESP32-Faikin/wiki/Wiring).
 |FTKU35BV1MF| Daikin Deluxe (Wall-Mount) | S21 Connector present, used 30cm 5pin JST EHR 2.5mm to Dupont cable. Powerful, Eco+ mode not support |
 |ATXF25E| Siesta Wall-Mount | Used S403 Connector [with a pin-to-pin custom cable](https://github.com/revk/ESP32-Faikin/issues/208#issuecomment-2173356231)|
 |FTXMxxR2V1B| Perfera Wall-Mount | S21 Connector on upper PCB at the upper side - isolated from mains - PAP connector - 5V supply voltage available and working fine with a ESP32 WROOM |
+|FTXM35R| Perfera Wall-Mount | Used the new S21 JST-PA Connector with 2.0mm pitch, [see pictures for details](https://imgur.com/a/8W8kXKi).
 
 
 Any not working - please advise.
