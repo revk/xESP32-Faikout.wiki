@@ -86,5 +86,5 @@ See [Wiring](https://github.com/revk/ESP32-Faikin/wiki/Wiring).
 |FTXM35R| Perfera Wall-Mount | Used the new S21 JST-PA Connector with 2.0mm pitch, [see pictures for details](https://imgur.com/a/8W8kXKi).
 |FTXV71WVMA| Daikin Cora Reverse Cycle Split System (Australian model) | Direct to S403 connector, no mods needed, 2mm JST Shaved down fits. High Voltage Caution required|
 |ATXC25CV1B| Wall-mount | Native S21, used an ESP C6 with a bump converter from 14Vcc to 5Vcc and a logic TTL converter for Rx and Tx. Not all queries working - getting NAK from S21 for RH/RI/Ra/RL queries |
+|FTXF35C5V1B| Wall-mount 2021/06 | Native S21, the supplied connector did not work. But a set of female to female dupont cables did the job. |
 Any not working - please advise.
-|FTXF35C5V1B| Wall-mount 2021/06 | Native S21, the supplied connector did not work. But a set of female to female dupont cables did the job. 
