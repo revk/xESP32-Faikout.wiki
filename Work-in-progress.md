@@ -16,8 +16,9 @@ New software is normally updated automatically. But there are three levels of re
 - HA Option for additional switches
 - HA Topic change to base state topic (to allow for LWT and availability), HA should cope with change
 - HA Option to make fan frequency `rpm` not `Hz`
+- HA Option for force 1C steps
 - Library fix for wifi passwords over 32 characters long
-- Improvements to CN_WIRED
+- Improvements to CN_WIRED (thanks for help on that)
 
 ## 2024-06-10 Release
 
