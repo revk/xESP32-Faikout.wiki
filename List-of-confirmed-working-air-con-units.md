@@ -91,6 +91,6 @@ See [Wiring](https://github.com/revk/ESP32-Faikin/wiki/Wiring).
 |FTXF35C5V1B| Wall-mount 2021/06 | Native S21, the supplied connector did not work. But a set of female to female dupont cables did the job. 
 |FTXG26EV1BW| Wall-Mount | Native S21, the supplied connector did work but a female to female cables required.| 
 |FTXF35E5V1B| Sensira Wall-Mounted | S403 connector |
-|CTXM25RVMA, CTXM35RVMA| Australian indoor wall mounted 2.5/3.5kW Cora unit for R32 multi split system|S403 connector with XAP-10V-1 connector|
-|CTXM60RVMA| Australian indoor wall mounted 6kW Cora unit for R32 multi split system|S403 connector with [slightly misfitting](https://github.com/revk/ESP32-Faikin/issues/317#issuecomment-2155758144) JST PAP-10V-S connector|
+|CTXM25RVMA, CTXM35RVMA| Australian indoor wall mounted 2.5/3.5kW Cora unit for R32 multi split system|S403 connector with XAP-10V-1 connector. [Very likely will work on CT(X/K)M(20/25/35/42)RVMA](https://github.com/revk/ESP32-Faikin/issues/208#issuecomment-2277969191) |
+|CTXM60RVMA| Australian indoor wall mounted 6kW Cora unit for R32 multi split system|S403 connector with [slightly misfitting](https://github.com/revk/ESP32-Faikin/issues/208#issuecomment-2277969191) JST PAP-10V-S connector. Very likely will work also on CT(X/K)M(50/60/71)RVMA|
 Any not working - please advise.
