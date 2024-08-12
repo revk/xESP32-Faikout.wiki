@@ -8,7 +8,9 @@ New software is normally updated automatically. But there are three levels of re
 2. *Beta* release, more often, tested first, new features - you can set your unit to load *beta* releases.
 3. *Test* live builds, this is on `test.revk.uk` and may not be stable, only use if I ask you to by changing `otahost`.
 
-## 2024-06 Beta
+## 2024-08 Beta
+
+## 2024-09-12 Release
 
 - HA Changed `mode` for `auto` to `heat_cool`.
 - Correct S21 temp handing in Dry and Auto mode
