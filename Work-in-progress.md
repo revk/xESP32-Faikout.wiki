@@ -12,7 +12,7 @@ New software is normally updated automatically. But there are three levels of re
 
 - Additional HA switches
 - Finally found S21 for night/quiet mode, so changed to use that - please test and let me know!
-- S21 debug MQTT logs are broken somehow, fixing
+- S21 debug MQTT logs were broken.
 
 ## 2024-08-12 Release
 
