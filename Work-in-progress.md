@@ -10,6 +10,8 @@ New software is normally updated automatically. But there are three levels of re
 
 ## 2024-08 Beta
 
+- Additional HA switches
+
 ## 2024-09-12 Release
 
 - HA Changed `mode` for `auto` to `heat_cool`.
