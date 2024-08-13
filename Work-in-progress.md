@@ -11,6 +11,7 @@ New software is normally updated automatically. But there are three levels of re
 ## 2024-08 Beta
 
 - Additional HA switches
+- Finally found S21 for night/quiet mode, so changed to use that - please test and let me know!
 
 ## 2024-08-12 Release
 
