@@ -48,6 +48,7 @@ JST crimping tools are generally expensive, other alternatives, such as the ENGI
 | Female Crimp Terminal (PH) | SPHD-001T-P0.5 | | [455-1325-1-ND](https://www.digikey.co.uk/en/products/detail/jst-sales-america-inc/SPHD-001T-P0-5/608766) | |
 | 12" PH Lead | APAPA22K305 | | [455-3086-ND](https://www.digikey.co.uk/en/products/detail/jst-sales-america-inc/APAPA22K305/6009462) | |
 | 6" PH Lead | APAPA22K152 | | [455-3085-ND](https://www.digikey.co.uk/en/products/detail/jst-sales-america-inc/APAPA22K152/6009461) | |
+| Jumper wire | | | | [Amazon](https://www.amazon.co.uk/dp/B01EV70C78) and many others |
 
 **WARNING** Messing about in your air-con unit can be dangerous with live power, and could damage the unit. Take all precautions necessary and you mess with your air-con unit at your own risk! Note, `X403` is a non isolated version of `S21` so if you wire to that your Faikin will be live, so needs to be inside the case somewhere, and don't wire anything while the power is on... See [X403](https://github.com/revk/ESP32-Faikin/issues/208).
 
