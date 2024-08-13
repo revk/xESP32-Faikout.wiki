@@ -10,9 +10,10 @@ New software is normally updated automatically. But there are three levels of re
 
 ## 2024-08 Beta
 
-- Additional HA switches
+- Additional HA switches of econo, comfort, etc.
 - Finally found S21 for night/quiet mode, so changed to use that - please test and let me know!
-- S21 debug MQTT logs were broken.
+- Removed the bodges for `alwaysnight` and `noguessnight` now we have the new message, fallback to *night* if that is what was set still exists if no `RG` message works.
+- S21 debug MQTT logs were broken, fixed, and added hex log option
 
 ## 2024-08-12 Release
 
