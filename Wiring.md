@@ -14,6 +14,8 @@ The connection to the Faikin module is S21, which will usually have 4 or 5 wires
 
 # Cabling
 
+<img src='https://github.com/user-attachments/assets/7353363a-e435-4ccf-a333-1b3652969e84' align=right width=25%>
+
 A JST EH Male 5 Way Connector is present on the Faikin.
 
 If you have the existing Daikin wifi unit on a cable with 5 pin `S21` plug, it is simply a matter of changing it to the `Faikin` module. However, in other cases you may need to make/obtain a cable and connect to your air-con unit, and it is possible to use both the `Faikin` and the Daikin wifi unit at the same time.
@@ -23,6 +25,10 @@ The S21 cable is *one to one* wired, i.e. Pin 1 to Pin 1. Note that Pin 5 is ⏚
 On older models, the S21 plug that is therefore needed is a JST EH Female Connector, 2.5mm Pitch, 5 Way, 1 Row.
 
 On newer models, the S21 plug is a JST PAP Male Connector.
+
+It is also possible, in most cases, to use *jumper wire*, which is a quick and easy way to connect.
+
+If using an X10A connector, it seems pin 4 (12V) is not present, but pin 1 (5V) has enough power to run the Faikin. In that case run pin 1 (5V) from the X10A to pin 4 on the Faikin (12V). The Faikin can power from 4V to 36V on pin 4;
 
 Some experience can be found across discussions and issues in this repo, and also on the [list of confirmed working air con units](https://github.com/revk/ESP32-Faikin/wiki/List-of-confirmed-working-air-con-units) page so check before ordering parts.
 
