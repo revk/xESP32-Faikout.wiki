@@ -41,11 +41,11 @@ ret=OK,htemp=24.5,hhum=-,otemp=20.5,err=0,cmpfreq=42
 
 Get sensor values (temperature, humidity, etc)
 
-### /aircon/get_scdltimer_body
+### /aircon/get_scdltimer_body?target=<integer>
 Response:
-ret=PARAM NG
+ret=OK,format=v1,target=1,en_scdltimer=1,moc=0,tuc=0,wec=0,thc=0,frc=0,sac=0,suc=0
 
-Parameters: TBD
+Parameters: target - timer ID from 1 to 3
 
 ### /aircon/get_scdltimer
 Response:
