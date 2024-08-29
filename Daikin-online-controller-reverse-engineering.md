@@ -94,6 +94,9 @@ Description: TBD
 ### /aircon/set_demand_control
 
 ### /aircon/set_price
+Parameters: price_int=<integer>,price_dec=<integer>
+
+Provided values are stored in controller's NVRAM and provided back in /aircon/get_price. No S21 commands are issued
 
 ### /aircon/set_program
 
