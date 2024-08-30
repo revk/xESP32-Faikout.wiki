@@ -77,7 +77,61 @@ ret=OK,curr_year_heat=0/0/0/0/0/0/0/0/0/0/0/0,prev_year_heat=0/0/0/0/0/0/0/0/0/0
 Response:
 ret=OK,model=135D,type=N,pv=2,cpv=2,cpv_minor=00,mid=NA,humd=0,s_humd=0,acled=0,land=0,elec=1,temp=1,temp_rng=0,m_dtct=0,ac_dst=--,disp_dry=0,dmnd=0,en_scdltmr=1,en_frate=1,en_fdir=1,s_fdir=1,en_rtemp_a=0,en_spmode=0,en_ipw_sep=0,en_mompow=0,en_onofftmr=1
 
-A/C model info and optional features
+A/C model info and optional features:
+
+* model<BR>
+model code, as reported by FC command. Four ASCII characters, reported by the A/C, are passed with no changes. The code reads as a hexadecimal number, which supposedly can be looked up in Daikin's internal model database.
+* type<BR>
+Unknown
+* pv<BR>
+Conditioner potocol version, as reported by F8 command.
+* cpv=2<BR>
+Controller Protocol Version, or Current Protocol Version. The exact purpose is unknown.
+* cpv_minor<BR>
+Controller/Current Protocol Version minor number (supposedly). 
+*mid<BR>
+TBD
+*humd<BR>
+TBD
+*s_humd<BR>
+TBD
+*acled<BR>
+TBD
+*land<BR>
+TBD
+*elec<BR>
+TBD
+*temp<BR>
+TBD
+*temp_rng<BR>
+TBD
+*m_dtct<BR>
+TBD
+*ac_dst<BR>
+TBD
+*disp_dry<BR>
+TBD
+*dmnd<BR>
+TBD
+*en_scdltmr<BR>
+Supposedly a schedule timer availability flag. Most likely not conditioner's, but controller's feature.
+*en_frate<BR>
+Fan speed control is available
+*en_fdir<BR>
+Fan direction (swing) control is available
+*s_fdir<BR>
+Available swing directions (bitmask). Bit 0 = vertical, bit 1 = horizontal<BR>
+These three bits are encoded in response to FK command. Daikin apps present fan controls depending on these values.
+*en_rtemp_a<BR>
+TBD
+*en_spmode<BR>
+TBD
+*en_ipw_sep<BR>
+TBD
+*en_mompow<BR>
+TBD
+*en_onofftm<BR>
+
 
 ### /aircon/get_timer
 Response:
@@ -94,7 +148,7 @@ Description: TBD
 ### /aircon/set_demand_control
 
 ### /aircon/set_price
-Parameters: price_int=<integer>,price_dec=<integer>
+Parameters: price_int=[integer],price_dec=[integer]
 
 Provided values are stored in controller's NVRAM and provided back in /aircon/get_price. No S21 commands are issued
 
