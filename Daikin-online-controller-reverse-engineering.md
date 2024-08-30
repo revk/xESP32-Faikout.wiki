@@ -113,7 +113,7 @@ Controller/Current Protocol Version minor number (supposedly).
 * mid<BR>
 TBD<BR>
 * humd<BR>
-TBD<BR>
+"Humidity" operation mode is available
 * s_humd<BR>
 This value is given by a combination of bit flags, returned by F2 and FK commands. BRP069B41 may report one of these values: 0, 0x10, 0x92, 0xA5, 0xB7.
 From "Daikin online controller" app disassembly, s_humd is actually bit flags:
@@ -126,7 +126,7 @@ From "Daikin online controller" app disassembly, s_humd is actually bit flags:
 * acled<BR>
 TBD<BR>
 * land<BR>
-TBD<BR>
+"Laundry" operation mode is available
 * elec<BR>
 TBD<BR>
 * temp<BR>
