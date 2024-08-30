@@ -94,7 +94,14 @@ TBD<BR>
 * humd<BR>
 TBD<BR>
 * s_humd<BR>
-TBD<BR>
+This value is given by a combination of bit flags, returned by F2 and FK commands. BRP069B41 may report one of these values: 0, 0x10, 0x92, 0xA5, 0xB7.
+From "Daikin online controller" app disassembly, s_humd is actually bit flags:
+> * bit 0 TBD
+> * bit 1 TBD
+> * bit 2 TBD
+> * bit 3 TBD
+> * bit 4 TBD
+> * bit 7 TBD
 * acled<BR>
 TBD<BR>
 * land<BR>
