@@ -122,7 +122,7 @@ From "Daikin online controller" app disassembly, s_humd is actually bit flags:
 > * bit 2 TBD
 > * bit 3 TBD
 > * bit 4 TBD
-> * bit 7 TBD
+> * bit 7 If set to 1, Online controller app does not display current humidity value
 * acled<BR>
 TBD<BR>
 * land<BR>
