@@ -6,6 +6,27 @@ This description is based on reverse engineering Daikin BRP068B41 controller. Ca
 
 List of these endpoints has been obtained by reverse engineering Daikin online controller android app. Responses listed are produced by a simulated FTXF20D5V1B. Simulator profile is based on a real unit.
 
+### Query resut
+
+Every query returns a ret= value, containing result code. From Daikin online controller app, the following codes are known:
+* UNKNOWN
+* OK - operation completed successfully
+* NG
+* IMPOSSIBLE
+* ACCOUNT_NG
+* PMODE_NG
+* LOCK_NG
+* SERIAL_NG
+* NO_RECORD
+* PART_OK
+* ADV_NG
+* THROUGH
+* NOT_DEVICE_TOKEN
+* LPW_NG
+* PARAM_NG (Parameters not good) - invalid GET query arguments given
+* INTERNAL_NG
+* STATUS_NG
+
 ## "Get" queries
 
 ### /aircon/get_control_info
