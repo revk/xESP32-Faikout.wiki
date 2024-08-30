@@ -113,16 +113,17 @@ Controller/Current Protocol Version minor number (supposedly).
 * mid<BR>
 TBD<BR>
 * humd<BR>
-"Humidity" operation mode is available
+"Humidify" operation mode is available
 * s_humd<BR>
-This value is given by a combination of bit flags, returned by F2 and FK commands. BRP069B41 may report one of these values: 0, 0x10, 0x92, 0xA5, 0xB7.
+Humidity target setting availability
 From "Daikin online controller" app disassembly, s_humd is actually bit flags:
-> * bit 0 TBD
-> * bit 1 TBD
-> * bit 2 TBD
-> * bit 3 TBD
-> * bit 4 TBD
-> * bit 7 If set to 1, Online controller app does not display current humidity value
+> * bit 0 Humidity setting is available in "Auto" mode
+> * bit 1 Humidity setting is available in "Cool" mode
+> * bit 2 Humidity setting is available in "Heat" mode
+> * bit 3 Humidity setting is available in "Fan" mode
+> * bit 4 Humidity setting is available in "Dry" mode
+> * bit 5 Humidity setting is available in "Humidify" mode
+> * bit 7 Humidity setting is available in principle
 * acled<BR>
 TBD<BR>
 * land<BR>
