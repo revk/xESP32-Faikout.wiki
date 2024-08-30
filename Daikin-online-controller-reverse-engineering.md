@@ -22,7 +22,7 @@ Every query returns a ret= value, containing result code. From Daikin online con
 * ADV_NG
 * THROUGH
 * NOT_DEVICE_TOKEN
-* LPW_NG
+* LPW_NG - Lock Password Not Good ???
 * PARAM_NG (Parameters not good) - invalid GET query arguments given
 * INTERNAL_NG
 * STATUS_NG
