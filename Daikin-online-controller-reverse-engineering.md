@@ -89,49 +89,49 @@ Conditioner potocol version, as reported by F8 command.
 Controller Protocol Version, or Current Protocol Version. The exact purpose is unknown.
 * cpv_minor<BR>
 Controller/Current Protocol Version minor number (supposedly). 
-*mid<BR>
-TBD
-*humd<BR>
-TBD
-*s_humd<BR>
-TBD
-*acled<BR>
-TBD
-*land<BR>
-TBD
-*elec<BR>
-TBD
-*temp<BR>
-TBD
-*temp_rng<BR>
-TBD
-*m_dtct<BR>
-TBD
-*ac_dst<BR>
-TBD
-*disp_dry<BR>
-TBD
-*dmnd<BR>
-TBD
-*en_scdltmr<BR>
+* mid<BR>
+TBD<BR>
+* humd<BR>
+TBD<BR>
+* s_humd<BR>
+TBD<BR>
+* acled<BR>
+TBD<BR>
+* land<BR>
+TBD<BR>
+* elec<BR>
+TBD<BR>
+* temp<BR>
+TBD<BR>
+* temp_rng<BR>
+TBD<BR>
+* m_dtct<BR>
+TBD<BR>
+* ac_dst<BR>
+TBD<BR>
+* disp_dry<BR>
+TBD<BR>
+* dmnd<BR>
+TBD<BR>
+* en_scdltmr<BR>
 Supposedly a schedule timer availability flag. Most likely not conditioner's, but controller's feature.
-*en_frate<BR>
-Fan speed control is available
-*en_fdir<BR>
-Fan direction (swing) control is available
-*s_fdir<BR>
+* en_frate<BR>
+Fan speed control is available<BR>
+* en_fdir<BR>
+Fan direction (swing) control is available<BR>
+* s_fdir<BR>
 Available swing directions (bitmask). Bit 0 = vertical, bit 1 = horizontal<BR>
 These three bits are encoded in response to FK command. Daikin apps present fan controls depending on these values.
-*en_rtemp_a<BR>
+* en_rtemp_a<BR>
+TBD<BR>
+* en_spmode<BR>
+TBD<BR>
+* en_ipw_sep<BR>
+TBD<BR>
+* en_mompow<BR>
+TBD<BR>
+* en_onofftm<BR>
 TBD
-*en_spmode<BR>
-TBD
-*en_ipw_sep<BR>
-TBD
-*en_mompow<BR>
-TBD
-*en_onofftm<BR>
-
 
 ### /aircon/get_timer
 Response:
