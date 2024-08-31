@@ -151,3 +151,31 @@ Most of the R/S responses are also 4 character strings, with a few exceptions. N
 | SN     | 3      | Angle vertical swing               |
 | SX     | ?      | Unknown                            |
 
+
+## Protocol versions
+There appear to be different versions of the S21 protocol supported by different units. The `F8` command and corresponding `D8` response indicates the protocol version, which affects the meaning and presence of various other commands. Below is a table of known responses:
+
+| D8 Response (hex)               | protocol version | Example |
+| ------------------------------- | ---------------- | ------- |
+| `0x30` **`0x32`** `0x00` `0x00` | **`0x32`**       | [1](https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2286458473), [2](https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2280398582) |
+| `0x30` **`0x00`** `0x00` `0x00` | **`0x00`**       | [1](https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2302695309), [2](https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2313071951) |
+
+### Protocol version 0x32
+
+#### F/D packets ####
+These have 2 digit opcodes in pairs - i.e. for command `x` the opcodes are `Fx`/`Dx`. They can be requests/responses to query state, but the `Dx` packets can sometimes also set states.
+
+| Opcode (ASCII) | Payload length | Encoding                                  | Meaning/examples                                      | Reference |
+| -------------- | -------------- | ----------------------------------------- | ----------------------------------------------------- | --------- |
+| `F8`/`D8`      | 4              | Constant. See above for protocol version! |                                                       |                    |
+| `F9`/`D9`      | 4              | byte 0: `0x80 + value / 2`, byte 1: `0x80 + value / 2`, byte 2: `0x30`/"0" + value, byte 3: unknown | byte 0: indoor temperature in C (granularity of 1C, rounded down), byte 1: outdoor temperature in C (granularity of 1C, rounded down), byte 2: indoor humidity in units of 1% (granularity of 5%, rounded down). e.g. `0xac:aa:4e:30` 22C inside, 21C outside, 30% humidity | [1](https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2294876858) |
+
+
+#### R/S packets ####
+These are requests/responses which query various states. The opcodes are 2 digits. For all packet types `x`, request opcode `Rx` has 0 payload, and the response is `Rx`. Responses have varying payload lengths and meanings:
+| Opcode (ASCII) | Payload length | Encoding                                  | Meaning/examples                                      | Reference |
+| -------------- | -------------- | ----------------------------------------- | ----------------------------------------------------- | --------- |
+| `Re`/`Se`      | 3              | 3 digit unsigned ASCII decimal in reverse | Indoor humidity sensor. e.g. `970` means 79% humidity | [1](https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2294876858) |
+
+### Protocol version 0x00
+TODO...
