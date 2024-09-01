@@ -161,7 +161,7 @@ There appear to be different versions of the S21 protocol supported by different
 | `0x30` **`0x32`** `0x30` `0x30` | **2**       | [1](https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2282645474) |
 | `0x30` **`0x00`** `0x00` `0x00` | **0**       | [1](https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2302695309), [2](https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2313071951) |
 
-Command support matrix for different protocols. "BRP069B41" column indicates whether a command is used by the controller
+Command support matrix for different protocols. "BRP069B41" column indicates whether a command is used by the controller. "Optional" means that the command is not mandatory, and the A/C is allowed to respond NAK.
 | Command | Semantics         | v1  | v2  | BRP069B41 | Notes
 | ------- | ----------------- | --- | --- | --------- | -----
 | F1      | Basic controls    | Yes | Yes | Yes       |
@@ -176,13 +176,14 @@ Command support matrix for different protocols. "BRP069B41" column indicates whe
 | FG      |                                         | No  | Yes | Yes
 | FK      | Optional features                       | No  | Yes | Yes
 | FM      | Power consumption                       | No  | Yes | Yes
-| FN      |                   | No  | Yes | Yes
-| FP      |                   | No  | Yes | Yes
-| FQ      |                   | No  | Yes | Yes
-| FR      |                   | No  | Yes | Yes
-| FS      |                   | No  | Yes | Yes
-| FT      |                   | No  | Yes | Yes
-| FV      |                   | No  | Yes | No
+| FN      |                                         | No  | Yes | Yes
+| FP      |                                         | No  | Yes | Yes
+| FQ      |                                         | No  | Yes | Yes
+| FR      |                                         | No  | Yes | Yes
+| FS      |                                         | No  | Yes | Yes
+| FT      |                                         | No  | Yes | Yes
+| FV      |                                         | No  | Yes | No
+| FY      |                                         | No  | Optional | Yes
 | RI      |           | Yes | Yes | Yes
 | RH      |           | Yes | Yes | Yes
 | RL      |           | Yes | Yes | Yes
