@@ -161,6 +161,37 @@ There appear to be different versions of the S21 protocol supported by different
 | `0x30` **`0x32`** `0x30` `0x30` | **2**       | [1](https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2282645474) |
 | `0x30` **`0x00`** `0x00` `0x00` | **0**       | [1](https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2302695309), [2](https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2313071951) |
 
+Command support matrix for different protocols. "BRP069B41" column indicates whether a command is used by the controller
+| Command | Semantics         | v1  | v2  | BRP069B41 | Notes
+| ------- | ----------------- | --- | --- | --------- | -----
+| F1      | Basic controls    | Yes | Yes | Yes       |
+| F2      | Optional features | Yes | Yes | Yes       |
+| F3      | Unknown           | Yes | Yes | Yes       |
+| F4      | Error status(?)   | Yes | Yes | Yes       |
+| F5      | Swing, humidity   | Yes | Yes | Yes       |
+| F8      | Protocol version  | Yes | Yes | Yes       |
+| F9      | Coarse indoor, outdoor temperature (℃) | No  | Yes | Yes
+| FB      |                                         | No  | Yes | Yes
+| FC      | Model code                              | No  | Yes | Yes
+| FG      |                                         | No  | Yes | Yes
+| FK      | Optional features                       | No  | Yes | Yes
+| FM      | Power consumption                       | No  | Yes | Yes
+| FN      |                   | No  | Yes | Yes
+| FP      |                   | No  | Yes | Yes
+| FQ      |                   | No  | Yes | Yes
+| FR      |                   | No  | Yes | Yes
+| FS      |                   | No  | Yes | Yes
+| FT      |                   | No  | Yes | Yes
+| FV      |                   | No  | Yes | No
+| RI      |           | Yes | Yes | Yes
+| RH      |           | Yes | Yes | Yes
+| RL      |           | Yes | Yes | Yes
+| RN      |           | Yes | Yes | Yes
+| RX      |           | Yes | Yes | Yes
+| Ra      |           | Yes | Yes | Yes
+| Rd      |           | Yes | Yes | Yes
+
+
 ### Protocol version 2
 
 #### F/D packets ####
