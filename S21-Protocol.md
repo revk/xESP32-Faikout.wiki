@@ -157,10 +157,11 @@ There appear to be different versions of the S21 protocol supported by different
 
 | D8 Response (hex)               | protocol version | Example |
 | ------------------------------- | ---------------- | ------- |
-| `0x30` **`0x32`** `0x00` `0x00` | **`0x32`**       | [1](https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2286458473), [2](https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2280398582) |
-| `0x30` **`0x00`** `0x00` `0x00` | **`0x00`**       | [1](https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2302695309), [2](https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2313071951) |
+| `0x30` **`0x32`** `0x00` `0x00` | **2**       | [1](https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2286458473), [2](https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2280398582) |
+| `0x30` **`0x32`** `0x30` `0x30` | **2**       | [1](https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2282645474) |
+| `0x30` **`0x00`** `0x00` `0x00` | **0**       | [1](https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2302695309), [2](https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2313071951) |
 
-### Protocol version 0x32
+### Protocol version 2
 
 #### F/D packets ####
 These have 2 digit opcodes in pairs - i.e. for command `x` the opcodes are `Fx`/`Dx`. They can be requests/responses to query state, but the `Dx` packets can sometimes also set states.
@@ -177,5 +178,5 @@ These are requests/responses which query various states. The opcodes are 2 digit
 | -------------- | -------------- | ----------------------------------------- | ----------------------------------------------------- | --------- |
 | `Re`/`Se`      | 3              | 3 digit unsigned ASCII decimal in reverse | Indoor humidity sensor. e.g. `970` means 79% humidity | [1](https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2294876858) |
 
-### Protocol version 0x00
+### Protocol version 0
 TODO...
