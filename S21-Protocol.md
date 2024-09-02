@@ -45,6 +45,67 @@ Additional commands seen: H, X
 
 Most commands have no request payload, apart from F/U which is seen with strings `02` and `04`.
 
+## Protocol versions
+There appear to be different versions of the S21 protocol supported by different units. The `F8` command and corresponding `D8` response indicates the protocol version, which may affect the meaning and/or presence of various other commands. Additionally, the `FK` command is used to query for optional features supported by the unit. Below is a table of known responses for `F8`:
+
+| D8 Response (hex)               | protocol version | Example |
+| ------------------------------- | ---------------- | ------- |
+| `0x30` **`0x32`** `0x00` `0x00` | **2**       | [1](https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2286458473), [2](https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2280398582) |
+| `0x30` **`0x32`** `0x30` `0x30` | **2**       | [1](https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2282645474) |
+| `0x30` **`0x00`** `0x00` `0x00` | **0**       | [1](https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2302695309), [2](https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2313071951) |
+
+Command support matrix for different protocols. "BRP069B41" column indicates whether a command is used by that controller. "Optional" means that the command is not mandatory, and the A/C is allowed to respond NAK.
+| Command | Response | Payload length | Semantics                                              | v1  | v2  | BRP069B41 | Notes
+| ------- | -------- | -------------- | ------------------------------------------------------ | --- | --- | --------- | -----
+| A<x>    | C<x>     | 1 (i.e. `x`)   |
+| MM      | M        | 4              | Supposedly model code for protocol v1                  | Yes | Yes | Yes       | Reports 'MFFFF' (ASCII) for v2 conditioners. BRP069B41 queries but ignores it
+| V       | V        | 4              |                                                        |     | Yes | No        | 4 digit hex, seems constant per unit
+| F1      | G1       | 4              | Power, mode, setpoint, fan speed setting               | Yes | Yes | Yes       |
+| F2      | G2       | 4              | Optional features                                      | Yes | Yes | Yes       |
+| F3      | G3       | 4              | Powerful, other flags                                  | Yes | Yes | Yes       | Some A/Cs do not support F6, but instead report Powerful status in this command. Unfortunately model number lost.
+| F4      | G4       | 4              | Error status(?)                                        | Yes | Yes | Yes       |
+| F5      | G5       | 4              | Swing, (humidity? when?)                               | Yes | Yes | Yes       |
+| F6      | G6       | 4              | Powerful mode, other flags                             |     | Optional(?) |
+| F7      | G7       | 4              | Demand mode, econo mode                                |     | Yes |
+| F8      | G8       | 4              | Protocol version                                       | Yes | Yes | Yes       |
+| F9      | G9       | 4              | Coarse indoor, outdoor temperature (℃), humidity (%)  | No  | Yes | Yes       | Format: bytes 0, 1 are 0x80 + value/2. Byte 2 is '0' + value. Meaning: Byte 0: indoor temperature in C (granularity of 1C, rounded down), byte 1: outdoor temperature in C (granularity of 1C, rounded down), byte 2: indoor humidity in units of 1% (granularity of 5%, rounded down). e.g. `0xac:aa:4e:30` 22C inside, 21C outside, 30% humidity | [1](https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2294876858)
+| FA      | GA       | 4              |                                                        |     | Yes |           | 
+| FB      | GB       | 4              |                                                        | No  | Yes | Yes
+| FC      | GC       | 4              | Model code                                             | No  | Yes | Yes       | First byte appears to indicate unit size/capacity
+| FG      | GG       | 4              | IR remote counter                                      | No  | Yes | Yes       | increments on each IR command
+| FK      | GK       | 4              | Optional features                                      | No  | Yes | Yes
+| FL      | GL       | 4              |                                                        |     | Yes |           |
+| FM      | GM       | 4              | Power consumption                                      | No  | Yes | Yes       | 4 digit ASCII encoded hex number in reverse- indicates total Wh/10
+| FN      | GN       | 4              |                                                        | No  | Yes | Yes
+| FP      | GP       | 4              |                                                        | No  | Yes | Yes
+| FQ      | GQ       | 4              |                                                        | No  | Yes | Yes
+| FR      | GR       | 4              | Swing modes                                            | No  | Yes | Yes       | bytes 0, 1 indicate swing modes
+| FS      | GS       | 4              |                                                        | No  | Yes | Yes
+| FT      | GT       | 4              | Unknown - potentially outdoor unit capacity in units   | No  | Yes | Yes
+| FV      | GV       |                |                                                        | No  | ? | No
+| FY      | GY       |                |                                                        | No  | Optional | Yes
+| RA      | SA       | 1              | Power on/off                                           |     | Yes |           |
+| RB      | SB       | 4
+| RC      | SC       | 4              | Temperature set point                                  |     | Yes |           | 4 digit ASCII encoded signed decimal in reverse e.g. "542+" for 24.5C
+| RD      | SD       | 3              | On timer setting                                       |     | Yes |           |
+| RE      | SE       | 3              | Off timer setting                                      |     | Yes |           |
+| RF
+| RG      | SG       | 1              | Fan mode                                               |     | Yes |           | "A" = auto (or night on some models), "B" = night mode (on other models), "1" through "7" for fixed speeds
+| RH      | GH       |                | Indoor temperature                                     | Yes | Yes | Yes       | Signed ASCII decimal
+| RI      | GI       | 4              | Liquid temperature                                     | Yes | Yes | Yes       | Signed ASCII decimal
+| RK      | SK       | 3              | Fan set point                                          |     | Yes |           |
+| RL      | GL       |                | Fan speed                                              | Yes | Yes | Yes
+| RM      | SM       | 4              | Louvre angle set point                                 |     | Yes |           |
+| RN      | GN       | 4              | Vertical swing angle                                   | Yes | Yes | Yes
+| RW      | SW       | 2              |                                                        |     | Yes |           |
+| RX      | GX       |                | Target temperature (not set point)                     | Yes | Yes | Yes       | Temp. the indoor unit is actually trying to match, accounts for any powerful mode or intelligent eye modifiers or similar (heuristics are detailled in [service manuals][^ftxslv_service_man])
+| Ra      | Ga       | 4              | Outside temperature (0.5C granularity)                 | Yes | Yes | Yes       | Signed ASCII decimal
+| Rb      | Sb       | 3              | Indoor frequency command signal                        | Yes | Yes |           | Unsigned ASCII decimal. Represents how much this indoor unit currently "pulls" on the compressor. Ranges from 0-15 indicating no load through to maximum load, with a value determined by the difference between target temp. and indoor temp. The compressor uses this signal to determine its target operating frequency (documented in [service manuals][^ftxslv_service_freq]).
+| Rd      | Gd       | 3              | Compressor frequency                                   | Yes | Yes | Yes
+| Re      | Ge       | 3              | Indoor humidity (1% granularity)                       |     | Yes |              | 3 digit unsigned ASCII decimal in reverse | Indoor humidity sensor. e.g. `970` means 79% humidity | [1](https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2294876858)
+| Rg      | Sg       | 1              | Compressor on/off                                      |     | Yes |           |
+| Rz      | Sz       | 0              | Ping?                                                  |     | Yes |           |
+
 ## Commands with data
 The F/U command has string 02 or 04.
 The F/X command seems to regularly have a string progressing 00, 10, … C0, and repeating. Each provides a different response string.
@@ -151,67 +212,6 @@ Most of the R/S responses are also 4 character strings, with a few exceptions. N
 | SN     | 3      | Angle vertical swing               |
 | SX     | ?      | Unknown                            |
 
-
-## Protocol versions
-There appear to be different versions of the S21 protocol supported by different units. The `F8` command and corresponding `D8` response indicates the protocol version, which may affect the meaning and/or presence of various other commands. Additionally, the `FK` command is used to query for optional features supported by the unit. Below is a table of known responses for `F8`:
-
-| D8 Response (hex)               | protocol version | Example |
-| ------------------------------- | ---------------- | ------- |
-| `0x30` **`0x32`** `0x00` `0x00` | **2**       | [1](https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2286458473), [2](https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2280398582) |
-| `0x30` **`0x32`** `0x30` `0x30` | **2**       | [1](https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2282645474) |
-| `0x30` **`0x00`** `0x00` `0x00` | **0**       | [1](https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2302695309), [2](https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2313071951) |
-
-Command support matrix for different protocols. "BRP069B41" column indicates whether a command is used by that controller. "Optional" means that the command is not mandatory, and the A/C is allowed to respond NAK.
-| Command | Response | Payload length | Semantics                                              | v1  | v2  | BRP069B41 | Notes
-| ------- | -------- | -------------- | ------------------------------------------------------ | --- | --- | --------- | -----
-| A<x>    | C<x>     | 1 (i.e. `x`)   |
-| MM      | M        | 4              | Supposedly model code for protocol v1                  | Yes | Yes | Yes       | Reports 'MFFFF' (ASCII) for v2 conditioners. BRP069B41 queries but ignores it
-| V       | V        | 4              |                                                        |     | Yes | No        | 4 digit hex, seems constant per unit
-| F1      | G1       | 4              | Power, mode, setpoint, fan speed setting               | Yes | Yes | Yes       |
-| F2      | G2       | 4              | Optional features                                      | Yes | Yes | Yes       |
-| F3      | G3       | 4              | Powerful, other flags                                  | Yes | Yes | Yes       | Some A/Cs do not support F6, but instead report Powerful status in this command. Unfortunately model number lost.
-| F4      | G4       | 4              | Error status(?)                                        | Yes | Yes | Yes       |
-| F5      | G5       | 4              | Swing, (humidity? when?)                               | Yes | Yes | Yes       |
-| F6      | G6       | 4              | Powerful mode, other flags                             |     | Optional(?) |
-| F7      | G7       | 4              | Demand mode, econo mode                                |     | Yes |
-| F8      | G8       | 4              | Protocol version                                       | Yes | Yes | Yes       |
-| F9      | G9       | 4              | Coarse indoor, outdoor temperature (℃), humidity (%)  | No  | Yes | Yes       | Format: bytes 0, 1 are 0x80 + value/2. Byte 2 is '0' + value. Meaning: Byte 0: indoor temperature in C (granularity of 1C, rounded down), byte 1: outdoor temperature in C (granularity of 1C, rounded down), byte 2: indoor humidity in units of 1% (granularity of 5%, rounded down). e.g. `0xac:aa:4e:30` 22C inside, 21C outside, 30% humidity | [1](https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2294876858)
-| FA      | GA       | 4              |                                                        |     | Yes |           | 
-| FB      | GB       | 4              |                                                        | No  | Yes | Yes
-| FC      | GC       | 4              | Model code                                             | No  | Yes | Yes       | First byte appears to indicate unit size/capacity
-| FG      | GG       | 4              | IR remote counter                                      | No  | Yes | Yes       | increments on each IR command
-| FK      | GK       | 4              | Optional features                                      | No  | Yes | Yes
-| FL      | GL       | 4              |                                                        |     | Yes |           |
-| FM      | GM       | 4              | Power consumption                                      | No  | Yes | Yes       | 4 digit ASCII encoded hex number in reverse- indicates total Wh/10
-| FN      | GN       | 4              |                                                        | No  | Yes | Yes
-| FP      | GP       | 4              |                                                        | No  | Yes | Yes
-| FQ      | GQ       | 4              |                                                        | No  | Yes | Yes
-| FR      | GR       | 4              | Swing modes                                            | No  | Yes | Yes       | bytes 0, 1 indicate swing modes
-| FS      | GS       | 4              |                                                        | No  | Yes | Yes
-| FT      | GT       | 4              | Unknown - potentially outdoor unit capacity in units   | No  | Yes | Yes
-| FV      | GV       |                |                                                        | No  | ? | No
-| FY      | GY       |                |                                                        | No  | Optional | Yes
-| RA      | SA       | 1              | Power on/off                                           |     | Yes |           |
-| RB      | SB       | 4
-| RC      | SC       | 4              | Temperature set point                                  |     | Yes |           | 4 digit ASCII encoded signed decimal in reverse e.g. "542+" for 24.5C
-| RD      | SD       | 3              | On timer setting                                       |     | Yes |           |
-| RE      | SE       | 3              | Off timer setting                                      |     | Yes |           |
-| RF
-| RG      | SG       | 1              | Fan mode                                               |     | Yes |           | "A" = auto (or night on some models), "B" = night mode (on other models), "1" through "7" for fixed speeds
-| RH      | GH       |                | Indoor temperature                                     | Yes | Yes | Yes       | Signed ASCII decimal
-| RI      | GI       | 4              | Liquid temperature                                     | Yes | Yes | Yes       | Signed ASCII decimal
-| RK      | SK       | 3              | Fan set point                                          |     | Yes |           |
-| RL      | GL       |                | Fan speed                                              | Yes | Yes | Yes
-| RM      | SM       | 4              | Louvre angle set point                                 |     | Yes |           |
-| RN      | GN       | 4              | Vertical swing angle                                   | Yes | Yes | Yes
-| RW      | SW       | 2              |                                                        |     | Yes |           |
-| RX      | GX       |                | Target temperature (not set point)                     | Yes | Yes | Yes       | Temp. the indoor unit is actually trying to match, accounts for any powerful mode or intelligent eye modifiers or similar (heuristics are detailled in [service manuals][^ftxslv_service_man])
-| Ra      | Ga       | 4              | Outside temperature (0.5C granularity)                 | Yes | Yes | Yes       | Signed ASCII decimal
-| Rb      | Sb       | 3              | Indoor frequency command signal                        | Yes | Yes |           | Unsigned ASCII decimal. Represents how much this indoor unit currently "pulls" on the compressor. Ranges from 0-15 indicating no load through to maximum load, with a value determined by the difference between target temp. and indoor temp. The compressor uses this signal to determine its target operating frequency (documented in [service manuals][^ftxslv_service_freq]).
-| Rd      | Gd       | 3              | Compressor frequency                                   | Yes | Yes | Yes
-| Re      | Ge       | 3              | Indoor humidity (1% granularity)                       |     | Yes |              | 3 digit unsigned ASCII decimal in reverse | Indoor humidity sensor. e.g. `970` means 79% humidity | [1](https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2294876858)
-| Rg      | Sg       | 1              | Compressor on/off                                      |     | Yes |           |
-| Rz      | Sz       | 0              | Ping?                                                  |     | Yes |           |
 
 [^ftxslv_service_man]: https://www.daikinac.com/content/assets/DOC/ServiceManuals/SiUS091133-FTXS-LFDXS-L-Inverter-Pair-Service-Manual.pdf#page=38
 [^ftxslv_service_freq]: https://www.daikinac.com/content/assets/DOC/ServiceManuals/SiUS091133-FTXS-LFDXS-L-Inverter-Pair-Service-Manual.pdf#page=53
