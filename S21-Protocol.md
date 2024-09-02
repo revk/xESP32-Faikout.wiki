@@ -169,10 +169,10 @@ Command support matrix for different protocols. "BRP069B41" column indicates whe
 | V       | V        | 4              |                                                        |     | Yes | No        | 4 digit hex, seems constant per unit
 | F1      | G1       | 4              | Power, mode, setpoint, fan speed setting               | Yes | Yes | Yes       |
 | F2      | G2       | 4              | Optional features                                      | Yes | Yes | Yes       |
-| F3      | G3       | 4              | Powerful, other flags                                  | Yes | Yes | Yes       |
+| F3      | G3       | 4              | Powerful, other flags                                  | Yes | Yes | Yes       | Some A/Cs do not support F6, but instead report Powerful status in this command. Unfortunately model number lost.
 | F4      | G4       | 4              | Error status(?)                                        | Yes | Yes | Yes       |
 | F5      | G5       | 4              | Swing, (humidity? when?)                               | Yes | Yes | Yes       |
-| F6      | G6       | 4              | Powerful mode, other flags                             |     | Yes |
+| F6      | G6       | 4              | Powerful mode, other flags                             |     | Optional(?) |
 | F7      | G7       | 4              | Demand mode, econo mode                                |     | Yes |
 | F8      | G8       | 4              | Protocol version                                       | Yes | Yes | Yes       |
 | F9      | G9       | 4              | Coarse indoor, outdoor temperature (℃), humidity (%)  | No  | Yes | Yes       | Format: bytes 0, 1 are 0x80 + value/2. Byte 2 is '0' + value. Meaning: Byte 0: indoor temperature in C (granularity of 1C, rounded down), byte 1: outdoor temperature in C (granularity of 1C, rounded down), byte 2: indoor humidity in units of 1% (granularity of 5%, rounded down). e.g. `0xac:aa:4e:30` 22C inside, 21C outside, 30% humidity | [1](https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2294876858)
