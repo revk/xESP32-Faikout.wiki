@@ -153,7 +153,7 @@ Most of the R/S responses are also 4 character strings, with a few exceptions. N
 
 
 ## Protocol versions
-There appear to be different versions of the S21 protocol supported by different units. The `F8` command and corresponding `D8` response indicates the protocol version, which affects the meaning and presence of various other commands. Below is a table of known responses:
+There appear to be different versions of the S21 protocol supported by different units. The `F8` command and corresponding `D8` response indicates the protocol version, which may affect the meaning and/or presence of various other commands. Additionally, the `FK` command is used to query for optional features supported by the unit. Below is a table of known responses for `F8`:
 
 | D8 Response (hex)               | protocol version | Example |
 | ------------------------------- | ---------------- | ------- |
@@ -161,54 +161,54 @@ There appear to be different versions of the S21 protocol supported by different
 | `0x30` **`0x32`** `0x30` `0x30` | **2**       | [1](https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2282645474) |
 | `0x30` **`0x00`** `0x00` `0x00` | **0**       | [1](https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2302695309), [2](https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2313071951) |
 
-Command support matrix for different protocols. "BRP069B41" column indicates whether a command is used by the controller. "Optional" means that the command is not mandatory, and the A/C is allowed to respond NAK.
-| Command | Semantics         | v1  | v2  | BRP069B41 | Notes
-| ------- | ----------------- | --- | --- | --------- | -----
-| F1      | Basic controls    | Yes | Yes | Yes       |
-| F2      | Optional features | Yes | Yes | Yes       |
-| F3      | Unknown           | Yes | Yes | Yes       |
-| F4      | Error status(?)   | Yes | Yes | Yes       |
-| F5      | Swing, humidity   | Yes | Yes | Yes       |
-| F8      | Protocol version  | Yes | Yes | Yes       |
-| F9      | Coarse indoor, outdoor temperature (℃) | No  | Yes | Yes
-| FB      |                                         | No  | Yes | Yes
-| FC      | Model code                              | No  | Yes | Yes
-| FG      |                                         | No  | Yes | Yes
-| FK      | Optional features                       | No  | Yes | Yes
-| FM      | Power consumption                       | No  | Yes | Yes
-| FN      |                                         | No  | Yes | Yes
-| FP      |                                         | No  | Yes | Yes
-| FQ      |                                         | No  | Yes | Yes
-| FR      |                                         | No  | Yes | Yes
-| FS      |                                         | No  | Yes | Yes
-| FT      |                                         | No  | Yes | Yes
-| FV      |                                         | No  | Yes | No
-| FY      |                                         | No  | Optional | Yes
-| RI      |           | Yes | Yes | Yes
-| RH      |           | Yes | Yes | Yes
-| RL      |           | Yes | Yes | Yes
-| RN      |           | Yes | Yes | Yes
-| RX      |           | Yes | Yes | Yes
-| Ra      |           | Yes | Yes | Yes
-| Rd      |           | Yes | Yes | Yes
-
-
-### Protocol version 2
-
-#### F/D packets ####
-These have 2 digit opcodes in pairs - i.e. for command `x` the opcodes are `Fx`/`Dx`. They can be requests/responses to query state, but the `Dx` packets can sometimes also set states.
-
-| Opcode (ASCII) | Payload length | Encoding                                  | Meaning/examples                                      | Reference |
-| -------------- | -------------- | ----------------------------------------- | ----------------------------------------------------- | --------- |
-| `F8`/`D8`      | 4              | Constant. See above for protocol version! |                                                       |                    |
-| `F9`/`D9`      | 4              | byte 0: `0x80 + value / 2`, byte 1: `0x80 + value / 2`, byte 2: `0x30`/"0" + value, byte 3: unknown | byte 0: indoor temperature in C (granularity of 1C, rounded down), byte 1: outdoor temperature in C (granularity of 1C, rounded down), byte 2: indoor humidity in units of 1% (granularity of 5%, rounded down). e.g. `0xac:aa:4e:30` 22C inside, 21C outside, 30% humidity | [1](https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2294876858) |
-
-
-#### R/S packets ####
-These are requests/responses which query various states. The opcodes are 2 digits. For all packet types `x`, request opcode `Rx` has 0 payload, and the response is `Rx`. Responses have varying payload lengths and meanings:
-| Opcode (ASCII) | Payload length | Encoding                                  | Meaning/examples                                      | Reference |
-| -------------- | -------------- | ----------------------------------------- | ----------------------------------------------------- | --------- |
-| `Re`/`Se`      | 3              | 3 digit unsigned ASCII decimal in reverse | Indoor humidity sensor. e.g. `970` means 79% humidity | [1](https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2294876858) |
-
-### Protocol version 0
-TODO...
+Command support matrix for different protocols. "BRP069B41" column indicates whether a command is used by that controller. "Optional" means that the command is not mandatory, and the A/C is allowed to respond NAK.
+| Command | Response | Payload length | Semantics                                              | v1  | v2  | BRP069B41 | Notes
+| ------- | -------- | -------------- | ------------------------------------------------------ | --- | --- | --------- | -----
+| A<x>    | C<x>     | 1 (i.e. `x`)   |
+| M       | M        | 4              |
+| V       | V        | 4              |                                                        |     | Yes |           | 4 digit hex, seems constant per unit
+| F1      | G1       | 4              | Power, mode, setpoint, fan speed setting               | Yes | Yes | Yes       |
+| F2      | G2       | 4              | Optional features                                      | Yes | Yes | Yes       |
+| F3      | G3       | 4              | Powerful, other flags                                  | Yes | Yes | Yes       |
+| F4      | G4       | 4              | Error status(?)                                        | Yes | Yes | Yes       |
+| F5      | G5       | 4              | Swing, (humidity? when?)                               | Yes | Yes | Yes       |
+| F6      | G6       | 4              | Powerful mode, other flags                             |     | Yes |
+| F7      | G7       | 4              | Demand mode, econo mode                                |     | Yes |
+| F8      | G8       | 4              | Protocol version                                       | Yes | Yes | Yes       |
+| F9      | G9       | 4              | Coarse indoor, outdoor temperature (℃), humidity (%)  | No  | Yes | Yes       | byte 0: indoor temperature in C (granularity of 1C, rounded down), byte 1: outdoor temperature in C (granularity of 1C, rounded down), byte 2: indoor humidity in units of 1% (granularity of 5%, rounded down). e.g. `0xac:aa:4e:30` 22C inside, 21C outside, 30% humidity | [1](https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2294876858)
+| FA      | GA       | 4              |                                                        |     | Yes |           | 
+| FB      | GB       | 4              |                                                        | No  | Yes | Yes
+| FC      | GC       | 4              | Model code                                             | No  | Yes | Yes       | First byte appears to indicate unit size/capacity
+| FG      | GG       | 4              | IR remote counter                                      | No  | Yes | Yes       | increments on each IR command
+| FK      | GK       | 4              | Optional features                                      | No  | Yes | Yes
+| FL      | GL       | 4              |                                                        |     | Yes |           |
+| FM      | GM       | 4              | Power consumption                                      | No  | Yes | Yes       | 4 digit ASCII encoded hex number in reverse- indicates total Wh/10
+| FN      | GN       | 4              |                                                        | No  | Yes | Yes
+| FP      | GP       | 4              |                                                        | No  | Yes | Yes
+| FQ      | GQ       | 4              |                                                        | No  | Yes | Yes
+| FR      | GR       | 4              | Swing modes                                            | No  | Yes | Yes       | bytes 0, 1 indicate swing modes
+| FS      | GS       | 4              |                                                        | No  | Yes | Yes
+| FT      | GT       | 4              | Unknown - potentially outdoor unit capacity in units   | No  | Yes | Yes
+| FV      | GV       |                |                                                        | No  | ? | No
+| FY      | GY       |                |                                                        | No  | Optional | Yes
+| RA      | SA       | 1              | Power on/off                                           |     | Yes |           |
+| RB      | SB       | 4
+| RC      | SC       | 4              | Temperature set point                                  |     | Yes |           | 4 digit ASCII encoded signed decimal in reverse e.g. "542+" for 24.5C
+| RD      | SD       | 3              | On timer setting                                       |     | Yes |           |
+| RE      | SE       | 3              | Off timer setting                                      |     | Yes |           |
+| RF
+| RG      | SG       | 1              | Fan mode                                               |     | Yes |           | "A" = auto (or night on some models), "B" = night mode (on other models), "1" through "7" for fixed speeds
+| RH      | GH       |                | Indoor temperature                                     | Yes | Yes | Yes       | Signed ASCII decimal
+| RI      | GI       | 4              | Liquid temperature                                     | Yes | Yes | Yes       | Signed ASCII decimal
+| RK      | SK       | 3              | Fan set point                                          |     | Yes |           |
+| RL      | GL       |                | Fan speed                                              | Yes | Yes | Yes
+| RM      | SM       | 4              | Louvre angle set point                                 |     | Yes |           |
+| RN      | GN       | 4              | Vertical swing angle                                   | Yes | Yes | Yes
+| RW      | SW       | 2              |                                                        |     | Yes |           |
+| RX      | GX       |                | Target temperature (not set point)                     | Yes | Yes | Yes       | Goes to min/max in powerful mode, becomes more/less aggressive according to human presence sensor and other factors
+| Ra      | Ga       | 4              | Outside temperature (0.5C granularity)                 | Yes | Yes | Yes       | Signed ASCII decimal
+| Rb      | Sb       | 3              | Load value                                             |     | Yes |           | Unsigned ASCII decimal. Ranges from 0-11 indicating no load through to maximum load
+| Rd      | Gd       | 3              | Compressor frequency                                   | Yes | Yes | Yes
+| Re      | Ge       | 3              | Indoor humidity (1% granularity)                       |     | Yes |              | 3 digit unsigned ASCII decimal in reverse | Indoor humidity sensor. e.g. `970` means 79% humidity | [1](https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2294876858)
+| Rg      | Sg       | 1              | Compressor on/off                                      |     | Yes |           |
+| Rz      | Sz       | 0              | Ping?                                                  |     | Yes |           |
