@@ -165,8 +165,8 @@ Command support matrix for different protocols. "BRP069B41" column indicates whe
 | Command | Response | Payload length | Semantics                                              | v1  | v2  | BRP069B41 | Notes
 | ------- | -------- | -------------- | ------------------------------------------------------ | --- | --- | --------- | -----
 | A<x>    | C<x>     | 1 (i.e. `x`)   |
-| M       | M        | 4              |
-| V       | V        | 4              |                                                        |     | Yes |           | 4 digit hex, seems constant per unit
+| MM      | M        | 4              | Supposedly model code for protocol v1                  | Yes | Yes | Yes       | Reports 'MFFFF' (ASCII) for v2 conditioners. BRP069B41 queries but ignores it
+| V       | V        | 4              |                                                        |     | Yes | No        | 4 digit hex, seems constant per unit
 | F1      | G1       | 4              | Power, mode, setpoint, fan speed setting               | Yes | Yes | Yes       |
 | F2      | G2       | 4              | Optional features                                      | Yes | Yes | Yes       |
 | F3      | G3       | 4              | Powerful, other flags                                  | Yes | Yes | Yes       |
