@@ -205,10 +205,13 @@ Command support matrix for different protocols. "BRP069B41" column indicates whe
 | RM      | SM       | 4              | Louvre angle set point                                 |     | Yes |           |
 | RN      | GN       | 4              | Vertical swing angle                                   | Yes | Yes | Yes
 | RW      | SW       | 2              |                                                        |     | Yes |           |
-| RX      | GX       |                | Target temperature (not set point)                     | Yes | Yes | Yes       | Goes to min/max in powerful mode, becomes more/less aggressive according to human presence sensor and other factors
+| RX      | GX       |                | Target temperature (not set point)                     | Yes | Yes | Yes       | Temp. the indoor unit is actually trying to match, accounts for any powerful mode or intelligent eye modifiers or similar (heuristics are detailled in [service manuals][^ftxslv_service_man])
 | Ra      | Ga       | 4              | Outside temperature (0.5C granularity)                 | Yes | Yes | Yes       | Signed ASCII decimal
-| Rb      | Sb       | 3              | Load value                                             |     | Yes |           | Unsigned ASCII decimal. Ranges from 0-11 indicating no load through to maximum load
+| Rb      | Sb       | 3              | Indoor frequency command signal                        | Yes | Yes |           | Unsigned ASCII decimal. Represents how much this indoor unit currently "pulls" on the compressor. Ranges from 0-15 indicating no load through to maximum load, with a value determined by the Proportional-Integral mechanism (documented in [service manuals][^ftxslv_service_freq]).
 | Rd      | Gd       | 3              | Compressor frequency                                   | Yes | Yes | Yes
 | Re      | Ge       | 3              | Indoor humidity (1% granularity)                       |     | Yes |              | 3 digit unsigned ASCII decimal in reverse | Indoor humidity sensor. e.g. `970` means 79% humidity | [1](https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2294876858)
 | Rg      | Sg       | 1              | Compressor on/off                                      |     | Yes |           |
 | Rz      | Sz       | 0              | Ping?                                                  |     | Yes |           |
+
+[^ftxslv_service_man]: https://www.daikinac.com/content/assets/DOC/ServiceManuals/SiUS091133-FTXS-LFDXS-L-Inverter-Pair-Service-Manual.pdf#page=38
+[^ftxslv_service_freq]: https://www.daikinac.com/content/assets/DOC/ServiceManuals/SiUS091133-FTXS-LFDXS-L-Inverter-Pair-Service-Manual.pdf#page=53
