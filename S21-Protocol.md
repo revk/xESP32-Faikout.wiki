@@ -173,7 +173,7 @@ The following commands have no payload, when sent to the conditioner. They are u
 
 ### F2 command
 Query optional features<BR>
-Response format: G2 [byte0] [byte1] [byte2] [byte3]
+Response format: G2 [byte0] [byte1] [byte2] [byte3]<br>
 Payload bytes are bit masks:
 
 * byte0
@@ -186,9 +186,9 @@ Payload bytes are bit masks:
   * bit 6 - Zero
   * bit 7 - Zero
 * byte1
-  * bit 0
-  * bit 1
-  * bit 2
+  * bit 0 - Unkown. set to 1 on CTXMxxRVMA, ignored by BRP069B41
+  * bit 1 - Awlays 1, unknown
+  * bit 2 - Zero
   * bit 3 - Unknown. Reflected by BRP069B41 in aircon/model_info. 0 => type=C, 1 => type=N
   * bit 4 - Shield bit (0x30)
   * bit 5 - Shield bit (0x30)
@@ -209,10 +209,10 @@ Humidity settings availability matrix (reverse engineered from Daikin online con
 s_humd is a per-mode bitmask, presented by BRP069B41 in /aircon/model_info
 
 bit 4 = 0, bit 1 = 0;  s_humd=0<br>
-Not available
+Humidity settings not available
 
 bit 4 = 1, bit 1 = 0;  s_humd=146 (0x92)
-|Mode |     Off | Low | STANDARD | High | Continuous |
+|Mode\Setting |     Off | Low | STANDARD | High | Continuous |
 |-----|---------|-----|----------|------|------------|
 |Auto |      -  | -   | -        | -    | -
 |Cool |      y  | y   | y        | y    | y
@@ -221,7 +221,7 @@ bit 4 = 1, bit 1 = 0;  s_humd=146 (0x92)
 |Dry  |      y  | -   | y        | y    | y
 
 bit 4 = 0, bit 1 = 1;  s_humd=165 (0xA5)
-|Mode     |     Off | Low | STANDARD | High | Continuous |
+|Mode\Setting |     Off | Low | STANDARD | High | Continuous |
 |---------|---------|-----|----------|------|------------|
 |Auto     |      y  | y   | y        | y    | y
 |Cool     |      -  | -   | -        | -    | -
@@ -231,7 +231,7 @@ bit 4 = 0, bit 1 = 1;  s_humd=165 (0xA5)
 |Humidify |      y  | -   | y        | y    | y
 
 bit 4 = 1, bit 1 = 1; s_humd=183 (0xB7)
-|Mode     |     Off | Low | STANDARD | High | Continuous |
+|Mode\Setting |     Off | Low | STANDARD | High | Continuous |
 |---------|---------|-----|----------|------|------------|
 |Auto     |      y  | y   | y        | y    | y
 |Cool     |      y  | y   | y        | y    | y
@@ -240,9 +240,8 @@ bit 4 = 1, bit 1 = 1; s_humd=183 (0xB7)
 |Dry      |      y  | -   | y        | y    | y
 |Humidify |      y  | -   | y        | y    | y
 
-
 ### F3 command
-Response format: G3 [byte0] [byte1] [byte2] [byte3]
+Response format: G3 [byte0] [byte1] [byte2] [byte3]<br>
 The exact meaning of this command is unknown. On some A/C models byte3 appears to provide "powerful" mode; it's known that those models do not support F6 command. Unfortunately the exact relevant A/C model isn't known.
 * byte2
   * Bit 1: 'powerful' mode (if F6 command isn't supported)
@@ -259,9 +258,38 @@ Response format: G4 [byte0] [byte1] [byte2] [byte3]
 If bit 5 in byte2 is reported as 1, BRP069B41 stops operating and returns error 252.
 
 ### FK command
-Query extra optional features [protocol v2]
+Query extra optional features [protocol v2]<br>
+Response format: GK [byte0] [byte1] [byte2] [byte3]<br>
+Payload bytes are bit masks:
 
-TBD
+* byte0
+  * bit 0 - Unknown. Reported as acled= value by BRP069B41 in /aircon/get_model_info
+  * bit 1 - Zero
+  * bit 2 - 
+  * bit 3 - "Laundry" operation mode is available.
+  * bit 4 - Shield bit (0x30)
+  * bit 5 - Shield bit (0x30)
+  * bit 6 - 
+  * bit 7 - 
+* byte1
+  * bit 0 - Unknown. Reported as elec= value by BRP069B41 in /aircon/get_model_info
+  * bit 1 - Zero
+  * bit 2 - Unknown. Reported as temp_rng= value by BRP069B41 in /aircon/get_model_info
+  * bit 3 - Reported as m_dtct= value by BRP069B41 in /aircon/get_model_info . Probably "motion detector" AKA "Intelligent eye" availability
+  * bit 4 - Shield bit (0x30)
+  * bit 5 - Shield bit (0x30)
+  * bit 6 - Unknown. Reported 1 by FTXF20D5V1B
+  * bit 7 - Zero
+* byte2
+  * bit 0 - Unknown. Reported as "ac_dst=" value by BRP069B41 in /aircon/get_model_info: 0 => ac_dst=jp; 1 => ac_dst=--
+  * bit 1 - Indicates simple "Humidify" mode implementation. When set to 1, humidity setting is not available regardless of respective F2 bits; and BRP069B41 reports s_humd=16 in /aircon/get_model_info
+  * bit 2 - Fan controls available. When set to 0, swing bits in F2 response are ignored; and neither fan speed nor swing controls are available in "Daikin online controller" app.
+  * bit 3 - Unknown. Reported as "disp_dry=" value by BRP069B41
+  * bit 4 - Shield bit (0x30)
+  * bit 5 - Shield bit (0x30)
+  * bit 6 - Zero
+  * bit 7 - Zero
+* byte3 - unknown, manipulating it doesn't change anything. Always has value of 0x31
 
 ## F/G Responses
 
