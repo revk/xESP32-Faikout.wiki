@@ -35,6 +35,8 @@ The packet format uses ASCII a lot, and each packet starts with STX (`0x02`), en
 | ---- | ----------------- |
 | `06` | Ack               |
 
+Since certain bytes have special meaning, they cannot be present in data payload. These bytes include: 02(STX), 03(ETX), [TBD] . In order to prevent this values from appearing in data stream, Daikin adds some bits, which we call "shield bits" below. Most often these constitute a value of 0x30, which is ASCII for '0'. Therefore in many cases (but not all) data bytes can also be interpreted as valid ASCII.
+
 ## Unknown
 Lots of commands and responses are not 100% known.
 
