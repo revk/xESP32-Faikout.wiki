@@ -168,7 +168,38 @@ The DH command is unknown.
 | 3   | Unknown            | 0       |
 | 4   | Unknown            | 0       |
 
+## Query commands
+The following commands have no payload, when sent to the conditioner. They are used to query various values, and produce a response, whose body contains values requested
+
+### F2 command - query optional features
+Response format: G2 [byte0] [byte1] [byte2] [byte3]
+
+TBD
+
+### F3 command
+Response format: G3 [byte0] [byte1] [byte2] [byte3]
+The exact meaning of this command is unknown. On some A/C models byte3 appears to provide "powerful" mode; it's known that those models do not support F6 command. Unfortunately the exact relevant A/C model isn't known.
+* byte2
+  * Bit 1: 'powerful' mode (if F6 command isn't supported)
+Example responses:
+0x30 0xfe 0xfe 0x00 - FTXF20D5V1B, CTXMxxRVMA
+0x30 0x30 0x30 0x00 - ATX20K2V1B
+
+Experiments with BRP069B41 controller show that if simulator is set to produce ATX20K2V1B response, the controller NAKs it and keeps retrying. It's also known that this controller actually works with this conditioner. Perhaps the A/C changes values in response to something. It's currently unknown. Any different response, e. g. '1' '0' '0' \0, 0' '1' '0' \0, etc, works.
+
+### F4 command
+Response format: G4 [byte0] [byte1] [byte2] [byte3]
+* byte2
+  * Bit 5: Conditioner internal error flag (?)
+If bit 5 in byte2 is reported as 1, BRP069B41 stops operating and returns error 252.
+
+### FK command - extra optional features [protocol v2]
+
+TBD
+
 ## F/G Responses
+
+TODO: Rewrite this section and merge with the previous
 
 The F/G responses are various lengths. Mostly text, but not always.
 
