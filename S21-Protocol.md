@@ -61,9 +61,9 @@ Command support matrix for different protocols. "BRP069B41" column indicates whe
 | MM      | M        | 4              | Supposedly model code for protocol v1                  | Yes | Yes | Yes       | Reports 'MFFFF' (ASCII) for v2 conditioners. BRP069B41 queries but ignores it
 | V       | V        | 4              |                                                        |     | Yes | No        | 4 digit hex, seems constant per unit
 | F1      | G1       | 4              | Power, mode, setpoint, fan speed setting               | Yes | Yes | Yes       |
-| F2      | G2       | 4              | Optional features                                      | Yes | Yes | Yes       |
-| F3      | G3       | 4              | Powerful, other flags                                  | Yes | Yes | Yes       | Some A/Cs do not support F6, but instead report Powerful status in this command. Unfortunately model number lost.
-| F4      | G4       | 4              | Error status(?)                                        | Yes | Yes | Yes       |
+| [F2](#f2-command) | G2 | 4          | Optional features                                      | Yes | Yes | Yes       |
+| [F3](#f3-command) | G3 | 4          | Powerful (for some model), other flags                 | Yes | Yes | Yes       |
+| [F4](#f4-command) | G4 | 4          | Error status(?)                                        | Yes | Yes | Yes       |
 | F5      | G5       | 4              | Swing, (humidity? when?)                               | Yes | Yes | Yes       |
 | F6      | G6       | 4              | Powerful mode, other flags                             |     | Optional(?) |
 | F7      | G7       | 4              | Demand mode, econo mode                                |     | Yes |
@@ -73,7 +73,7 @@ Command support matrix for different protocols. "BRP069B41" column indicates whe
 | FB      | GB       | 4              |                                                        | No  | Yes | Yes
 | FC      | GC       | 4              | Model code                                             | No  | Yes | Yes       | First byte appears to indicate unit size/capacity
 | FG      | GG       | 4              | IR remote counter                                      | No  | Yes | Yes       | increments on each IR command
-| FK      | GK       | 4              | Optional features                                      | No  | Yes | Yes
+| [FK](#fk-command) | GK       | 4              | Optional features                                      | No  | Yes | Yes
 | FL      | GL       | 4              |                                                        |     | Yes |           |
 | FM      | GM       | 4              | Power consumption                                      | No  | Yes | Yes       | 4 digit ASCII encoded hex number in reverse- indicates total Wh/10
 | FN      | GN       | 4              |                                                        | No  | Yes | Yes
@@ -171,7 +171,8 @@ The DH command is unknown.
 ## Query commands
 The following commands have no payload, when sent to the conditioner. They are used to query various values, and produce a response, whose body contains values requested
 
-### F2 command - query optional features
+### F2 command
+Query optional features<BR>
 Response format: G2 [byte0] [byte1] [byte2] [byte3]
 
 TBD
@@ -193,7 +194,8 @@ Response format: G4 [byte0] [byte1] [byte2] [byte3]
   * Bit 5: Conditioner internal error flag (?)
 If bit 5 in byte2 is reported as 1, BRP069B41 stops operating and returns error 252.
 
-### FK command - extra optional features [protocol v2]
+### FK command
+Query extra optional features [protocol v2]
 
 TBD
 
