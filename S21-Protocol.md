@@ -64,7 +64,7 @@ Command support matrix for different protocols. "BRP069B41" column indicates whe
 | [F2](#f2-command) | G2 | 4          | Optional features                                      | Yes | Yes | Yes       |
 | [F3](#f3-command) | G3 | 4          | Powerful (for some model), other flags                 | Yes | Yes | Yes       |
 | [F4](#f4-command) | G4 | 4          | Error status(?)                                        | Yes | Yes | Yes       |
-| F5      | G5       | 4              | Swing, (humidity? when?)                               | Yes | Yes | Yes       |
+| F5      | G5       | 4              | Swing, humidity setting                                | Yes | Yes | Yes | Supported values depend on optional features, see [F2](#f2-command)
 | F6      | G6       | 4              | Powerful mode, other flags                             |     | Optional(?) |
 | F7      | G7       | 4              | Demand mode, econo mode                                |     | Yes |
 | F8      | G8       | 4              | Protocol version                                       | Yes | Yes | Yes       |
@@ -174,8 +174,72 @@ The following commands have no payload, when sent to the conditioner. They are u
 ### F2 command
 Query optional features<BR>
 Response format: G2 [byte0] [byte1] [byte2] [byte3]
+Payload bytes are bit masks:
 
-TBD
+* byte0
+  * bit 0 - Unkown. set to 1 on CTXMxxRVMA, ignored by BRP069B41
+  * bit 1 - Zero
+  * bit 2 - Swing (any kind) is avaiiable
+  * bit 3 - Horizontal swing is available
+  * bit 4 - Shield bit (0x30)
+  * bit 5 - Shield bit (0x30)
+  * bit 6 - Zero
+  * bit 7 - Zero
+* byte1
+  * bit 0
+  * bit 1
+  * bit 2
+  * bit 3 - Unknown. Reflected by BRP069B41 in aircon/model_info. 0 => type=C, 1 => type=N
+  * bit 4 - Shield bit (0x30)
+  * bit 5 - Shield bit (0x30)
+  * bit 6 - Zero
+  * bit 7 - Zero
+* byte2 - Always zero. Perhaps not used.
+* byte3
+  * bit 0 - Zero
+  * bit 1 - "humidity" operation mode is available
+  * bit 2 - Zero
+  * bit 3 - Zero
+  * bit 4 - Humidity setting is available for additional operation modes (see matrix below)
+  * bit 5 - Zero
+  * bit 6 - Zero
+  * bit 7 - Always 1. Perhaps shield ?
+
+Humidity settings availability matrix (reverse engineered from Daikin online controller app)<br>
+s_humd is a per-mode bitmask, presented by BRP069B41 in /aircon/model_info
+
+bit 4 = 0, bit 1 = 0;  s_humd=0<br>
+Not available
+
+bit 4 = 1, bit 1 = 0;  s_humd=146 (0x92)
+|Mode |     Off | Low | STANDARD | High | Continuous |
+|-----|---------|-----|----------|------|------------|
+|Auto |      -  | -   | -        | -    | -
+|Cool |      y  | y   | y        | y    | y
+|Heat |      -  | -   | -        | -    | -
+|Fan  |      -  | -   | -        | -    | -
+|Dry  |      y  | -   | y        | y    | y
+
+bit 4 = 0, bit 1 = 1;  s_humd=165 (0xA5)
+|Mode     |     Off | Low | STANDARD | High | Continuous |
+|---------|---------|-----|----------|------|------------|
+|Auto     |      y  | y   | y        | y    | y
+|Cool     |      -  | -   | -        | -    | -
+|Heat     |      y  | y   | y        | y    | y
+|Fan      |      -  | -   | -        | -    | -
+|Dry      |      -  | -   | -        | -    | -
+|Humidify |      y  | -   | y        | y    | y
+
+bit 4 = 1, bit 1 = 1; s_humd=183 (0xB7)
+|Mode     |     Off | Low | STANDARD | High | Continuous |
+|---------|---------|-----|----------|------|------------|
+|Auto     |      y  | y   | y        | y    | y
+|Cool     |      y  | y   | y        | y    | y
+|Heat     |      y  | y   | y        | y    | y
+|Fan      |      -  | -   | -        | -    | -
+|Dry      |      y  | -   | y        | y    | y
+|Humidify |      y  | -   | y        | y    | y
+
 
 ### F3 command
 Response format: G3 [byte0] [byte1] [byte2] [byte3]
