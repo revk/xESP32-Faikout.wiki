@@ -66,14 +66,14 @@ Command support matrix for different protocols. "BRP069B41" column indicates whe
 | [F2](#f2-command) | G2 | 4          | Optional features                                      | Yes | Yes | Yes       |
 | [F3](#f3-command) | G3 | 4          | Powerful (for some model), other flags                 | Yes | Yes | Yes       |
 | [F4](#f4-command) | G4 | 4          | Error status(?)                                        | Yes | Yes | Yes       |
-| F5      | G5       | 4              | Swing, humidity setting                                | Yes | Yes | Yes | Supported values depend on optional features, see [F2](#f2-command)
-| F6      | G6       | 4              | Powerful mode, other flags                             |     | Optional(?) |
+| F5                | G5 | 4              | Swing, humidity setting                                | Yes | Yes | Yes | Supported values depend on optional features, see [F2](#f2-command)
+| [F6](#f6-command) | G6 | 4          | Powerful mode, other flags                             |     | Optional | Yes  |
 | F7      | G7       | 4              | Demand mode, econo mode                                |     | Yes |
 | F8      | G8       | 4              | Protocol version                                       | Yes | Yes | Yes       |
 | F9      | G9       | 4              | Coarse indoor, outdoor temperature (℃), humidity (%)  | No  | Yes | Yes       | Format: bytes 0, 1 are 0x80 + value/2. Byte 2 is '0' + value. Meaning: Byte 0: indoor temperature in C (granularity of 1C, rounded down), byte 1: outdoor temperature in C (granularity of 1C, rounded down), byte 2: indoor humidity in units of 1% (granularity of 5%, rounded down). e.g. `0xac:aa:4e:30` 22C inside, 21C outside, 30% humidity | [1](https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2294876858)
 | FA      | GA       | 4              |                                                        |     | Yes |           | 
 | FB      | GB       | 4              |                                                        | No  | Yes | Yes
-| FC      | GC       | 4              | Model code                                             | No  | Yes | Yes       | First byte appears to indicate unit size/capacity
+| [FC](#fc-command) | GC       | 4              | Model code                                             | No  | Yes | Yes       | First byte appears to indicate unit size/capacity
 | FG      | GG       | 4              | IR remote counter                                      | No  | Yes | Yes       | increments on each IR command
 | [FK](#fk-command) | GK       | 4              | Optional features                                      | No  | Yes | Yes
 | FL      | GL       | 4              |                                                        |     | Yes |           |
@@ -245,11 +245,13 @@ bit 4 = 1, bit 1 = 1; s_humd=183 (0xB7)
 ### F3 command
 Response format: G3 [byte0] [byte1] [byte2] [byte3]<br>
 The exact meaning of this command is unknown. On some A/C models byte3 appears to provide "powerful" mode; it's known that those models do not support F6 command. Unfortunately the exact relevant A/C model isn't known.
-* byte2
+* byte3
   * Bit 1: 'powerful' mode (if F6 command isn't supported)
 Example responses:
 0x30 0xfe 0xfe 0x00 - FTXF20D5V1B, CTXMxxRVMA
 0x30 0x30 0x30 0x00 - ATX20K2V1B
+
+In all examples we've seen so far byte3 equals to 0x00. It can be suggested that value of 0x00 indicates the byte isn't used; "Powerful" flag, if present, would have values 0x30 or 0x32 (ASCII '0' or '2') for off and on; this would be consistent with [F6](#f6_command) and also "adv=" number in controller's [/aircon/get_control_info](../Daikin-online-controller-reverse-engineering#airconget_control_info)
 
 Experiments with BRP069B41 controller show that if simulator is set to produce ATX20K2V1B response, the controller NAKs it and keeps retrying. It's also known that this controller actually works with this conditioner. Perhaps the A/C changes values in response to something. It's currently unknown. Any different response, e. g. '1' '0' '0' \0, 0' '1' '0' \0, etc, works.
 
@@ -259,7 +261,20 @@ Response format: G4 [byte0] [byte1] [byte2] [byte3]
   * Bit 5: Conditioner internal error flag (?)
 If bit 5 in byte2 is reported as 1, BRP069B41 stops operating and returns error 252.
 
-### FC command [protocol v2]
+### F6 command
+Special modes status
+Response format: G6 [byte0] [byte1] [byte2] [byte3]
+* byte0 '0' - no special mode; '2' - powerful
+* byte1 bit 7 - streamer mode on
+* byte2 - not used ?
+* byte3
+  * Bit 3: "Sensor" mode on
+  * Bits 3, 4 (mask 0x0C): If both set (value & 0x0C == 0x0C), LED is turned off.
+
+This command is optional. Some models (confirmed on ATX20K2V1B) do not support this command (respond NAK)
+
+### FC command
+Model code [protocol v2]
 Response format: G4 [byte0] [byte1] [byte2] [byte3]
 
 Payload is 4 ASCII characters in reverse order (byte3 to byte0), which are reported as model= in [/aircon/get_model_info](../Daikin-online-controller-reverse-engineering#airconget_model_info). The controller by itself does not seem to do anything with this string, just pass. 
