@@ -67,7 +67,7 @@ Command support matrix for different protocols. "BRP069B41" column indicates whe
 | [F3](#f3-command) | G3 | 4          | Powerful (for some model), other flags                 | Yes | Yes | Yes       |
 | [F4](#f4-command) | G4 | 4          | Error status(?)                                        | Yes | Yes | Yes       |
 | F5                | G5 | 4              | Swing, humidity setting                                | Yes | Yes | Yes | Supported values depend on optional features, see [F2](#f2-command)
-| [F6](#f6-command) | G6 | 4          | Powerful mode, other flags                             |     | Optional | Yes  |
+| [F6](#f6-command) | G6 | 4          | Powerful mode, other flags                             |     | Optional (?) | Yes  |
 | F7      | G7       | 4              | Demand mode, econo mode                                |     | Yes |
 | F8      | G8       | 4              | Protocol version                                       | Yes | Yes | Yes       |
 | F9      | G9       | 4              | Coarse indoor, outdoor temperature (℃), humidity (%)  | No  | Yes | Yes       | Format: bytes 0, 1 are 0x80 + value/2. Byte 2 is '0' + value. Meaning: Byte 0: indoor temperature in C (granularity of 1C, rounded down), byte 1: outdoor temperature in C (granularity of 1C, rounded down), byte 2: indoor humidity in units of 1% (granularity of 5%, rounded down). e.g. `0xac:aa:4e:30` 22C inside, 21C outside, 30% humidity | [1](https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2294876858)
@@ -271,7 +271,7 @@ Response format: G6 [byte0] [byte1] [byte2] [byte3]
   * Bit 3: "Sensor" mode on
   * Bits 3, 4 (mask 0x0C): If both set (value & 0x0C == 0x0C), LED is turned off.
 
-This command is optional. Some models (confirmed on ATX20K2V1B) do not support this command (respond NAK)
+Commit [0c5f769894365d344012b36846f0b91023840d94](https://github.com/revk/ESP32-Faikin/commit/0c5f769894365d344012b36846f0b91023840d94) suggests support for this command is optional. If not supported, "Powerful" mode flag would come from [F3](#command_f3). Unfortunately information on which A/C model exhibits this behavior has been lost.
 
 ### FC command
 Model code [protocol v2]
