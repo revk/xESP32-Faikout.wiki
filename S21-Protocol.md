@@ -265,7 +265,7 @@ Response format: GK [byte0] [byte1] [byte2] [byte3]<br>
 Payload bytes are bit masks:
 
 * byte0
-  * bit 0 - Unknown. Reported as acled= value by BRP069B41 in /aircon/get_model_info
+  * bit 0 - Unknown. Reported as acled= value by BRP069B41 in [/aircon/get_model_info](../Daikin-online-controller-reverse-engineering#airconget_model_info)
   * bit 1 - Zero
   * bit 2 - 
   * bit 3 - "Laundry" operation mode is available.
@@ -274,19 +274,19 @@ Payload bytes are bit masks:
   * bit 6 - 
   * bit 7 - 
 * byte1
-  * bit 0 - Unknown. Reported as elec= value by BRP069B41 in /aircon/get_model_info
+  * bit 0 - Unknown. Reported as elec= value by BRP069B41 in [/aircon/get_model_info](../Daikin-online-controller-reverse-engineering#airconget_model_info)
   * bit 1 - Zero
-  * bit 2 - Unknown. Reported as temp_rng= value by BRP069B41 in /aircon/get_model_info
-  * bit 3 - Reported as m_dtct= value by BRP069B41 in /aircon/get_model_info . Probably "motion detector" AKA "Intelligent eye" availability
+  * bit 2 - Unknown. Reported as temp_rng= value by BRP069B41 in [/aircon/get_model_info](../Daikin-online-controller-reverse-engineering#airconget_model_info)
+  * bit 3 - Reported as m_dtct= value by BRP069B41 in [/aircon/get_model_info](../Daikin-online-controller-reverse-engineering#airconget_model_info). Probably "motion detector" AKA "Intelligent eye" availability
   * bit 4 - Shield bit (0x30)
   * bit 5 - Shield bit (0x30)
   * bit 6 - Unknown. Reported 1 by FTXF20D5V1B
   * bit 7 - Zero
 * byte2
-  * bit 0 - Unknown. Reported as "ac_dst=" value by BRP069B41 in /aircon/get_model_info: 0 => ac_dst=jp; 1 => ac_dst=--
-  * bit 1 - Indicates simple "Humidify" mode implementation. When set to 1, humidity setting is not available regardless of respective F2 bits; and BRP069B41 reports s_humd=16 in /aircon/get_model_info
+  * bit 0 - Unknown. Reported as "ac_dst=" value by BRP069B41 in [/aircon/get_model_info](../Daikin-online-controller-reverse-engineering#airconget_model_info): 0 => ac_dst=jp; 1 => ac_dst=--
+  * bit 1 - Indicates simple "Humidify" mode implementation. When set to 1, humidity setting is not available regardless of respective F2 bits; and BRP069B41 reports s_humd=16 in [/aircon/get_model_info](../Daikin-online-controller-reverse-engineering#airconget_model_info)
   * bit 2 - Fan controls available. When set to 0, swing bits in F2 response are ignored; and neither fan speed nor swing controls are available in "Daikin online controller" app.
-  * bit 3 - Unknown. Reported as "disp_dry=" value by BRP069B41
+  * bit 3 - Unknown. Reported as "disp_dry=" value by BRP069B41 in [/aircon/get_model_info](../Daikin-online-controller-reverse-engineering#airconget_model_info)
   * bit 4 - Shield bit (0x30)
   * bit 5 - Shield bit (0x30)
   * bit 6 - Zero
