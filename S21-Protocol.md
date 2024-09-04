@@ -247,6 +247,7 @@ Response format: G3 [byte0] [byte1] [byte2] [byte3]<br>
 The exact meaning of this command is unknown. On some A/C models byte3 appears to provide "powerful" mode; it's known that those models do not support F6 command. Unfortunately the exact relevant A/C model isn't known.
 * byte3
   * Bit 1: 'powerful' mode (if F6 command isn't supported)
+
 Example responses:
 0x30 0xfe 0xfe 0x00 - FTXF20D5V1B, CTXMxxRVMA
 0x30 0x30 0x30 0x00 - ATX20K2V1B
