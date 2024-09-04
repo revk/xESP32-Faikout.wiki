@@ -265,7 +265,7 @@ If bit 5 in byte2 is reported as 1, BRP069B41 stops operating and returns error 
 ### F6 command
 Special modes status
 Response format: G6 [byte0] [byte1] [byte2] [byte3]
-* byte0: 0x00 ('0') = no special mode; 0x32 ('2') = powerful; 0x70 = comfort.
+* byte0: 0x30 ('0') = no special mode; 0x32 ('2') = powerful; 0x70 = comfort.
 * byte1: bit 7 - streamer mode on
 * byte2 - not used ?
 * byte3 - according to current Faikin code:
@@ -273,6 +273,8 @@ Response format: G6 [byte0] [byte1] [byte2] [byte3]
   * Bits 3, 4 (mask 0x0C): if both set (value & 0x0C == 0x0C), LED is turned off.
 
 Commit [0c5f769894365d344012b36846f0b91023840d94](https://github.com/revk/ESP32-Faikin/commit/0c5f769894365d344012b36846f0b91023840d94) suggests support for this command is optional. If not supported, "Powerful" mode flag would come from [F3](#command_f3). Unfortunately information on which A/C model exhibits this behavior has been lost.
+
+Some models (observed on ATX20K2V1B) respond to this command, but don't report "comfort" mode, even if available.
 
 ### FC command
 Model code [protocol v2]
