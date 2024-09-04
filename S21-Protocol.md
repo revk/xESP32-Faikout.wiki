@@ -259,6 +259,13 @@ Response format: G4 [byte0] [byte1] [byte2] [byte3]
   * Bit 5: Conditioner internal error flag (?)
 If bit 5 in byte2 is reported as 1, BRP069B41 stops operating and returns error 252.
 
+### FC command [protocol v2]
+Response format: G4 [byte0] [byte1] [byte2] [byte3]
+
+Payload is 4 ASCII characters in reverse order (byte3 to byte0), which are reported as model= in [/aircon/get_model_info](../Daikin-online-controller-reverse-engineering#airconget_model_info). The controller by itself does not seem to do anything with this string, just pass. 
+
+The model code always looks like a hexadecimal number, nothing like customer-visible model code, printed on the label. This is most likely Daikin's internal model number, which can be looked up in some proprietary database.
+
 ### FK command
 Query extra optional features [protocol v2]<br>
 Response format: GK [byte0] [byte1] [byte2] [byte3]<br>
