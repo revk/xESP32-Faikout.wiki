@@ -96,7 +96,7 @@ See [Wiring](https://github.com/revk/ESP32-Faikin/wiki/Wiring).
 |CTXM25RVMA, CTXM35RVMA| Australian indoor wall mounted 2.5/3.5kW Cora unit for R32 multi split system|S403 connector with XAP-10V-1 connector. [Very likely will work on CT(X/K)M(20/25/35/42)RVMA](https://github.com/revk/ESP32-Faikin/issues/208#issuecomment-2277969191) |
 |CTXM60RVMA| Australian indoor wall mounted 6kW Cora unit for R32 multi split system|S403 connector with [slightly misfitting](https://github.com/revk/ESP32-Faikin/issues/208#issuecomment-2277969191) JST PAP-10V-S connector. Very likely will work also on CT(X/K)M(50/60/71)RVMA|
 |FTXS42JV1B| Wall-Mounted | S21 connector - Tested with ESP8266 fork|
-|FTXC35BV1B| Wall-Mount | S21|
-|ATXF35D5V1B| Wall-Mount | S21|
+|FTXC35BV1B| Wall-Mount | S21, used original Daikin-Cables from BRP069B41 (4 leads)|
+|ATXF35D5V1B| Wall-Mount | S21, used original Daikin-Cables from BRP069B41 (4 leads)|
 
 Any not working - please advise.
