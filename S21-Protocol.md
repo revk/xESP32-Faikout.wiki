@@ -257,14 +257,17 @@ In all examples we've seen so far byte3 equals to 0x00. It can be suggested that
 Experiments with BRP069B41 controller show that if simulator is set to produce ATX20K2V1B response, the controller NAKs it and keeps retrying. It's also known that this controller actually works with this conditioner. Perhaps the A/C changes values in response to something. It's currently unknown. Any different response, e. g. '1' '0' '0' \0, 0' '1' '0' \0, etc, works.
 
 ### F4 command
-Response format: G4 [byte0] [byte1] [byte2] [byte3]
+Response code: G4, payload length: 4 bytes
+* byte0: 0x30 ('0')
+* byte1: 0x00
 * byte2
-  * Bit 5: Conditioner internal error flag (?)
-If bit 5 in byte2 is reported as 1, BRP069B41 stops operating and returns error 252.
+  * Bit 5: Conditioner internal error flag. If reported as 1, BRP069B41 only polls 4 commands F1-F3-F4-F2 and reports in /aircon/model_info:<br>
+ret=SERIAL IF FAILURE,err=252
+* byte3: 0x30 ('0')
 
 ### F6 command
 Special modes status
-Response format: G6 [byte0] [byte1] [byte2] [byte3]
+Response code: G6, payload length: 4 bytes
 * byte0: 0x30 ('0') = no special mode; 0x32 ('2') = powerful; 0x70 = comfort.
 * byte1: bit 7 - streamer mode on
 * byte2 - not used ?
@@ -278,7 +281,7 @@ Some models (observed on ATX20K2V1B) respond to this command, but don't report "
 
 ### FC command
 Model code [protocol v2]
-Response format: G4 [byte0] [byte1] [byte2] [byte3]
+Response code: GC, payload length: 4 bytes
 
 Payload is 4 ASCII characters in reverse order (byte3 to byte0), which are reported as model= in [/aircon/get_model_info](../Daikin-online-controller-reverse-engineering#airconget_model_info). The controller by itself does not seem to do anything with this string, just pass. 
 
@@ -286,9 +289,7 @@ The model code always looks like a hexadecimal number, nothing like customer-vis
 
 ### FK command
 Query extra optional features [protocol v2]<br>
-Response format: GK [byte0] [byte1] [byte2] [byte3]<br>
-Payload bytes are bit masks:
-
+Response code: GK, payload length: 4 bytes
 * byte0
   * bit 0 - Unknown. Reported as acled= value by BRP069B41 in [/aircon/get_model_info](../Daikin-online-controller-reverse-engineering#airconget_model_info)
   * bit 1 - Zero
