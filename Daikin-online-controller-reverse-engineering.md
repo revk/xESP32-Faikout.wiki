@@ -135,7 +135,7 @@ Depends on [FK](#S21-Protocol#fk-command) byte 1 bit 0. Not used by the app.
 * temp=[boolean ?]<BR>
 Unknown, no S21 command found, no use in the app
 * temp_rng=[boolean]<BR>
-Depends on [FK](#S21-Protocol#fk-command) byte 1 bit 2. Something to do with temperature ranges for certain modes according to the app code; but i failed to produce expected changes on the simulator. TBD.
+Depends on [FK](#S21-Protocol#fk-command) byte 1 bit 2. Specifies available temperature ranges for certain operation modes, but only for protocol v2 and only if reg=jp parameter is present (japanese controller version required ?). Due to extremely obfuscated app code it's difficult to establish which modes would use which ranges.
 * m_dtct=[boolean]<BR>
 Depends on [FK](#S21-Protocol#fk-command) byte 1 bit 3. Perhaps stands for "motion detector present" AKA "Intelligent eye", but unconfirmed. The app doesn't use this parameter.
 * ac_dst=[string]<BR>
@@ -164,6 +164,32 @@ Something to do with password lock. Controller's feature, not related to S21.
 Unknown. Not used by app.
 * en_onofftmr=[boolean]<BR>
 On/off timer presence ? But not confirmed.
+
+The following parameters are not reported by my controller, but i found them in app disassembly:
+
+* en_frate_auto-[boolean]<BR>
+Specifies whether the A/C has "Auto" fan speed option. For protocol v2 defaults to 1 if not present.
+* en_frate_silent=[boolean]<BR>
+Specifies whether the A/C has "Silent" fan speed option. For protocol v2 defaults to 1 if not present.
+* frate_steps=[integer]<BR>
+Specifies how many fixed fan speeds (1 to 5, i. e. low to high) are available:
+| frate_steps | Speeds |
+| ----------- | ------ |
+| empty value   | None
+| 2             | 1, 5
+| 3             | 1, 3, 5
+| anything else | 5
+If not present, all speeds 1-5 are available
+* cmlmt_h=[float]<BR>
+  Maximum allowed temperature for Cool mode (non-japanese version). Defaults to 30C.
+* cmlmt_l=[float]<BR>
+  Minimum allowed temperature for Cool mode (non-japanese version). Defaults to 18C.
+* hmlmt_h=[float]<BR>
+  Maximum allowed temperature for Heat mode (non-japanese version). Defaults to 30C.
+* hmlmt_l=[float]<BR>
+  Minimum allowed temperature for Heat mode (non-japanese version). Defaults to 10C.
+* subtype=[string]<BR>
+  If the value is "qa", temperature range of {cmlmt_h, hmlmt_l} will be used for Auto mode. Otherwise defaults to {30, 18}.
 
 ### /aircon/get_timer
 Response:
