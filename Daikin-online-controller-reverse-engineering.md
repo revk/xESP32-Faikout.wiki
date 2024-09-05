@@ -103,7 +103,7 @@ ret=OK,model=135D,type=N,pv=2,cpv=2,cpv_minor=00,mid=NA,humd=0,s_humd=0,acled=0,
 A/C model info and optional features:
 
 * model<BR>
-[model code](Model-codes), as reported by [FC](S21-Protocol#command_fc) command. Four ASCII characters, reported by the A/C, are passed with no changes. The code reads as a hexadecimal number, which supposedly can be looked up in Daikin's internal model database.
+[model code](Model-codes), as reported by [FC](S21-Protocol#fc-command) command. Four ASCII characters, reported by the A/C, are passed with no changes. The code reads as a hexadecimal number, which supposedly can be looked up in Daikin's internal model database.
 * type<BR>
 Unknown
 * pv<BR>
@@ -128,8 +128,8 @@ From "Daikin online controller" app disassembly, s_humd is actually bit flags:
 > * bit 7 Humidity setting is available in principle
 * acled<BR>
 TBD<BR>
-* land<BR>
-"Laundry" operation mode is available
+* land=[boolean]<BR>
+"Laundry" operation mode is available.
 * elec<BR>
 TBD<BR>
 * temp<BR>
@@ -148,11 +148,11 @@ TBD<BR>
 Supposedly a schedule timer availability flag. Most likely not conditioner's, but controller's feature.
 * en_frate<BR>
 Fan speed control is available<BR>
-* en_fdir<BR>
+* en_fdir=[boolean]<BR>
 Fan direction (swing) control is available<BR>
-* s_fdir<BR>
+* s_fdir=[integer]<BR>
 Available swing directions (bitmask). Bit 0 = vertical, bit 1 = horizontal<BR>
-These three bits are encoded in response to FK command. Daikin apps present fan controls depending on these values.
+These three bits are encoded in response to [FK](S21-Protocol/fk-command) command. Daikin apps present fan controls depending on these values.
 * en_rtemp_a<BR>
 TBD<BR>
 * en_spmode<BR>
