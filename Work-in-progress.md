@@ -18,6 +18,7 @@ New software is normally updated automatically. But there are three levels of re
 - Handle `control` setting `env` and not `target` allowing Faikin auto at the same time.
 - Improve "powerful" mode settings on some models.
 - New settings tabs
+- New settings for certificates
 
 ## 2024-08-12 Release
 
