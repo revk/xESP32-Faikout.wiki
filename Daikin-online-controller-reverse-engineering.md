@@ -113,7 +113,7 @@ Controller Protocol Version, or Current Protocol Version. "Daikin online control
 * cpv_minor=[string]<BR>
 Controller/Current Protocol Version minor number. "Daikin online controller" app checks for cpv=3,cpv_minor="00" (yes, string comparison) in couple of places, related to password and "demand" mode.
 * mid=[string]<BR>
-My controller reports mid=NA for v2 protocol. The app checks for mid=W for protocol versions 0 and 1, something to do with temperature ranges. Not understood (yet) due to extremely obfuscated code. Perhaps only valid for protocols v0 and v1, with 'NA' being 'not applicable'
+My controller reports mid=NA for v2 protocol. For protocol versions 0 and 1 the app checks for mid=W instead of temp_rng=1 in order to choose temperature ranges for japanese models.
 * humd=[boolean]<BR>
 "Humidify" operation mode is available
 * s_humd=[integer]<BR>
@@ -135,7 +135,16 @@ Depends on [FK](#S21-Protocol#fk-command) byte 1 bit 0. Not used by the app.
 * temp=[boolean ?]<BR>
 Unknown, no S21 command found, no use in the app
 * temp_rng=[boolean]<BR>
-Depends on [FK](#S21-Protocol#fk-command) byte 1 bit 2. Specifies available temperature ranges for certain operation modes, but only for protocol v2 and only if reg=jp parameter is present (japanese controller version required ?). Due to extremely obfuscated app code it's difficult to establish which modes would use which ranges.
+  Depends on [FK](#S21-Protocol#fk-command) byte 1 bit 2. Specifies available temperature ranges, but only for protocol versions 2 or 3 and only if reg=jp parameter is present. Values are as follows (from Daikin online controller app):
+
+| Mode | temp_rng | Max | Min
+| ---- | -------- | --- | ---
+| Cool | 1        | 32  | 21
+| Cool | other    | 32  | 18
+| Heat | 1        | 30  | 18
+| Heat | other    | 30  | 14
+
+
 * m_dtct=[boolean]<BR>
 Depends on [FK](#S21-Protocol#fk-command) byte 1 bit 3. Perhaps stands for "motion detector present" AKA "Intelligent eye", but unconfirmed. The app doesn't use this parameter.
 * ac_dst=[string]<BR>
