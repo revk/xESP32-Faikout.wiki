@@ -144,8 +144,9 @@ Depends on [FK](#S21-Protocol#fk-command) byte 2 bit 0. Value of 0 is reported a
 Totally unknown.
 * dmnd=[boolean ?]<BR>
 Demand mode available ? Related S21 functionality isn't known.
-* en_scdltmr=[boolean]<BR>
-Supposedly a weekly schedule timer availability flag. Most likely not conditioner's, but controller's feature; therefore not interesting.
+* en_scdltmr=[integer]<BR>
+Supposedly a weekly schedule timer availability flag.<Br> The app knows two values: 1 and 2. Probably the number specifies timer API version (see [/aircon/get_scdltimer_info](Daikin-online-controller-reverse-engineering#airconget_scdltimer_info).
+Since this feature is quite complex, it's most likely implemented by controller itself, and does not map to any S21 functionality.
 * en_frate=[boolean]<BR>
 Fan speed control is available<BR>
 * en_fdir=[boolean]<BR>
