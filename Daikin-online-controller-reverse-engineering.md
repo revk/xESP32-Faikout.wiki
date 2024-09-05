@@ -102,67 +102,67 @@ ret=OK,model=135D,type=N,pv=2,cpv=2,cpv_minor=00,mid=NA,humd=0,s_humd=0,acled=0,
 
 A/C model info and optional features:
 
-* model<BR>
+* model=[string]<BR>
 [model code](Model-codes), as reported by [FC](S21-Protocol#fc-command) command. Four ASCII characters, reported by the A/C, are passed with no changes. The code reads as a hexadecimal number, which supposedly can be looked up in Daikin's internal model database.
-* type<BR>
-Unknown
-* pv<BR>
-Conditioner potocol version, as reported by F8 command.
+* type=[character]<BR>
+Can be C or N, depending on [F2](S21-Protocol#f2-command) byte 1 bit 3. Unknown.
+* pv=[integer]<BR>
+Conditioner protocol version, as reported by [F8](S21-Protocol#f8-command) command.
 * cpv=2<BR>
-Controller Protocol Version, or Current Protocol Version. The exact purpose is unknown.
-* cpv_minor<BR>
-Controller/Current Protocol Version minor number (supposedly). 
-* mid<BR>
-TBD<BR>
-* humd<BR>
+Controller Protocol Version, or Current Protocol Version. "Daikin online controller" app checks this instead of pv. Meaning of this is a guess, based on experiments and app's usage. My BRP069B41 sets cpv=0 in response to any other version than 2, reported by F8. Perhaps the controller should actually know pv version number, and 0 is a fallback with minimum functionality.
+* cpv_minor=[string]<BR>
+Controller/Current Protocol Version minor number. "Daikin online controller" app checks for cpv=3,cpv_minor="00" (yes, string comparison) in couple of places, related to password and "demand" mode.
+* mid=[string]<BR>
+My controller reports mid=NA for v2 protocol. The app checks for mid=W for protocol versions 0 and 1, something to do with temperature ranges. Not understood (yet) due to extremely obfuscated code. Perhaps only valid for protocols v0 and v1, with 'NA' being 'not applicable'
+* humd=[boolean]<BR>
 "Humidify" operation mode is available
-* s_humd<BR>
+* s_humd=[integer]<BR>
 Humidity target setting availability
-From "Daikin online controller" app disassembly, s_humd is actually bit flags:
-> * bit 0 Humidity setting is available in "Auto" mode
-> * bit 1 Humidity setting is available in "Cool" mode
-> * bit 2 Humidity setting is available in "Heat" mode
-> * bit 3 Humidity setting is available in "Fan" mode
-> * bit 4 Humidity setting is available in "Dry" mode
-> * bit 5 Humidity setting is available in "Humidify" mode
-> * bit 7 Humidity setting is available in principle
-* acled<BR>
-TBD<BR>
+From "Daikin online controller" app disassembly, the integer value is actually bit flags:
+  * bit 0 Humidity setting is available in "Auto" mode
+  * bit 1 Humidity setting is available in "Cool" mode
+  * bit 2 Humidity setting is available in "Heat" mode
+  * bit 3 Humidity setting is available in "Fan" mode
+  * bit 4 Humidity setting is available in "Dry" mode
+  * bit 5 Humidity setting is available in "Humidify" mode
+  * bit 7 Humidity setting is available in principle. If disabled, the app doesn't present target humidity selection.
+* acled=[boolean]<BR>
+Depends on [FK](#S21-Protocol#fk-command) byte 0 bit 2. Perhaps provides LED control availability. No references found in "Daikin online controller" app.
 * land=[boolean]<BR>
-"Laundry" operation mode is available.
-* elec<BR>
-TBD<BR>
-* temp<BR>
-TBD<BR>
-* temp_rng<BR>
-TBD<BR>
-* m_dtct<BR>
-TBD<BR>
-* ac_dst<BR>
-TBD<BR>
-* disp_dry<BR>
-TBD<BR>
-* dmnd<BR>
-TBD<BR>
-* en_scdltmr<BR>
-Supposedly a schedule timer availability flag. Most likely not conditioner's, but controller's feature.
-* en_frate<BR>
+"Laundry" operation mode is available. The app doesn't really handle this mode; only decoded name was found.
+* elec=[boolean]<BR>
+Depends on [FK](#S21-Protocol#fk-command) byte 1 bit 0. Not used by the app.
+* temp=[boolean ?]<BR>
+Unknown, no S21 command found, no use in the app
+* temp_rng=[boolean]<BR>
+Depends on [FK](#S21-Protocol#fk-command) byte 1 bit 2. Something to do with temperature ranges for certain modes according to the app code; but i failed to produce expected changes on the simulator. TBD.
+* m_dtct=[boolean]<BR>
+Depends on [FK](#S21-Protocol#fk-command) byte 1 bit 3. Perhaps stands for "motion detector present" AKA "Intelligent eye", but unconfirmed. The app doesn't use this parameter.
+* ac_dst=[string]<BR>
+Depends on [FK](#S21-Protocol#fk-command) byte 2 bit 0. Value of 0 is reported as "jp", value of 1 is "--". Clearly relates to region (jp or EU ?), but the app ignores this particular setting; and experiments show no connection with reg= in /common/get_basic_info.
+* disp_dry=[boolean ?]<BR>
+Totally unknown.
+* dmnd=[boolean ?]<BR>
+Demand mode available ? Related S21 functionality isn't known.
+* en_scdltmr=[boolean]<BR>
+Supposedly a weekly schedule timer availability flag. Most likely not conditioner's, but controller's feature; therefore not interesting.
+* en_frate=[boolean]<BR>
 Fan speed control is available<BR>
 * en_fdir=[boolean]<BR>
 Fan direction (swing) control is available<BR>
 * s_fdir=[integer]<BR>
 Available swing directions (bitmask). Bit 0 = vertical, bit 1 = horizontal<BR>
 These three bits are encoded in response to [FK](S21-Protocol/fk-command) command. Daikin apps present fan controls depending on these values.
-* en_rtemp_a<BR>
-TBD<BR>
-* en_spmode<BR>
-TBD<BR>
-* en_ipw_sep<BR>
-TBD<BR>
-* en_mompow<BR>
-TBD<BR>
-* en_onofftm<BR>
-TBD
+* en_rtemp_a=[boolean]
+Unknown, no usage found.
+* en_spmode=[integer ?]<BR>
+Most likely stands for "enable special modes". Should somehow specify which modes are available (Powerful, Eco, Comfort, Streamer, etc). Perhaps bit mask. But i failed to get any other value than zero on my BRP069B41 with simulator, even with profiles of conditioners, which clearly have full support.
+* en_ipw_sep=[boolean]<BR>
+Something to do with password lock. Controller's feature, not related to S21.
+* en_mompow=[boolean]<BR>
+Unknown. Not used by app.
+* en_onofftmr=[boolean]<BR>
+On/off timer presence ? But not confirmed.
 
 ### /aircon/get_timer
 Response:
