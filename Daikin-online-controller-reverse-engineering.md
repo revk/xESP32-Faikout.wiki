@@ -192,6 +192,8 @@ If not present, all speeds 1-5 are available
   Minimum allowed temperature for Heat mode (non-japanese version). Defaults to 10.
 * subtype=[string]<BR>
   If the value is "qa", temperature range of {cmlmt_h, hmlmt_l} will be used for Auto mode. Otherwise defaults to {30, 18}.
+* reg=[string]
+  The app checks for reg=jp in multiple places; certain capabilities depend on it a lot. Looks like denotes a japanese version, but needs japanese controller. It's unclear whether reg= has any relationship with dst= parameter.
 
 ### /aircon/get_timer
 Response:
