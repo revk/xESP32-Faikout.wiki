@@ -86,7 +86,7 @@ Command support matrix for different protocols. "BRP069B41" column indicates whe
 | FT      | GT       | 4              | Unknown - potentially outdoor unit capacity in units   | No  | Yes | Yes
 | FV      | GV       |                |                                                        | No  | ? | No
 | FY      | GY       |                |                                                        | No  | Optional | Yes
-| (MM)(#mm-command) | M (1 character) | 4       | Could be model code for v0 protocol. Unconfirmed.      | Yes | Rudimentary| Yes 
+| [MM](#mm-command) | M (1 character) | 4       | Could be model code for v0 protocol. Unconfirmed.      | Yes | Rudimentary| Yes 
 | RA      | SA       | 1              | Power on/off                                           |     | Yes |           |
 | RB      | SB       | 4
 | RC      | SC       | 4              | Temperature set point                                  |     | Yes |           | 4 digit ASCII encoded signed decimal in reverse e.g. "542+" for 24.5C
