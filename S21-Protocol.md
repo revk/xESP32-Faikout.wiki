@@ -86,6 +86,7 @@ Command support matrix for different protocols. "BRP069B41" column indicates whe
 | FT      | GT       | 4              | Unknown - potentially outdoor unit capacity in units   | No  | Yes | Yes
 | FV      | GV       |                |                                                        | No  | ? | No
 | FY      | GY       |                |                                                        | No  | Optional | Yes
+| (MM)(#mm-command) | M (1 character) | 4       | Could be model code for v0 protocol. Unconfirmed.      | Yes | Rudimentary| Yes 
 | RA      | SA       | 1              | Power on/off                                           |     | Yes |           |
 | RB      | SB       | 4
 | RC      | SC       | 4              | Temperature set point                                  |     | Yes |           | 4 digit ASCII encoded signed decimal in reverse e.g. "542+" for 24.5C
@@ -318,6 +319,12 @@ Response code: GK, payload length: 4 bytes
   * bit 6 - Zero
   * bit 7 - Zero
 * byte3 - unknown, manipulating it doesn't change anything. Always has value of 0x31
+
+### MM command
+Unknown for sure, but looks like model code for protocol v0. According to https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2313256060<br>
+Response code: M, payload size: 4 bytes. 5 bytes total.<br>
+MM is a canonical version of this command. I tried experimenting on a v2 conditioner; the second character doesn't seem to make a difference. The response is always the same.<br>
+The command is supported in v2 protocol, but always returns 'MFFFF' (ASCII). The controller doesn't seem to do anything about the payload.
 
 ## F/G Responses
 
