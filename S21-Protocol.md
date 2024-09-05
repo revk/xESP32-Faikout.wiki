@@ -306,7 +306,7 @@ Response code: GK, payload length: 4 bytes
 * byte1
   * bit 0 - Unknown. Reported as elec= value by BRP069B41 in [/aircon/get_model_info](../Daikin-online-controller-reverse-engineering#airconget_model_info)
   * bit 1 - Zero
-  * bit 2 - Unknown. Reported as temp_rng= value by BRP069B41 in [/aircon/get_model_info](../Daikin-online-controller-reverse-engineering#airconget_model_info)
+  * bit 2 - Reported as temp_rng= value by BRP069B41 in [/aircon/get_model_info](../Daikin-online-controller-reverse-engineering#airconget_model_info). Used by Japanese controllers to select between the two temperature ranges.
   * bit 3 - Reported as m_dtct= value by BRP069B41 in [/aircon/get_model_info](../Daikin-online-controller-reverse-engineering#airconget_model_info). Probably "motion detector" AKA "Intelligent eye" availability
   * bit 4 - Shield bit (0x30)
   * bit 5 - Shield bit (0x30)
