@@ -280,7 +280,7 @@ Commit [0c5f769894365d344012b36846f0b91023840d94](https://github.com/revk/ESP32-
 Some models (observed on ATX20K2V1B) respond to this command, but don't report "comfort" mode, even if available.
 
 ### FC command
-Model code [protocol v2]
+[Model code](../Model-codes) [protocol v2]<BR>
 Response code: GC, payload length: 4 bytes
 
 Payload is 4 ASCII characters in reverse order (byte3 to byte0), which are reported as model= in [/aircon/get_model_info](../Daikin-online-controller-reverse-engineering#airconget_model_info). The controller by itself does not seem to do anything with this string, just pass. 
