@@ -265,7 +265,8 @@ Response code: G4, payload length: 4 bytes
 * byte1: 0x00
 * byte2
   * Bit 5: Conditioner internal error flag. If reported as 1, BRP069B41 only polls 4 commands F1-F3-F4-F2 and reports in /aircon/model_info:<br>
-ret=SERIAL IF FAILURE,err=252
+ret=SERIAL IF FAILURE,err=252<br>
+Experiments show, that once read, the bit resets to 0. It's not known which actions cause it to raise.
 * byte3: 0x30 ('0')
 
 ### F6 command
