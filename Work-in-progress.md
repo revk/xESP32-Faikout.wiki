@@ -17,6 +17,7 @@ New software is normally updated automatically. But there are three levels of re
 - Latest PCB being tested soon has Rx pull up - this may help with some devices, though I think all Daikin have one. But it may also mean these latest boards work for "loop back" testing again, which will be nice. They will not be for at least 4 months on Amazon as I am just restocking. But happy to do one off [direct sales](https://www.aa.net.uk/etc/circuit-boards/pcb-faikin/) if people need (ideally UK).
 - Handle `control` setting `env` and not `target` allowing Faikin auto at the same time.
 - Improve "powerful" mode settings on some models.
+- New settings tabs
 
 ## 2024-08-12 Release
 
