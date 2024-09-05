@@ -103,7 +103,7 @@ ret=OK,model=135D,type=N,pv=2,cpv=2,cpv_minor=00,mid=NA,humd=0,s_humd=0,acled=0,
 A/C model info and optional features:
 
 * model<BR>
-[model code](../Model-codes), as reported by [FC](../S21-Protocol#command_fc) command. Four ASCII characters, reported by the A/C, are passed with no changes. The code reads as a hexadecimal number, which supposedly can be looked up in Daikin's internal model database.
+[model code](Model-codes), as reported by [FC](S21-Protocol#command_fc) command. Four ASCII characters, reported by the A/C, are passed with no changes. The code reads as a hexadecimal number, which supposedly can be looked up in Daikin's internal model database.
 * type<BR>
 Unknown
 * pv<BR>
