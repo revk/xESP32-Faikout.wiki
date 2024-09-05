@@ -114,7 +114,7 @@ The F/U command has string 02 or 04.
 The F/X command seems to regularly have a string progressing 00, 10, … C0, and repeating. Each provides a different response string.
 The D commands appear to be to change settings, and also appear not to get a response, i.e. no E message. However, whilst testing the app is reporting errors.
 
-### D1
+### D1 command
 The D1 command sets the power, mode, temp, and fan rates. It has a 4 character payload.
 
 | Pos | Description        | Values               |
@@ -124,14 +124,14 @@ The D1 command sets the power, mode, temp, and fan rates. It has a 4 character p
 | 3   | Temp  | @: 18.0C<br/>A: 18.5C<br/>…<br/>W: 29.5C<br/>X: 30.0C<br/>0x80: N/A (for dry mode)    |
 | 4   | Fan   | 3: Low<br/>…<br/>7: High<br/>A: Auto<br/>B: Quiet or Q for Night?    |
 
-### D2
+### D2 command
 The D2 command is unknown. It has a 1 character payload.
 
 | Pos | Description        | Values               |
 | --- | ------------------ | -------------------- |
 | 1   | Unknown            | 0                    |
 
-### D5
+### D5 command
 The D5 command controls the louvre. It has a 4 character payload.
 
 | Pos | Description        | Values               |
@@ -141,7 +141,7 @@ The D5 command controls the louvre. It has a 4 character payload.
 | 1   | Unknown | 0    |
 | 1   | Unknown | 0    |
 
-### D6
+### D6 command
 The D6 command controls the “powerful” setting. It has a 4 character payload.
 
 | Pos | Description        | Values               |
@@ -151,7 +151,9 @@ The D6 command controls the “powerful” setting. It has a 4 character payload
 | 3   | Unknown  | 0       |
 | 4   | Unknown  | 0? 4?   |
 
-### D6
+This command is optional for v2 conditioners. ATX20K2V1B does not support it, returning NAK.
+
+### D7 command
 The D7 command controls the “econo” settings. It has a 4 character payload.
 
 | Pos | Description        | Values               |
@@ -161,7 +163,7 @@ The D7 command controls the “econo” settings. It has a 4 character payload.
 | 3   | Unknown  | 0       |
 | 4   | Unknown  | 0       |
 
-### DH
+### DH command
 The DH command is unknown.
 
 | Pos | Description        | Values               |
