@@ -252,7 +252,7 @@ The exact meaning of this command is unknown. On some A/C models byte3 appears t
   * Bit 1: 'powerful' mode (if F6 command isn't supported)
 
 Example responses:
-0x30 0xfe 0xfe 0x00 - FTXF20D5V1B, CTXMxxRVMA
+0x30 0xfe 0xfe 0x00 - FTXF20D5V1B, CTXMxxRVMA<br>
 0x30 0x30 0x30 0x00 - ATX20K2V1B
 
 In all examples we've seen so far byte3 equals to 0x00. It can be suggested that value of 0x00 indicates the byte isn't used; "Powerful" flag, if present, would have values 0x30 or 0x32 (ASCII '0' or '2') for off and on; this would be consistent with [F6](#f6_command) and also "adv=" number in controller's [/aircon/get_control_info](../Daikin-online-controller-reverse-engineering#airconget_control_info)
