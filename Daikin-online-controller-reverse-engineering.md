@@ -167,27 +167,29 @@ On/off timer presence ? But not confirmed.
 
 The following parameters are not reported by my controller, but i found them in app disassembly:
 
-* en_frate_auto-[boolean]<BR>
+* en_frate_auto=[boolean]<BR>
 Specifies whether the A/C has "Auto" fan speed option. For protocol v2 defaults to 1 if not present.
 * en_frate_silent=[boolean]<BR>
 Specifies whether the A/C has "Silent" fan speed option. For protocol v2 defaults to 1 if not present.
 * frate_steps=[integer]<BR>
 Specifies how many fixed fan speeds (1 to 5, i. e. low to high) are available:
+
 | frate_steps | Speeds |
 | ----------- | ------ |
 | empty value   | None
 | 2             | 1, 5
 | 3             | 1, 3, 5
 | anything else | 5
+
 If not present, all speeds 1-5 are available
 * cmlmt_h=[float]<BR>
-  Maximum allowed temperature for Cool mode (non-japanese version). Defaults to 30C.
+  Maximum allowed temperature for Cool mode (non-japanese version). Defaults to 32.
 * cmlmt_l=[float]<BR>
-  Minimum allowed temperature for Cool mode (non-japanese version). Defaults to 18C.
+  Minimum allowed temperature for Cool mode (non-japanese version). Defaults to 18.
 * hmlmt_h=[float]<BR>
-  Maximum allowed temperature for Heat mode (non-japanese version). Defaults to 30C.
+  Maximum allowed temperature for Heat mode (non-japanese version). Defaults to 30.
 * hmlmt_l=[float]<BR>
-  Minimum allowed temperature for Heat mode (non-japanese version). Defaults to 10C.
+  Minimum allowed temperature for Heat mode (non-japanese version). Defaults to 10.
 * subtype=[string]<BR>
   If the value is "qa", temperature range of {cmlmt_h, hmlmt_l} will be used for Auto mode. Otherwise defaults to {30, 18}.
 
