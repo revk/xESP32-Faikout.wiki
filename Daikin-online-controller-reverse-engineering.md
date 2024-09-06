@@ -29,6 +29,69 @@ Every query returns a ret= value, containing result code. From Daikin online con
 
 ## "Get" queries
 
+### /common/get_basic_info
+Response: ret=OK,type=aircon,reg=eu,dst=1,ver=1_14_88,rev=8A618141,pow=0,err=0,location=0,name=%44%61%69%6b%69%6e%41%50%36%33%37%31%32,icon=0,method=polling,port=30050,id=55687f7c-7595-40b0-bda6-2c4cbcf857a7,pw=,lpw_flag=0,adp_kind=3,pv=2,cpv=2,cpv_minor=00,led=1,en_setzone=1,mac=204EF6663D8A,adp_mode=run,en_hol=0,ssid1=my_wlan_ssid_here,radio1=-54,ssid=DaikinAP63712,grp_name=,en_grp=0
+
+* type=[string]
+  Device type. From "Daikin online controller" app these types are known: "aircon", "Water Heater", "Floor Heater".<BR>
+  Apparently there are several families of Daikin devices, sharing (more or less) the same protocol. 
+* reg=[string]
+  Region. Currently known values: "jp" (from the app), "eu" (seen from controller). Seems to be firmware's property, having nothing to do with ac_dst parameter from [/aircon/model_info](Daikin-online-controller-reverse-engineering#airconget_model_info)
+* dst=[boolean ?]
+  No information yet. Could be "daylight saving time active"
+* ver=[string]
+  Firmware's own version string
+* rev=8A618141
+  Firmware's own revision string. Yes, looks like git commit hash.
+* pow=[boolean]
+  Device's power on status. Duplicated in [aircon/get_control_info](Daikin-online-controller-reverse-engineering#airconget_control_info)
+* err=[integer]
+  Current error code. 0 = all OK. Other known value is 252.
+* location=[integer]
+  Unknown
+* name=[string]
+  Conditioner's human readable name, percent-encoded. Displayed by the app.
+* icon=[integer]
+  Icon, representing this conditioner in the app. There are several choices
+* method=[string]
+  Known values are "polling" and "home only". Looks like reflects whether cloud connection has been set up or not.
+* port=[integer]
+  Probably cloud port number.
+* id=[guid]
+  GUID in string form. Probably cloud identifier.
+* pw=
+  Clearly has to do with password.
+* lpw_flag=[boolean ?]
+  Lock password is set ?
+* adp_kind=[integer]
+  TBD: Wi-fi module model
+* pv=[integer]
+  Conditioner protocol version. Duplicates /aircon/get_model_info
+* cpv=[integer]
+  Suggested controller protocol version major number. Duplicates /aircon/get_model_info
+* cpv_minor=[string]
+  Suggested controller protocol version minor number. Duplicates /aircon/get_model_info
+* led=[boolean]
+  Status of controller's own LEDs (on/off). Not confirmed.
+* en_setzone=[boolean]
+  Enable timezone set ?
+* mac=204EF6663D8A
+  Controller's MAC address
+* adp_mode=[string]
+  Current controller mode
+* en_hol=[boolean]
+  Enable holiday mode ?
+* ssid1=[string]
+  WLAN SSID for client mode (home local network)
+* radio1=[signed integer]
+  Wi-fi signal level
+* ssid=[string]
+  Controller's own SSID in access point mode (when no WLAN connection is available)
+* grp_name=
+  Group name ?
+* en_grp=[boolean]
+  Enable groups ?
+
 ### /aircon/get_control_info
 Response: ret=OK,pow=0,mode=3,adv=,stemp=22.5,shum=0,dt1=25.0,dt2=M,dt3=22.5,dt4=25.0,dt5=25.0,dt7=25.0,dh1=AUTO,dh2=50,dh3=0,dh4=0,dh5=0,dh7=AUTO,dhh=50,b_mode=3,b_stemp=22.5,b_shum=0,alert=255,f_rate=5,f_dir=0,b_f_rate=5,b_f_dir=0,dfr1=5,dfr2=5,dfr3=5,dfr4=5,dfr5=5,dfr6=5,dfr7=5,dfrh=5,dfd1=0,dfd2=0,dfd3=0,dfd4=0,dfd5=0,dfd6=0,dfd7=0,dfdh=0
 
