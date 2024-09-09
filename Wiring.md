@@ -24,7 +24,7 @@ The S21 cable is *one to one* wired, i.e. Pin 1 to Pin 1. Note that Pin 5 is ⏚
 
 On older models, the S21 plug that is therefore needed is a JST EH Female Connector, 2.5mm Pitch, 5 Way, 1 Row.
 
-On newer models, the S21 plug is a JST PAP Male Connector.
+On newer models, the S21 plug is a smaller JST PAP Male Connector with 2mm Pitch.
 
 It is also possible, in most cases, to use *jumper wire*, which is a quick and easy way to connect.
 
@@ -36,12 +36,12 @@ While adapter cables can be sourced (from PAP to EH, such as the [EKRS21](https:
 
 It is also possible to buy pre crimped cables (with PAP or EH pins on either end) in various lengths. These can be trivially inserted into the plugs.
 
-JST crimping tools are generally expensive, other alternatives, such as the ENGINEER PA-09 should be suitable for the purpose.
+JST crimping tools are generally expensive, other alternatives, such as the ENGINEER PA-09 or iCrimp IWS-3220M should be suitable for the purpose.
 
 | Part | Manuf. P/N | RS | DigiKey | Comment |
 | ---- | ------ | -- | ------- | ------- |
 | Female Connector (EH) | EHR-5 | [311-6237](https://uk.rs-online.com/web/p/wire-housings-plugs/3116237) | [455-1003-ND](https://www.digikey.co.uk/en/products/detail/jst-sales-america-inc/EHR-5/527227) | Used on the Faikin and older S21 connectors; probably the part you will want some of |
-| Female Crimp Terminal (EH) | SEH-001T-P0.6 | [123-5946](https://uk.rs-online.com/web/p/crimp-contacts/1235946) (min qty 250) | [455-1042-1-ND](https://www.digikey.co.uk/en/products/detail/jst-sales-america-inc/SEH-001T-P0-6/527267) | |
+| Female Crimp Terminal (EH) | SEH-001T-P0.6 or BEH-001T-P0.6 | [123-5946](https://uk.rs-online.com/web/p/crimp-contacts/1235946) (min qty 250) [311-6439](https://uk.rs-online.com/web/p/crimp-contacts/3116439) (min qty 100) | [455-1042-1-ND](https://www.digikey.co.uk/en/products/detail/jst-sales-america-inc/SEH-001T-P0-6/527267) | |
 | 12" EH Lead | ASEHSEH22K305 | | [455-3104-ND](https://www.digikey.co.uk/en/products/detail/jst-sales-america-inc/ASEHSEH22K305/6009480) | |
 | 6" EH Lead | ASEHSEH22K152 | | [455-3103-ND](https://www.digikey.co.uk/en/products/detail/jst-sales-america-inc/ASEHSEH22K152/6009479) | |
 | Female Connector (PH) | PAP-05V-S | | [455-1489-ND](https://www.digikey.co.uk/en/products/detail/jst-sales-america-inc/PAP-05V-S/759977) | Used on some newer S21 connectors |
