@@ -84,19 +84,19 @@ Response: ret=OK,type=aircon,reg=eu,dst=1,ver=1_14_88,rev=8A618141,pow=0,err=0,l
   Enable timezone set ?
 * mac=204EF6663D8A<BR>
   Controller's MAC address
-* adp_mode=[string]
+* adp_mode=[string]<BR>
   Adapter mode. A properly functioning wi-fi controller shows "run". Other possible values aren't known.
-* en_hol=[boolean]
+* en_hol=[boolean]<BR>
   Enable holiday mode ?
-* ssid1=[string]
+* ssid1=[string]<BR>
   WLAN SSID for client mode (home local network)
-* radio1=[signed integer]
+* radio1=[signed integer]<BR>
   Wi-fi signal level
-* ssid=[string]
+* ssid=[string]<BR>
   Controller's own SSID in access point mode (when no WLAN connection is available)
-* grp_name=
+* grp_name=[string ?]<BR>
   Group name ?
-* en_grp=[boolean]
+* en_grp=[boolean]<BR>
   Enable groups ?
 
 ### /aircon/get_control_info
