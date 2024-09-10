@@ -77,6 +77,8 @@ Response: ret=OK,type=aircon,reg=eu,dst=1,ver=1_14_88,rev=8A618141,pow=0,err=0,l
 
   These names are names of folders within assets/ directory in the APK, where a firmware update file for the respective controller is stored. The firmware update doesn't seem to be downloaded online; instead it comes in the APK, and gets updated together with the APK.
   Interesting that binary files for GainSpan are 0 bytes long. Perhaps obsolete and not supported any more.
+
+  If adp_kind= value is outside of known range, the app ignores the discovered unit and does not display it in the list.  
 * pv=[integer]<BR>
   Conditioner protocol version. Duplicates [/aircon/get_model_info](Daikin-online-controller-reverse-engineering#airconget_model_info)
 * cpv=[integer]<BR>
