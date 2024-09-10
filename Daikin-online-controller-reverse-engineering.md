@@ -33,7 +33,12 @@ Every query returns a ret= value, containing result code. From Daikin online con
 Response: ret=OK,type=aircon,reg=eu,dst=1,ver=1_14_88,rev=8A618141,pow=0,err=0,location=0,name=%44%61%69%6b%69%6e%41%50%36%33%37%31%32,icon=0,method=polling,port=30050,id=55687f7c-7595-40b0-bda6-2c4cbcf857a7,pw=,lpw_flag=0,adp_kind=3,pv=2,cpv=2,cpv_minor=00,led=1,en_setzone=1,mac=204EF6663D8A,adp_mode=run,en_hol=0,ssid1=my_wlan_ssid_here,radio1=-54,ssid=DaikinAP63712,grp_name=,en_grp=0
 
 * type=[string]<BR>
-  Device type. From "Daikin online controller" app these types are known: "aircon", "Water Heater", "Floor Heater".<BR>
+  Device type. From "Daikin online controller" app the following types are known:
+  * "aircon" - Air conditioner
+  * "Water Heater" - self-explanatory
+  * "Floor Heater" - self-explanatory
+  * "common_adp" - "Common adapter", whatever this is.
+
   Apparently there are several families of Daikin devices, sharing (more or less) the same protocol. 
 * reg=[string]<BR>
   Region. Currently known values: "jp" (from the app), "eu" (seen from controller). Seems to be firmware's property, having nothing to do with ac_dst parameter from [/aircon/model_info](Daikin-online-controller-reverse-engineering#airconget_model_info)
