@@ -32,53 +32,60 @@ Every query returns a ret= value, containing result code. From Daikin online con
 ### /common/get_basic_info
 Response: ret=OK,type=aircon,reg=eu,dst=1,ver=1_14_88,rev=8A618141,pow=0,err=0,location=0,name=%44%61%69%6b%69%6e%41%50%36%33%37%31%32,icon=0,method=polling,port=30050,id=55687f7c-7595-40b0-bda6-2c4cbcf857a7,pw=,lpw_flag=0,adp_kind=3,pv=2,cpv=2,cpv_minor=00,led=1,en_setzone=1,mac=204EF6663D8A,adp_mode=run,en_hol=0,ssid1=my_wlan_ssid_here,radio1=-54,ssid=DaikinAP63712,grp_name=,en_grp=0
 
-* type=[string]
+* type=[string]<BR>
   Device type. From "Daikin online controller" app these types are known: "aircon", "Water Heater", "Floor Heater".<BR>
   Apparently there are several families of Daikin devices, sharing (more or less) the same protocol. 
-* reg=[string]
+* reg=[string]<BR>
   Region. Currently known values: "jp" (from the app), "eu" (seen from controller). Seems to be firmware's property, having nothing to do with ac_dst parameter from [/aircon/model_info](Daikin-online-controller-reverse-engineering#airconget_model_info)
-* dst=[boolean ?]
+* dst=[boolean ?]<BR>
   No information yet. Could be "daylight saving time active"
-* ver=[string]
+* ver=[string]<BR>
   Firmware's own version string
-* rev=8A618141
+* rev=[string]<BR>
   Firmware's own revision string. Yes, looks like git commit hash.
-* pow=[boolean]
+* pow=[boolean]<BR>
   Device's power on status. Duplicated in [aircon/get_control_info](Daikin-online-controller-reverse-engineering#airconget_control_info)
-* err=[integer]
+* err=[integer]<BR>
   Current error code. 0 = all OK. Other known value is 252.
-* location=[integer]
+* location=[integer]<BR>
   Unknown
-* name=[string]
+* name=[string]<BR>
   Conditioner's human readable name, percent-encoded. Displayed by the app.
-* icon=[integer]
+* icon=[integer]<BR>
   Icon, representing this conditioner in the app. There are several choices
-* method=[string]
+* method=[string]<BR>
   Known values are "polling" and "home only". Looks like reflects whether cloud connection has been set up or not.
-* port=[integer]
+* port=[integer]<BR>
   Probably cloud port number.
-* id=[guid]
+* id=[guid]<BR>
   GUID in string form. Probably cloud identifier.
-* pw=
+* pw=[string ?]<BR>
   Clearly has to do with password.
-* lpw_flag=[boolean ?]
+* lpw_flag=[boolean ?]<BR>
   Lock password is set ?
-* adp_kind=[integer]
-  TBD: Wi-fi module model
-* pv=[integer]
-  Conditioner protocol version. Duplicates /aircon/get_model_info
-* cpv=[integer]
-  Suggested controller protocol version major number. Duplicates /aircon/get_model_info
-* cpv_minor=[string]
-  Suggested controller protocol version minor number. Duplicates /aircon/get_model_info
-* led=[boolean]
+* adp_kind=[integer]<BR>
+  "Adapter kind". Specifies hardware platform of the wi-fi controller, used for firwmware updates. Known values are:
+  * 0 - GainSpan
+  * 1 - STMicroWired
+  * 2 - STMicroWireless
+  * 3 - MarvelWireless
+
+  These names are names of folders within assets/ directory in the APK, where a firmware update file for the respective controller is stored. The firmware update doesn't seem to be downloaded online; instead it comes in the APK, and gets updated together with the APK.
+  Interesting that binary files for GainSpan are 0 bytes long. Perhaps obsolete and not supported any more.
+* pv=[integer]<BR>
+  Conditioner protocol version. Duplicates [/aircon/get_model_info](Daikin-online-controller-reverse-engineering#airconget_model_info)
+* cpv=[integer]<BR>
+  Suggested controller protocol version major number. Duplicates [/aircon/get_model_info](Daikin-online-controller-reverse-engineering#airconget_model_info)
+* cpv_minor=[string]<BR>
+  Suggested controller protocol version minor number. Duplicates [/aircon/get_model_info](Daikin-online-controller-reverse-engineering#airconget_model_info)
+* led=[boolean]<BR>
   Status of controller's own LEDs (on/off). Not confirmed.
-* en_setzone=[boolean]
+* en_setzone=[boolean]<BR>
   Enable timezone set ?
-* mac=204EF6663D8A
+* mac=204EF6663D8A<BR>
   Controller's MAC address
 * adp_mode=[string]
-  Current controller mode
+  Adapter mode. A properly functioning wi-fi controller shows "run". Other possible values aren't known.
 * en_hol=[boolean]
   Enable holiday mode ?
 * ssid1=[string]
@@ -228,8 +235,14 @@ Available swing directions (bitmask). Bit 0 = vertical, bit 1 = horizontal<BR>
 These three bits are encoded in response to [FK](S21-Protocol/fk-command) command. Daikin apps present fan controls depending on these values.
 * en_rtemp_a=[boolean]
 Unknown, no usage found.
-* en_spmode=[integer ?]<BR>
-Most likely stands for "enable special modes". Should somehow specify which modes are available (Powerful, Eco, Comfort, Streamer, etc). Perhaps bit mask. But i failed to get any other value than zero on my BRP069B41 with simulator, even with profiles of conditioners, which clearly have full support.
+* en_spmode=[integer]<BR>
+  Bitmask, telling which special modes are present:
+  * bit 0 - Powerful
+  * bit 1 - Eco
+  * bit 2 - Streamer
+
+  Daikin application only obeys this setting with cpv=3 and cpv_minor=20, i. e. protocol v3.20. For protocol v2 and below the value is ignored.
+Respective S21 commands aren't discovered yet because i failed to properly emulate v3 protocol. Even with FVVXM profile, which is for sure known to be v3, my controller falls back to v2 protocol. Further research is pending.
 * en_ipw_sep=[boolean]<BR>
 Something to do with password lock. Controller's feature, not related to S21.
 * en_mompow=[boolean]<BR>
