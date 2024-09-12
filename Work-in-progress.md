@@ -19,6 +19,7 @@ New software is normally updated automatically. But there are three levels of re
 - Improve "powerful" mode settings on some models.
 - New settings tabs
 - New settings for certificates
+- Improved polling logic
 
 ## 2024-08-12 Release
 
