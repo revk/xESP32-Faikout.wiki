@@ -109,13 +109,31 @@ Response: ret=OK,type=aircon,reg=eu,dst=1,ver=1_14_88,rev=8A618141,pow=0,err=0,l
 ### /aircon/get_control_info
 Response: ret=OK,pow=0,mode=3,adv=,stemp=22.5,shum=0,dt1=25.0,dt2=M,dt3=22.5,dt4=25.0,dt5=25.0,dt7=25.0,dh1=AUTO,dh2=50,dh3=0,dh4=0,dh5=0,dh7=AUTO,dhh=50,b_mode=3,b_stemp=22.5,b_shum=0,alert=255,f_rate=5,f_dir=0,b_f_rate=5,b_f_dir=0,dfr1=5,dfr2=5,dfr3=5,dfr4=5,dfr5=5,dfr6=5,dfr7=5,dfrh=5,dfd1=0,dfd2=0,dfd3=0,dfd4=0,dfd5=0,dfd6=0,dfd7=0,dfdh=0
 
-* pow - Power on state: 0 = Off, 1 = On
-* mode - Operation mode: 0 = Fan, 1 = Heat, 2 = Cool, 3 = Auto, 4 = Humidify, 7 = Dry
-* shum - Humidity setting: 0 = Off, AUTO_L = Low, AUTO = Standard, AUTO_H = High, CONTINUE = Continuous
+* pow=[boolean]<BR>
+  Power on state: 0 = Off, 1 = On
+* mode=[integer]<BR>
+  Operation mode: 0 = Fan, 1 = Heat, 2 = Cool, 3 = Auto, 4 = Humidify, 7 = Dry
+* shum=[string]<BR>
+  Humidity setting: 0 = Off, AUTO_L = Low, AUTO = Standard, AUTO_H = High, CONTINUE = Continuous
+* en_demand=[boolean]<BR>
+  Demand mode enable/disable
+* dmnd_run=[boolean]
+  "Power saving mode is active" flag. When reported 1, the app displays a banner with respective message and suggests to change settings in case of discomfort. Related S21 functionality isn't known.
 
 ### /aircon/get_demand_control
-Response:
-ret=OK,type=0
+Response:<BR>
+ret=OK,type=1,en_demand=0,mode=0,max_pow=70,scdl_per_day=4,moc=0,tuc=0,wec=0,thc=0,frc=0,sac=0,suc=0
+
+* type=[integer]<BR>
+  Suggested interface type (version). 0 = demand control not supported, 1 - current version. Other values are supposedly reserved for future; they allow for incompatible changes to parameters, provided by this URL.
+* en_demand=[boolean]<BR>
+  Demand mode enabled. Duplicates [/aircon/get_control_info](Daikin-online-controller-reverse-engineering##aircon_get_control_info)
+* mode=[integer]<BR>
+  * 0 - manual
+  * 1 - schedule
+  * 2 - auto
+* max_pow
+  * maximum power limit setting for manual mode
 
 ### /aircon/get_price
 Response:
