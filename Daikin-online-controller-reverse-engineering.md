@@ -117,7 +117,7 @@ Response: ret=OK,pow=0,mode=3,adv=,stemp=22.5,shum=0,dt1=25.0,dt2=M,dt3=22.5,dt4
   Humidity setting: 0 = Off, AUTO_L = Low, AUTO = Standard, AUTO_H = High, CONTINUE = Continuous
 * en_demand=[boolean]<BR>
   Demand mode enable/disable
-* dmnd_run=[boolean]
+* dmnd_run=[boolean]<br>
   "Power saving mode is active" flag. When reported 1, the app displays a banner with respective message and suggests to change settings in case of discomfort. Related S21 functionality isn't known.
 
 ### /aircon/get_demand_control
