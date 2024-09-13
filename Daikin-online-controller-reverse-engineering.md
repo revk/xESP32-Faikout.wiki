@@ -127,13 +127,15 @@ ret=OK,type=1,en_demand=0,mode=0,max_pow=70,scdl_per_day=4,moc=0,tuc=0,wec=0,thc
 * type=[integer]<BR>
   Suggested interface type (version). 0 = demand control not supported, 1 - current version. Other values are supposedly reserved for future; they allow for incompatible changes to parameters, provided by this URL.
 * en_demand=[boolean]<BR>
-  Demand mode enabled. Duplicates [/aircon/get_control_info](Daikin-online-controller-reverse-engineering##aircon_get_control_info)
+  Demand mode enabled. Duplicates [/aircon/get_control_info](Daikin-online-controller-reverse-engineering#aircon_get_control_info)
 * mode=[integer]<BR>
   * 0 - manual
   * 1 - schedule
   * 2 - auto
-* max_pow
-  * maximum power limit setting for manual mode
+* max_pow=[integer]<BR>
+  maximum power limit setting for manual mode
+* scdl_per_day=[integer]<BR>
+ Has to do with schedule timer. Perhaps duplicates [/aircon/get_scdltimer_info](Daikin-online-controller-reverse-engineering#aircon_get_scdl_timer_info). If not present, the app defaults it to 4.
 
 ### /aircon/get_price
 Response:
