@@ -18,3 +18,46 @@ Faikin emulates the old did, which means that the Daikin Local HTTP API plugin w
 Alternatively, it is possible to use [Homebridge MQTT-Thing](https://github.com/arachnetech/homebridge-mqttthing).
 The advantage of this approach is that it is event-driven, rather than polling the HTTP API.
 
+Example Homebridge accessory configuration:
+
+```json
+{
+    "accessory": "mqttthing",
+    "name": "Air Conditioner",
+    "type": "heaterCooler",
+    "manufacturer": "Daikin",
+    "topics": {
+        "getOnline": "state/Faikin/status$.online",
+        "getActive": "state/Faikin/status$.power",
+        "setActive": "command/Faikin/power",
+        "getCoolingThresholdTemperature": "state/Faikin/status$.temp",
+        "setCoolingThresholdTemperature": "command/Faikin/temp",
+        "getCurrentHeaterCoolerState": "state/Faikin/status$.mode",
+        "getCurrentTemperature": "state/Faikin/status$.home",
+        "getHeatingThresholdTemperature": "state/Faikin/status$.temp",
+        "setHeatingThresholdTemperature": "command/Faikin/temp",
+        "getTargetHeaterCoolerState": "state/Faikin/status$.mode",
+        "setTargetHeaterCoolerState": "command/Faikin/mode"
+    },
+    "onValue": "1",
+    "offValue": "0",
+    "minTemperature": 18,
+    "maxTemperature": 25,
+    "restrictHeaterCoolerState": [
+        1,
+        2
+    ],
+    "currentHeaterCoolerValues": [
+        "",
+        "0",
+        "H",
+        "C"
+    ],
+    "targetHeaterCoolerValues": [
+        "A",
+        "H",
+        "C"
+    ],
+    "logMqtt": true
+}
+```
