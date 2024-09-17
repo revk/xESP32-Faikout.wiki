@@ -10,7 +10,7 @@ This page contains known information about model codes, reported by [FC](S21-Pro
 | CTXM60RVMA   | 0EB4 | 2
 | S22ZTES-W    | 1A01 | 2
 | FVXM25       | 0EC3 | 3
-| FTHF35VAVMB  | 1353 | N/A
+| FTHF35VAVMB  | 1353 | 2
 
 
 NOTE: According to the owner (https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2329743688), FVXM35 works with BRP069B41 controller using protocol v3. I could not reproduce it, simulator with respective profile ends up falling back to v2 on my controller (of this very type). Research is in progress.
