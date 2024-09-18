@@ -60,23 +60,23 @@ Command support matrix for different protocols. "BRP069B41" column indicates whe
 | Command | Response | Payload length | Semantics                                              | v1  | v2  | BRP069B41 | Notes
 | ------- | -------- | -------------- | ------------------------------------------------------ | --- | --- | --------- | -----
 | A<x>    | C<x>     | 1 (i.e. `x`)   |
-| MM      | M        | 4              | Supposedly model code for protocol v1                  | Yes | Yes | Yes       | Reports 'MFFFF' (ASCII) for v2 conditioners. BRP069B41 queries but ignores it
+| [MM](#mm-command)      | M        | 4              | Supposedly model code for protocol v1                  | Yes | Rudimentary| Yes       | Reports 'MFFFF' (ASCII) for v2 conditioners. BRP069B41 queries but ignores it
 | V       | V        | 4              |                                                        |     | Yes | No        | 4 digit hex, seems constant per unit
 | F1      | G1       | 4              | Power, mode, setpoint, fan speed setting               | Yes | Yes | Yes       |
 | [F2](#f2-command) | G2 | 4          | Optional features                                      | Yes | Yes | Yes       |
 | [F3](#f3-command) | G3 | 4          | Powerful (for some model), other flags                 | Yes | Yes | Yes       |
 | [F4](#f4-command) | G4 | 4          | Error status(?)                                        | Yes | Yes | Yes       |
-| F5                | G5 | 4              | Swing, humidity setting                                | Yes | Yes | Yes | Supported values depend on optional features, see [F2](#f2-command)
+| F5                | G5 | 4          | Swing, humidity setting                                | Yes | Yes | Yes | Supported values depend on optional features, see [F2](#f2-command)
 | [F6](#f6-command) | G6 | 4          | Powerful mode, other flags                             |     | Optional (?) | Yes  |
-| F7      | G7       | 4              | Demand mode, econo mode                                |     | Yes |
+| F7      | G7       | 4              | Demand mode, econo mode                                | No  | Yes |
 | F8      | G8       | 4              | Protocol version                                       | Yes | Yes | Yes       |
 | F9      | G9       | 4              | Coarse indoor, outdoor temperature (℃), humidity (%)  | No  | Yes | Yes       | Format: bytes 0, 1 are 0x80 + value/2. Byte 2 is '0' + value. Meaning: Byte 0: indoor temperature in C (granularity of 1C, rounded down), byte 1: outdoor temperature in C (granularity of 1C, rounded down), byte 2: indoor humidity in units of 1% (granularity of 5%, rounded down). e.g. `0xac:aa:4e:30` 22C inside, 21C outside, 30% humidity | [1](https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2294876858)
-| FA      | GA       | 4              |                                                        |     | Yes |           | 
+| FA      | GA       | 4              |                                                        | No  | Yes |           | 
 | FB      | GB       | 4              |                                                        | No  | Yes | Yes
 | [FC](#fc-command) | GC       | 4              | Model code                                             | No  | Yes | Yes       | First byte appears to indicate unit size/capacity
 | FG      | GG       | 4              | IR remote counter                                      | No  | Yes | Yes       | increments on each IR command
 | [FK](#fk-command) | GK       | 4              | Optional features                                      | No  | Yes | Yes
-| FL      | GL       | 4              |                                                        |     | Yes |           |
+| FL      | GL       | 4              |                                                        | No  | Yes |           |
 | FM      | GM       | 4              | Power consumption                                      | No  | Yes | Yes       | 4 digit ASCII encoded hex number in reverse- indicates total Wh/10
 | FN      | GN       | 4              |                                                        | No  | Yes | Yes
 | FP      | GP       | 4              |                                                        | No  | Yes | Yes
@@ -86,28 +86,27 @@ Command support matrix for different protocols. "BRP069B41" column indicates whe
 | FT      | GT       | 4              | Unknown - potentially outdoor unit capacity in units   | No  | Yes | Yes
 | FV      | GV       |                |                                                        | No  | ? | No
 | FY      | GY       |                |                                                        | No  | Optional | Yes
-| [MM](#mm-command) | M (1 character) | 4       | Could be model code for v0 protocol. Unconfirmed.      | Yes | Rudimentary| Yes 
-| RA      | SA       | 1              | Power on/off                                           |     | Yes |           |
-| RB      | SB       | 4
-| RC      | SC       | 4              | Temperature set point                                  |     | Yes |           | 4 digit ASCII encoded signed decimal in reverse e.g. "542+" for 24.5C
-| RD      | SD       | 3              | On timer setting                                       |     | Yes |           |
-| RE      | SE       | 3              | Off timer setting                                      |     | Yes |           |
+| RA      | SA       | 1              | Power on/off                                           | Yes | Yes |           |
+| RB      | SB       | 1              | Current indor unit mode?                               | Yes |     |           | One ASCII digit, using the same mapping as F1. Seems to always reflect the setting from F1, even if the mode is changed while the unit is off.
+| RC      | SC       | 4              | Temperature set point                                  | Yes | Yes |           | 4 digit ASCII encoded signed decimal in reverse e.g. "542+" for 24.5C
+| RD      | SD       | 3              | On timer setting                                       | Yes | Yes |           |
+| RE      | SE       | 3              | Off timer setting                                      | Yes | Yes |           |
 | RF
-| RG      | SG       | 1              | Fan mode                                               |     | Yes |           | "A" = auto (or night on some models), "B" = night mode (on other models), "1" through "7" for fixed speeds
-| RH      | GH       |                | Indoor temperature                                     | Yes | Yes | Yes       | Signed ASCII decimal
-| RI      | GI       | 4              | Liquid temperature                                     | Yes | Yes | Yes       | Signed ASCII decimal
-| RK      | SK       | 3              | Fan set point                                          |     | Yes |           |
-| RL      | GL       |                | Fan speed                                              | Yes | Yes | Yes
-| RM      | SM       | 4              | Louvre angle set point                                 |     | Yes |           |
-| RN      | GN       | 4              | Vertical swing angle                                   | Yes | Yes | Yes
-| RW      | SW       | 2              |                                                        |     | Yes |           |
-| RX      | GX       |                | Target temperature (not set point)                     | Yes | Yes | Yes       | Temp. the indoor unit is actually trying to match, accounts for any powerful mode or intelligent eye modifiers or similar (heuristics are detailled in [service manuals][^ftxslv_service_man])
-| Ra      | Ga       | 4              | Outside temperature (0.5C granularity)                 | Yes | Yes | Yes       | Signed ASCII decimal
-| Rb      | Sb       | 3              | Indoor frequency command signal                        | Yes | Yes |           | Unsigned ASCII decimal. Represents how much this indoor unit currently "pulls" on the compressor. Ranges from 0-15 indicating no load through to maximum load, with a value determined by the difference between target temp. and indoor temp. The compressor uses this signal to determine its target operating frequency (documented in [service manuals][^ftxslv_service_freq]).
-| Rd      | Gd       | 3              | Compressor frequency                                   | Yes | Yes | Yes
-| Re      | Ge       | 3              | Indoor humidity (1% granularity)                       |     | Yes |              | 3 digit unsigned ASCII decimal in reverse | Indoor humidity sensor. e.g. `970` means 79% humidity | [1](https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2294876858)
-| Rg      | Sg       | 1              | Compressor on/off                                      |     | Yes |           |
-| Rz      | Sz       | 0              | Ping?                                                  |     | Yes |           |
+| RG      | SG       | 1              | Fan mode                                               | Yes | Yes |           | "A" = auto (or night on some models), "B" = night mode (on other models), "1" through "7" for fixed speeds
+| RH      | SH       |                | Indoor temperature                                     | Yes | Yes | Yes       | Signed ASCII decimal
+| RI      | SI       | 4              | Liquid temperature                                     | Yes | Yes | Yes       | Signed ASCII decimal
+| RK      | SK       | 3              | Fan set point                                          | Yes | Yes |           |
+| RL      | SL       |                | Fan speed                                              | Yes | Yes | Yes
+| RM      | SM       | 4              | Louvre angle set point                                 | Yes | Yes |           |
+| RN      | SN       | 4              | Vertical swing angle                                   | Yes | Yes | Yes
+| RW      | SW       | 2              |                                                        | Yes | Yes |           |
+| RX      | SX       |                | Target temperature (not set point)                     | Yes | Yes | Yes       | Temp. the indoor unit is actually trying to match, accounts for any powerful mode or intelligent eye modifiers or similar (heuristics are detailled in [service manuals][^ftxslv_service_man])
+| Ra      | Sa       | 4              | Outside temperature (0.5C granularity)                 | Yes | Yes | Yes       | Signed ASCII decimal
+| Rb      | Sb       | 3              | Indoor frequency command signal                        | Yes | Yes |           | Unsigned ASCII decimal. Represents how much this indoor unit currently "pulls" on the compressor. Ranges from 0-15 indicating no load through to maximum load, with a value determined by the difference between the target and indoor temperatures. The compressor uses this signal to determine its target operating frequency (documented in [service manuals][^ftxslv_service_freq]).
+| Rd      | Sd       | 3              | Compressor frequency                                   | Yes | Yes | Yes
+| Re      | Se       | 3              | Indoor humidity (1% granularity)                       | Yes | Yes |              | 3 digit unsigned ASCII decimal in reverse, [e.g. `970` means 79% humidity](https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2294876858). Units with no humidity sensor seem to always report 50%.
+| Rg      | Sg       | 1              | Compressor on/off                                      | Yes | Yes |           |
+| Rz      | Sz       | 4              | System state/System query?                             | Yes | Yes |           | Seems to reflect the state of the full system, including the outdoors unit and what other indoor units are doing. Format initially differs between units in a multizone configuration. Sending a third byte, like `Rz1` or `Rz2` seems to change the return format in a "sticky" way (`Rz` subsequently returns what `Rz*` last returned), which the remote control seems to reset. The initial format variance between indoor units likely reflects the last probed field of some internal state querying routine.
 
 ## Commands with data
 The F/U command has string 02 or 04.
