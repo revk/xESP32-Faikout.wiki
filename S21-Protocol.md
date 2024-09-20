@@ -41,11 +41,18 @@ Since certain bytes have special meaning, they cannot be present in data payload
 Lots of commands and responses are not 100% known.
 
 ## Commands
-The basic polling loop seems to consist of F/G commands: 2, 1, 3, 4, 5, 8, 9, 6, 7, B, G, K, M, N, P, Q, S, T, U, U (again), X, and less frequently R/S commands: H, N, I, a, X, d, L
+
+Majority of command codes consist of two characters. However this rule has exceptions:
+* FUxx, FYxx - v3 protocol commands with extended 4-character codes
+* M - 1-character code, probably obsolete, but Daikin controllers still query it .
+
+The basic polling loop (v3) seems to consist of F/G commands: 2, 1, 3, 4, 5, 8, 9, 6, 7, B, G, K, M, N, P, Q, S, T, U00, U02, X, and less frequently R/S commands: H, N, I, a, X, d, L
 
 Additional commands seen: H, X
 
 Most commands have no request payload, apart from F/U which is seen with strings `02` and `04`.
+
+TBD: Update for different protocol versions
 
 ## Protocol versions
 There appear to be different versions of the S21 protocol supported by different units. The `F8` command and corresponding `D8` response indicates the protocol version, which may affect the meaning and/or presence of various other commands. Additionally, the `FK` command is used to query for optional features supported by the unit. Below is a table of known responses for `F8`:
@@ -57,19 +64,19 @@ There appear to be different versions of the S21 protocol supported by different
 | `0x30` **`0x00`** `0x00` `0x00` | **0**       | [1](https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2302695309), [2](https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2313071951) |
 
 Command support matrix for different protocols. "BRP069B41" column indicates whether a command is used by that controller. "Optional" means that the command is not mandatory, and the A/C is allowed to respond NAK.
-| Command | Response | Payload length | Semantics                                              | v1  | v2  | BRP069B41 | Notes
-| ------- | -------- | -------------- | ------------------------------------------------------ | --- | --- | --------- | -----
-| A<x>    | C<x>     | 1 (i.e. `x`)   |
-| [MM](#mm-command)      | M        | 4              | Supposedly model code for protocol v1                  | Yes | Rudimentary| Yes       | Reports 'MFFFF' (ASCII) for v2 conditioners. BRP069B41 queries but ignores it
-| V       | V        | 4              |                                                        |     | Yes | No        | 4 digit hex, seems constant per unit
-| F1      | G1       | 4              | Power, mode, setpoint, fan speed setting               | Yes | Yes | Yes       |
-| [F2](#f2-command) | G2 | 4          | Optional features                                      | Yes | Yes | Yes       |
-| [F3](#f3-command) | G3 | 4          | Powerful (for some model), other flags                 | Yes | Yes | Yes       |
-| [F4](#f4-command) | G4 | 4          | Error status(?)                                        | Yes | Yes | Yes       |
-| F5                | G5 | 4          | Swing, humidity setting                                | Yes | Yes | Yes | Supported values depend on optional features, see [F2](#f2-command)
-| [F6](#f6-command) | G6 | 4          | Powerful mode, other flags                             |     | Optional (?) | Yes  |
-| F7      | G7       | 4              | Demand mode, econo mode                                | No  | Yes |
-| F8      | G8       | 4              | Protocol version                                       | Yes | Yes | Yes       |
+| Command           | Response | Payload length | Semantics                                              | v1  | v2  | v3  | BRP069B41 | Notes
+| ----------------- | -------- | -------------- | ------------------------------------------------------ | --- | --- | --- | --------- | -----
+| A<x>              | C<x>     | 1 (i.e. `x`)   |
+| [M](#mm-command)  | M        | 4              | Supposedly model code for protocol v1                  | Yes | Rudimentary | Rudimentary | v2 or below | Reports 'MFFFF' (ASCII) for v2+ conditioners. BRP069B41 queries but appears to ignore it.
+| V                 | V        | 4              |                                                        |     | Yes | No        | 4 digit hex, seems constant per unit
+| F1                | G1       | 4              | Power, mode, setpoint, fan speed setting               | Yes | Yes | Yes       |
+| [F2](#f2-command) | G2       | 4              | Optional features                                      | Yes | Yes | Yes       |
+| [F3](#f3-command) | G3       | 4              | Powerful (for some model), other flags                 | Yes | Yes | Yes       |
+| [F4](#f4-command) | G4       | 4              | Error status(?)                                        | Yes | Yes | Yes       |
+| F5                | G5       | 4              | Swing, humidity setting                                | Yes | Yes | Yes | Supported values depend on optional features, see [F2](#f2-command)
+| [F6](#f6-command) | G6       | 4              | Powerful mode, other flags                             |     | Optional (?) | Yes  |
+| F7                | G7       | 4              | Demand mode, econo mode                                | No  | Yes |
+| [F8](#f8-command) | G8       | 4              | Protocol version (up to v2)                            | Yes | Yes | Rudimentary | Yes
 | F9      | G9       | 4              | Coarse indoor, outdoor temperature (℃), humidity (%)  | No  | Yes | Yes       | Format: bytes 0, 1 are 0x80 + value/2. Byte 2 is '0' + value. Meaning: Byte 0: indoor temperature in C (granularity of 1C, rounded down), byte 1: outdoor temperature in C (granularity of 1C, rounded down), byte 2: indoor humidity in units of 1% (granularity of 5%, rounded down). e.g. `0xac:aa:4e:30` 22C inside, 21C outside, 30% humidity | [1](https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2294876858)
 | FA      | GA       | 4              |                                                        | No  | Yes |           | 
 | FB      | GB       | 4              |                                                        | No  | Yes | Yes
@@ -83,10 +90,10 @@ Command support matrix for different protocols. "BRP069B41" column indicates whe
 | FQ      | GQ       | 4              |                                                        | No  | Yes | Yes
 | FR      | GR       | 4              | Swing modes                                            | No  | Yes | Yes       | bytes 0, 1 indicate swing modes
 | FS      | GS       | 4              |                                                        | No  | Yes | Yes
-| FT      | GT       | 4              | Unknown - potentially outdoor unit capacity in units   | No  | Yes | Yes
-| FV      | GV       |                |                                                        | No  | ? | No
-| FY      | GY       |                |                                                        | No  | Optional | Yes
-| RA      | SA       | 1              | Power on/off                                           | Yes | Yes |           |
+| FT                    | GT       | 4              | Unknown - potentially outdoor unit capacity in units   | No  | Yes | Yes
+| FV                    | GV       |                |                                          | No  | ? | No
+| [FY00](#fy00-command) | GY       | 4              | Protocol version (v3+)                   | No  | No | Yes
+| RA                    | SA       | 1              | Power on/off                                           | Yes | Yes |           |
 | RB      | SB       | 1              | Current indor unit mode?                               | Yes |     |           | One ASCII digit, using the same mapping as F1. Seems to always reflect the setting from F1, even if the mode is changed while the unit is off.
 | RC      | SC       | 4              | Temperature set point                                  | Yes | Yes |           | 4 digit ASCII encoded signed decimal in reverse e.g. "542+" for 24.5C
 | RD      | SD       | 3              | On timer setting                                       | Yes | Yes |           |
@@ -269,7 +276,7 @@ Experiments show, that once read, the bit resets to 0. It's not known which acti
 * byte3: 0x30 ('0')
 
 ### F6 command
-Special modes status
+Special modes status<br>
 Response code: G6, payload length: 4 bytes
 * byte0: 0x30 ('0') = no special mode; 0x32 ('2') = powerful; 0x70 = comfort.
 * byte1: bit 7 - streamer mode on
@@ -281,6 +288,15 @@ Response code: G6, payload length: 4 bytes
 Commit [0c5f769894365d344012b36846f0b91023840d94](https://github.com/revk/ESP32-Faikin/commit/0c5f769894365d344012b36846f0b91023840d94) suggests support for this command is optional. If not supported, "Powerful" mode flag would come from [F3](#command_f3). Unfortunately information on which A/C model exhibits this behavior has been lost.
 
 Some models (observed on ATX20K2V1B) respond to this command, but don't report "comfort" mode, even if available.
+
+### F8 command
+Protocol version (old, prior to v3)
+Response code: G8, payload length: 4 bytes
+* byte0: Only observed 0x30 (ASCII '0') so far
+* byte1: Version number, one ASCII digit. Reported in [/aircon/get_model_info](../Daikin-online-controller-reverse-engineering#airconget_model_info) as pv= . v0 conditioners may just report 0x00 here (seen in [FTXS50G](https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2329528749)), but experiments on BRP0690B41 show that there's no difference; the controller most likely masks shield bits out using "value & ~0x30".
+* byte2, byte3: Only seen 0x00 (in ATX20K2V1B, real v2 protocol), or ASCII '0' (in v3 conditioners). Also seems to be ignored by Daikin controller.
+
+This command only reports real version number prior to v3. v3 protocol froze F8 response to '0200' ASCII (which stands for v2) and superseded this command by [FY00](#fy00-command). Daikin controller distinguishes between protocol versions by probing for FY00 command, which is not recognized and returns NAK prior to v3.
 
 ### FC command
 [Model code](../Model-codes) [protocol v2]<BR>
@@ -322,11 +338,32 @@ Response code: GK, payload length: 4 bytes
   * bit 7 - Zero
 * byte3 - unknown, manipulating it doesn't change anything. Always has value of 0x31
 
-### MM command
-Unknown for sure, but looks like model code for protocol v0. According to https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2313256060<br>
+### FY00 command
+Protocol version (v3 and beyond)<br>
+Response code: GY00, payload length: 4 bytes
+* bytes 0,1: Protocol version minor as inverted ASCII
+* bytes 2,3: Protocol version major as inverted ASCII
+Example: response '0230' stands for protocol version 3.20<br>
+For protocols version below 3 this command isn't supported and returns NAK; in this case old [F8](#f8-command) is used
+
+### FY10
+Unknown<br>
+Response code: GY00, payload length: 8 bytes
+The returned value is an 8-byte hexadecimal string of unknown purpose. Could be conditioner firmware's git hash.<br>
+BRP069B41 controller only queries this command once in lifetime. Therefore it clearly has to do with A/C identification.
+Example from FTXF20D5V1B: {'A', '8', 'D', '3', '6', '6', '6', 'F'}
+
+### FY20
+Unknown<br>
+Response code: GY20, payload length: 4 bytes
+The returned value is an 4-byte hexadecimal string of unknown purpose.<br>
+BRP069B41 controller only queries this command once in lifetime. Therefore it clearly has to do with A/C identification.
+Example from FTXF20D5V1B: {'E', '4', '0', '2'}
+
+### M command
+One of rare, perhaps very old, commands, whose code only consists of one byte.Unknown for sure, but looks like model code for protocol v0. According to https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2313256060<br>
 Response code: M, payload size: 4 bytes. 5 bytes total.<br>
-MM is a canonical version of this command. I tried experimenting on a v2 conditioner; the second character doesn't seem to make a difference. The response is always the same.<br>
-The command is supported in v2 protocol, but always returns 'MFFFF' (ASCII). The controller doesn't seem to do anything about the payload.
+The command is supported in v2+ protocols, but the only seen reply is 'MFFFF' (ASCII). The controller doesn't seem to do anything about the payload.
 
 ## F/G Responses
 
