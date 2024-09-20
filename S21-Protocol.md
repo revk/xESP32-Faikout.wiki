@@ -343,15 +343,15 @@ Response code: GK, payload length: 4 bytes
 * byte3 - unknown, manipulating it doesn't change anything. Always has value of 0x31
 
 ### FU00 command
-Unknown<BR>
-Response code: GU00, payload length: 32 bytes<BR>
-Response contains 16 0xFFs, which could be unused space in a ROM, where the reply data is stored. However, Daikin controller polls this command in a loop, which disproves this guess to a certain degree.
+Unknown<br>
+Response code: GU00, payload length: 32 bytes<br>
+Response contains 16 0xFFs, which could be unused space in a ROM, where the reply data is stored. However, Daikin controller polls this command in a loop, which disproves this guess to a certain degree.<br>
 Example payload from FTXF20D5V1B: {0xA0, 0xA0, 0x30 ,0x31, 0x30, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF}
 
 ### FU02 command
 Unknown<BR>
-Response code: GU00, payload length: 32 bytes
-This command is polled in a loop. non-FF data reads as a long hexadecimal number (assuming backwards order as usual): 00000000000007C6. 0xFFs could be unused space in a ROM, where the reply data is stored.
+Response code: GU00, payload length: 32 bytes<br>
+This command is polled in a loop. non-FF data reads as a long hexadecimal number (assuming backwards order as usual): 00000000000007C6. 0xFFs could be unused space in a ROM, where the reply data is stored.<br>
 Example payload from FTXF20D5V1B: {0x36, 0x43, 0x37, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF}
 
 ### FY00 command
