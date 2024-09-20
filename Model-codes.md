@@ -4,16 +4,14 @@ This page contains known information about model codes, reported by [FC](S21-Pro
 
 | Market model | Code | Protocol version
 |--------------|------| ----------------
-| FTXF20D5V1B  | 135D | 2
+| ATX20K2V1B   | 0000 | 2
+| FTXF20D5V1B  | 135D | 3.20
 | CTXM25RVMA   | 0EB0 | 2
 | CTXM35RVMA   | 0EB1 | 2
 | CTXM60RVMA   | 0EB4 | 2
 | S22ZTES-W    | 1A01 | 2
-| FVXM25       | 0EC3 | 3
+| FVXM25       | 0EC3 | 3.20
 | FTHF35VAVMB  | 1353 | 2
-
-
-NOTE: According to the owner (https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2329743688), FVXM35 works with BRP069B41 controller using protocol v3. I could not reproduce it, simulator with respective profile ends up falling back to v2 on my controller (of this very type). Research is in progress.
 
 ## The following information is reverse engineered from "Daikin online controller" app
 
