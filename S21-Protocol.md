@@ -342,6 +342,18 @@ Response code: GK, payload length: 4 bytes
   * bit 7 - Zero
 * byte3 - unknown, manipulating it doesn't change anything. Always has value of 0x31
 
+### FU00 command
+Unknown<BR>
+Response code: GU00, payload length: 32 bytes<BR>
+Response contains 16 0xFFs, which could be unused space in a ROM, where the reply data is stored. However, Daikin controller polls this command in a loop, which disproves this guess to a certain degree.
+Example payload from FTXF20D5V1B: {0xA0, 0xA0, 0x30 ,0x31, 0x30, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF}
+
+### FU02 command
+Unknown<BR>
+Response code: GU00, payload length: 32 bytes
+This command is polled in a loop. non-FF data reads as a long hexadecimal number (assuming backwards order as usual): 00000000000007C6. 0xFFs could be unused space in a ROM, where the reply data is stored.
+Example payload from FTXF20D5V1B: {0x36, 0x43, 0x37, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF}
+
 ### FY00 command
 Protocol version (v3 and beyond)<br>
 Response code: GY00, payload length: 4 bytes
@@ -355,14 +367,14 @@ Unknown<br>
 Response code: GY00, payload length: 8 bytes
 The returned value is an 8-byte hexadecimal string of unknown purpose. Could be conditioner firmware's git hash.<br>
 BRP069B41 controller only queries this command once in lifetime. Therefore it clearly has to do with A/C identification.
-Example from FTXF20D5V1B: {'A', '8', 'D', '3', '6', '6', '6', 'F'}
+Example payload from FTXF20D5V1B: {'A', '8', 'D', '3', '6', '6', '6', 'F'}
 
 ### FY20
 Unknown<br>
 Response code: GY20, payload length: 4 bytes
 The returned value is an 4-byte hexadecimal string of unknown purpose.<br>
 BRP069B41 controller only queries this command once in lifetime. Therefore it clearly has to do with A/C identification.
-Example from FTXF20D5V1B: {'E', '4', '0', '2'}
+Example payload from FTXF20D5V1B: {'E', '4', '0', '2'}
 
 ### M command
 One of rare, perhaps very old, commands, whose code only consists of one byte.Unknown for sure, but looks like model code for protocol v0. According to https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2313256060<br>
