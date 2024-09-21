@@ -92,23 +92,23 @@ Command support matrix for different protocols. "BRP069B41" column indicates whe
 | FR                    | GR       | 4              | Swing modes                                        | No  | Yes | Yes | Yes | bytes 0, 1 indicate swing modes
 | FS                    | GS       | 4              |                                                    | No  | Yes | Yes | Yes
 | FT                    | GT       | 4              | Unknown                                            | No  | Yes | Yes | Yes | potentially outdoor unit capacity in units
-| [FU00](#fu00-command) | GU00     | 32             | Unknown                                            | No  | No  | Yes | Yes
+| [FU00](#fu00-command) | GU00     | 32             | Unknown                                            | No  | No  | Yes | Yes | Only polled once
 | [FU02](#fu02-command) | GU02     | 32             | Unknown                                            | No  | No  | Yes | Yes
-| FU04                  | GU04     | 32             | Unknown                                            | No  | No  | Yes | Yes
-| FV                    | GV       |                | Unknown                                            | No ? | No ? | Yes ?  | No  | Found by brute-forcing on FTXF20D5V1B
-| FX00                  | GX00     |                | Unknown                                            | No   | No   | Yes    | Yes
-| FX10                  | GX10     |                | Unknown                                            | No   | No   | Yes    | Yes
-| FX20                  | GX20     |                | Unknown                                            | No   | No   | Yes    | Yes
-| FX30                  | GX30     |                | Unknown                                            | No   | No   | Yes    | Yes
-| FX40                  | GX40     |                | Unknown                                            | No   | No   | Yes    | Yes
-| FX50                  | GX50     |                | Unknown                                            | No   | No   | Yes    | Yes
-| FX60                  | GX60     |                | Unknown                                            | No   | No   | Yes    | Yes
-| FX70                  | GX70     |                | Unknown                                            | No   | No   | Yes    | Yes
-| FX80                  | GX80     |                | Unknown                                            | No   | No   | Yes    | Yes
-| FX90                  | GX90     |                | Unknown                                            | No   | No   | Yes    | Yes
-| FXA0                  | GXA0     |                | Unknown                                            | No   | No   | Yes    | Yes
-| FXB0                  | GXB0     |                | Unknown                                            | No   | No   | Yes    | Yes
-| FXC0                  | GXC0     |                | Unknown                                            | No   | No   | Yes    | Yes
+| [FU04](#fu04-command) | GU04     | 32             | Unknown                                            | No  | No  | Yes | Yes
+| FV                    | GV       |                | Unknown                                            | No ? | No ? | Yes ? | No  | Found by brute-forcing on FTXF20D5V1B
+| FX00                  | GX00     |                | Unknown                                            | No  | No  | Yes    | Yes
+| FX10                  | GX10     |                | Unknown                                            | No  | No  | Yes    | Yes
+| FX20                  | GX20     |                | Unknown                                            | No  | No  | Yes    | Yes
+| FX30                  | GX30     |                | Unknown                                            | No  | No  | Yes    | Yes
+| FX40                  | GX40     |                | Unknown                                            | No  | No  | Yes    | Yes
+| FX50                  | GX50     |                | Unknown                                            | No  | No  | Yes    | Yes
+| FX60                  | GX60     |                | Unknown                                            | No  | No  | Yes    | Yes
+| FX70                  | GX70     |                | Unknown                                            | No  | No  | Yes    | Yes
+| FX80                  | GX80     |                | Unknown                                            | No  | No  | Yes    | Yes
+| FX90                  | GX90     |                | Unknown                                            | No  | No  | Yes    | Yes
+| FXA0                  | GXA0     |                | Unknown                                            | No  | No  | Yes    | Yes
+| FXB0                  | GXB0     |                | Unknown                                            | No  | No  | Yes    | Yes
+| FXC0                  | GXC0     |                | Unknown                                  | No  | No  | Yes | Yes
 | [FY00](#fy00-command) | GY00     | 4              | Protocol version (v3+)                   | No  | No  | Yes | Yes | Only polled once
 | [FY10](#fy10-command) | GY10     | 8              | Unknown                                  | No  | No  | Yes | Yes | Only polled once
 | [FY20](#fy20-command) | GY20     | 4              | Unknown                                  | No  | No  | Yes | Yes | Only polled once
@@ -368,9 +368,8 @@ Response code: GK, payload length: 4 bytes
 ### FU00 command
 Unknown<br>
 Response code: GU00, payload length: 32 bytes<br>
-Daikin controller polls this command in a loop, so this is not a constant value. Has been observed to change.
-Example payload from FTXF20D5V1B: 0xA0 0xA0 0x30 0x31 0x30 0xFF 0xFF 0xFF 0xFF 0xFF 0xFF 0xFF 0xFF 0xFF 0xFF 0xFF 0xFF 0xFF 0xFF 0xFF 0xFF 0xFF 0xFF 0xFF 0xFF 0xFF 0xFF 0xFF 0xFF 0xFF 0xFF 0xFF
-Another example payload from the same A/C, but running Faikin: 0x33 0x33 0x33 0x30 0x33 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30
+Daikin controller only polls this command once, so this is clearly a constant.
+Example payload from FTXF20D5V1B: 0x33 0x33 0x33 0x30 0x33 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30
 
 ### FU02 command
 Unknown<BR>. Similar to FU00 above.
@@ -380,6 +379,14 @@ Response code: GU00, payload length: 32 bytes<br>
 * byte 2 - reported by Daikin controller as hmlmt_l= in [/aircon/get_model_info](Daikin-online-controller-reverse-engineering#airconget_model_info). Valid values are from 0x30 to 0x6F (inclusive); the value is determined as: hmlt_l = (byte - 0x30) / 2.0 + 10.0. This yields range from 10.0 to 41.5 . If byte value is outside of the valid range, the hmlmt_t parameter is not present.
 * the rest - unknown
 Example payload from FTXF20D5V1B: {0x36, 0x43, 0x37, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF}.
+
+### FU04 command
+Unknown<br>
+Response code: GU04, payload length: 32 bytes<br>
+Seems to contain very long hexadecimal value, which slowly increases over time. The A/C has been turned off.
+Example payloads from FTXF20D5V1B:<BR>
+0x36, 0x43, 0x37, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF - non-FF bytes read as 00000000000007C6 (assuming inversion)<BR>
+0x30, 0x44, 0x37, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF - 00000000000007D0
 
 ### FY00 command
 Protocol version (v3 and beyond)<br>
