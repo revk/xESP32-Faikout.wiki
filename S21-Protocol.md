@@ -55,7 +55,7 @@ Most commands have no request payload, apart from F/U which is seen with strings
 TBD: Update for different protocol versions
 
 ## Protocol versions
-There appear to be different versions of the S21 protocol supported by different units. version 3 is a major upgrade with more commands and longer codes.
+There appear to be different versions of the S21 protocol supported by different units. version 3 is a major upgrade with more commands and longer codes. Protocol v0 does exist; but we're currently assuming it to be identical to v1. More info needs to be added if wrong.
 
 Version 3 and beyond is indicated by [FY00](#commands-fy00) command. The response code is `GY00`, returned version may affect the meaning and/or presence of various other commands.
 
@@ -83,7 +83,7 @@ Command support matrix for different protocols. "BRP069B41" column indicates whe
 | FB                | GB       | 4              |                                                        | No  | Yes | Yes | Yes
 | [FC](#fc-command) | GC       | 4              | Model code                                             | No  | Yes | Yes | Yes | Only polled once. First byte appears to indicate unit size/capacity
 | FG                | GG       | 4              | IR remote counter                                      | No  | Yes | Yes | Yes | increments on each IR command
-| [FK](#fk-command) | GK       | 4              | Optional features                                      | No  | Yes | Yes | Yes
+| [FK](#fk-command) | GK       | 4              | Optional features (v2+)                                | No  | Yes | Yes | Yes
 | FL                | GL       | 4              |                                                        | No  | Yes |     |
 | FM                | GM       | 4              | Power consumption                                      | No  | Yes | Yes | Yes | 4 digit ASCII encoded hex number in reverse- indicates total Wh/10
 | FN                    | GN       | 4              |                                                    | No  | Yes | Yes | Yes
@@ -363,7 +363,8 @@ Response code: GK, payload length: 4 bytes
   * bit 5 - Shield bit (0x30)
   * bit 6 - Zero
   * bit 7 - Zero
-* byte3 - unknown, manipulating it doesn't change anything. Always has value of 0x31
+* byte3
+  * bit 0 - Demand mode if available. Daikin controller ignores this bit in protocol <= 2
 
 ### FU00 command
 Special modes availability flags
