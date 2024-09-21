@@ -328,8 +328,35 @@ ret=OK,mondata=pv=3.20,cpv=3,cpv_minor=20,mac=204ef6663d8a,fan=303532,tap=35,mod
   Conditioner and controller protocol version. Duplicate information from /aircon/get_model_info
 * mac<br>
   Wi-fi adapter MAC address. Duplicates information from /common/get_basic_info
+* fan<br>
+  Raw hexadecimal representation of fan RPM, reported by [RL](S21-Protocol#rl-command)
+* tap<br>
+  Unknown
+* mode<br>
+  Raw hex representation of current operation mode, reported by byte 1 of [F1](S21-Protocol#f1-command)
+* pow<br>
+  Raw hex representation of power on/off state, reported by byte 0 of [F1](S21-Protocol#f1-command)
+* rawrtmp<br>
+  Raw hex representation of home temperature, reported by [RH](S21-Protocol#rh-command)
+* humid<br>
+  Humidity sensor value ? Needs confirmation
+* trtmp<br>
+  Raw hex representation of unknown temperature value, reported by [RX](S21-Protocol#rx-command)
+* fangl<br>
+  Raw hex representation of unknown temperature value, reported by [RN](S21-Protocol#rn-command)
+* hetmp<br>
+  Raw hex representation of inlet temperature value, reported by [RI](S21-Protocol#ri-command)
+* itelc<br>
+  Unknown, does not correspond to any simulator responses
 * eepid<BR>
   Raw hexadecimal representation of model ID, reported by [FC](S21-Protocol#fc-command)
+* cmpfrq<br>
+  Raw hexadecimal representation of compressor RPM, reported by [Rd](S21-Protocol#rd-command)
+* otmp
+  Raw hexadecimal representation of outside temperature, reported by [Ra](S21-Protocol#ra-command)
+* gx??<br>
+  Not verified, but it's easy to see that these are raw hex responses of respective FXxx commands (protocol v3+).
+gx00=0000,gx01=0000,gx02=00000000,gx03=0000,gx04=0000,gx05=0000,gx06=30303030,gx07=00000000,gx08=00000000,gx09=00000000,gx0A=00000000,gx0B=0000,gx0C
 
 ### /aircon/get_timer
 Response:
