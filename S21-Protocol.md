@@ -93,7 +93,8 @@ Command support matrix for different protocols. "BRP069B41" column indicates whe
 | FS                    | GS       | 4              |                                                    | No  | Yes | Yes | Yes
 | FT                    | GT       | 4              | Unknown - potentially outdoor unit capacity in units   | No  | Yes | Yes | Yes
 | [FU00](#fu00-command) | GU00     | 32             | Unknown                                            | No  | No  | Yes | Yes
-| [FU01](#fu01-command) | GU01     | 32             | Unknown                                            | No  | No  | Yes | Yes
+| [FU02](#fu02-command) | GU02     | 32             | Unknown                                            | No  | No  | Yes | Yes
+| FU04                  | GU04     | 32             | Unknown                                            | No  | No  | Yes | Yes
 | FV                    | GV       |                | Unknown                                            | No ? | No ? | Yes ?  | No  | Found by brute-forcing
 | [FY00](#fy00-command) | GY00     | 4              | Protocol version (v3+)                   | No  | No  | Yes | Yes | Only polled once
 | [FY10](#fy10-command) | GY10     | 8              | Unknown                                  | No  | No  | Yes | Yes | Only polled once
@@ -354,14 +355,14 @@ Response code: GK, payload length: 4 bytes
 ### FU00 command
 Unknown<br>
 Response code: GU00, payload length: 32 bytes<br>
-Response contains 16 0xFFs, which could be unused space in a ROM, where the reply data is stored. However, Daikin controller polls this command in a loop, which disproves this guess to a certain degree.<br>
-Example payload from FTXF20D5V1B: {0xA0, 0xA0, 0x30 ,0x31, 0x30, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF}
+Daikin controller polls this command in a loop, so this is not a constant value. Has been observed to change.
+Example payload from FTXF20D5V1B: 0xA0 0xA0 0x30 0x31 0x30 0xFF 0xFF 0xFF 0xFF 0xFF 0xFF 0xFF 0xFF 0xFF 0xFF 0xFF 0xFF 0xFF 0xFF 0xFF 0xFF 0xFF 0xFF 0xFF 0xFF 0xFF 0xFF 0xFF 0xFF 0xFF 0xFF 0xFF
+Another example payload from the same A/C, but running Faikin: 0x33 0x33 0x33 0x30 0x33 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30
 
 ### FU02 command
-Unknown<BR>
+Unknown<BR>. Similar to FU00 above.
 Response code: GU00, payload length: 32 bytes<br>
-This command is polled in a loop. non-FF data reads as a long hexadecimal number (assuming backwards order as usual): 00000000000007C6. 0xFFs could be unused space in a ROM, where the reply data is stored.<br>
-Example payload from FTXF20D5V1B: {0x36, 0x43, 0x37, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF}
+Example payload from FTXF20D5V1B: {0x36, 0x43, 0x37, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF}. Non-FF data reads as a long hexadecimal number (assuming backwards order as usual): 00000000000007C6.
 
 ### FY00 command
 Protocol version (v3 and beyond)<br>
@@ -390,11 +391,10 @@ Response code: M, payload size: 4 bytes. 5 bytes total.<br>
 One of rare, perhaps very old, commands, whose code only consists of one byte.Unknown for sure, but looks like model code for protocol v0. According to https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2313256060<br>
 The command is supported in v2+ protocols, but the only seen reply is 'MFFFF' (ASCII). The controller doesn't seem to do anything about the payload.<br>
 
-### VS command
+### VS000M command
 Unknown, could be some code of textual nature<br>
-Response code: VS, payload size: 14 bytes
-Another interesting command with non-standard behavior. It's only recognized if sent as 'VS000M'. Since the response starts with 'VS' and the following data differs, we currently assume that '000M' is mandatory payload portion.<br>
-Daikin controller issues this command for protocol v3, but only polls it once, which hints that this is some device-specific constant.<BR>
+Response code: VS, payload size: 14 bytes<BR>
+Another interesting command with non-standard response form. Daikin controller issues this command for protocol v3, but only polls it once, which hints that this is some device-specific constant. Despite this, the command is supported also by v2 units (tested on ATX20K2V1B)<BR>
 Example payload from FTXF20: {'1', '8', '1', '5', '1', '0', '7', '1', 'M', '0', '0', '0', '0', '0'}<BR>
 
 ## F/G Responses
