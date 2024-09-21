@@ -348,14 +348,11 @@ ret=OK,mondata=pv=3.20,cpv=3,cpv_minor=20,mac=204ef6663d8a,fan=303532,tap=35,mod
   Raw hex representation of inlet temperature value, reported by [RI](S21-Protocol#ri-command)
 * itelc<br>
   A 8-byte hexadecimal string; which is composed of responses from several other commands:
-  * byte 0 - unknown
-  * byte 1 - unknown
-  * byte 2 - unknown
-  * byte 3 - unknown
+  * bytes 0 - 3 - response of [FN](S21-Protocol#fn-command)
   * byte 4 - taken from byte 3 of response to [FK](S21-Protocol#fk-command). Bit 0 is demand mode availability flag.
   * byte 5 - unknown
   * byte 6 - unknown
-  * byte 7 - unknown
+  * byte 7 - power state on/off, the same as pwr=
 * eepid<BR>
   Raw hexadecimal representation of model ID, reported by [FC](S21-Protocol#fc-command)
 * cmpfrq<br>
