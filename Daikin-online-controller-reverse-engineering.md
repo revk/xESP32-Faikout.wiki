@@ -273,11 +273,13 @@ Unknown, no usage found.
   Daikin application only obeys this setting with cpv=3 and cpv_minor=20, i. e. protocol v3.20. For protocol v2 and below the value is ignored.
 Respective S21 commands aren't discovered yet because i failed to properly emulate v3 protocol. Even with FVVXM profile, which is for sure known to be v3, my controller falls back to v2 protocol. Further research is pending.
 * en_ipw_sep=[boolean]<BR>
-Something to do with password lock. Controller's feature, not related to S21.
+  Something to do with password lock. Controller's feature, not related to S21.
 * en_mompow=[boolean]<BR>
-Unknown. Not used by app.
+  Unknown. Not used by app.
 * en_onofftmr=[boolean]<BR>
-On/off timer presence ? But not confirmed.
+  On/off timer presence ? But not confirmed.
+* hmlmt_l=[decimal]<BR>
+  Depends on [FU02](#S21-Protocol#fu02-command) byte 3. This parameter is only present in v3 protocol; and only if `FU02` reports valid value.
 
 The following parameters are not reported by my controller, but i found them in app disassembly:
 
