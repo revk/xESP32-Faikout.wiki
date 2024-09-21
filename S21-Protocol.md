@@ -366,13 +366,17 @@ Response code: GK, payload length: 4 bytes
 * byte3 - unknown, manipulating it doesn't change anything. Always has value of 0x31
 
 ### FU00 command
-Unknown<br>
+Optional features<br>
 Response code: GU00, payload length: 32 bytes<br>
-Daikin controller only polls this command once, so this is clearly a constant.
+* byte 0 - "Powerful" mode availability flag. 0x33 - enabled, 0x30 - disabled
+* byte 1 - "Econo" mode availability flag. 0x33 - enabled, 0x30 - disabled
+  These two bytes effectively make up a bitmask, which is reported by Daikin controller as en_spmode= value in [/aircon/get_model_info](../Daikin-online-controller-reverse-engineering#airconget_model_info). Apparently 0x30 and 0x33 are the only legitimate values here. Experiments show that 0x31 and 0x32 are treated no differently from 0x30; and value of 0x34 causes the controller to report "SERIAL IF FAILURE" error with code 252. I didn't try any other values because it's very time-consuming process. Since the command is only polled once; after every change the controller has to be rebooted.
+* the rest - unknown
+Daikin controller only polls this command once, so this is clearly a constant.<bs>
 Example payload from FTXF20D5V1B: 0x33 0x33 0x33 0x30 0x33 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30
 
 ### FU02 command
-Unknown<BR>. Similar to FU00 above.
+Optional features (?)<br>
 Response code: GU00, payload length: 32 bytes<br>
 * byte 0 - unknown
 * byte 1 - unknown
