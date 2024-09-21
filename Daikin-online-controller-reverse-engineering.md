@@ -328,6 +328,8 @@ ret=OK,mondata=pv=3.20,cpv=3,cpv_minor=20,mac=204ef6663d8a,fan=303532,tap=35,mod
   Conditioner and controller protocol version. Duplicate information from /aircon/get_model_info
 * mac<br>
   Wi-fi adapter MAC address. Duplicates information from /common/get_basic_info
+* eepid<BR>
+  Raw hexadecimal representation of model ID, reported by [FC](S21-Protocol#fc-command)
 
 ### /aircon/get_timer
 Response:
