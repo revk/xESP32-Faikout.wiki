@@ -92,8 +92,8 @@ Command support matrix for different protocols. "BRP069B41" column indicates whe
 | FR                    | GR       | 4              | Swing modes                                        | No  | Yes | Yes | Yes | bytes 0, 1 indicate swing modes
 | FS                    | GS       | 4              |                                                    | No  | Yes | Yes | Yes
 | FT                    | GT       | 4              | Unknown                                            | No  | Yes | Yes | Yes | potentially outdoor unit capacity in units
-| [FU00](#fu00-command) | GU00     | 32             | Unknown                                            | No  | No  | Yes | Yes | Only polled once
-| [FU02](#fu02-command) | GU02     | 32             | Unknown                                            | No  | No  | Yes | Yes
+| [FU00](#fu00-command) | GU00     | 32             | Optional v3+ features                              | No  | No  | Yes | Yes | Only polled once
+| [FU02](#fu02-command) | GU02     | 32             | Optional features (?)                              | No  | No  | Yes | Yes
 | [FU04](#fu04-command) | GU04     | 32             | Unknown                                            | No  | No  | Yes | Yes
 | FV                    | GV       |                | Unknown                                            | No ? | No ? | Yes ? | No  | Found by brute-forcing on FTXF20D5V1B
 | FX00                  | GX00     |                | Unknown                                            | No  | No  | Yes    | Yes
@@ -369,10 +369,11 @@ Response code: GK, payload length: 4 bytes
 Optional features<br>
 Response code: GU00, payload length: 32 bytes<br>
 * byte 0 - "Powerful" mode availability flag. 0x33 - enabled, 0x30 - disabled
-* byte 1 - "Econo" mode availability flag. 0x33 - enabled, 0x30 - disabled
+* byte 1 - "Econo" mode availability flag. 0x33 - enabled, 0x30 - disabled<br>
   These two bytes effectively make up a bitmask, which is reported by Daikin controller as en_spmode= value in [/aircon/get_model_info](../Daikin-online-controller-reverse-engineering#airconget_model_info). Apparently 0x30 and 0x33 are the only legitimate values here. Experiments show that 0x31 and 0x32 are treated no differently from 0x30; and value of 0x34 causes the controller to report "SERIAL IF FAILURE" error with code 252. I didn't try any other values because it's very time-consuming process. Since the command is only polled once; after every change the controller has to be rebooted.
 * the rest - unknown
-Daikin controller only polls this command once, so this is clearly a constant.<bs>
+
+Daikin controller only polls this command once, so this is clearly a constant.<br>
 Example payload from FTXF20D5V1B: 0x33 0x33 0x33 0x30 0x33 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30
 
 ### FU02 command
