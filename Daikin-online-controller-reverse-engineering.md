@@ -322,7 +322,7 @@ If not present, all speeds 1-5 are available
 ### /aircon/det_monitordata
 Looks like monitor for some raw S21 values. Not used by the app, info provided by MUN0X: https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2332441985<br>
 Response:
-ret=OK,mondata=pv=3.20,cpv=3,cpv_minor=20,mac=204ef6663d8a,fan=303532,tap=35,mode=33,pow=30,rawrtmp=2b323435,humid=ff,trtmp=2b323135,fangl=2b323335,hetmp=2b313835,itelc=3030303031303030,eepid=31333544,cmpfrq=303432,otmp=2b323035,gx00=0000,gx01=0000,gx02=00000000,gx03=0000,gx04=0000,gx05=0000,gx06=30303030,gx07=00000000,gx08=00000000,gx09=00000000,gx0A=00000000,gx0B=0000,gx0C=0000
+ret=OK,mondata=pv=3.20,cpv=3,cpv_minor=20,mac=204ef6663d8a,fan=303532,tap=35,mode=33,pow=30,rawrtmp=2b323435,humid=ff,trtmp=2b323135,fangl=2b323335,hetmp=2b313835,itelc=3030303031303031,eepid=31333544,cmpfrq=303432,otmp=2b323035,gx00=0000,gx01=0000,gx02=00000000,gx03=0000,gx04=0000,gx05=0000,gx06=30303030,gx07=00000000,gx08=00000000,gx09=00000000,gx0A=00000000,gx0B=0000,gx0C=0000
 
 * pv, cpv, cpv_minor<br>
   Conditioner and controller protocol version. Duplicate information from /aircon/get_model_info
@@ -347,7 +347,15 @@ ret=OK,mondata=pv=3.20,cpv=3,cpv_minor=20,mac=204ef6663d8a,fan=303532,tap=35,mod
 * hetmp<br>
   Raw hex representation of inlet temperature value, reported by [RI](S21-Protocol#ri-command)
 * itelc<br>
-  Unknown, does not correspond to any simulator responses
+  A 8-byte hexadecimal string; which is composed of responses from several other commands:
+  * byte 0 - unknown
+  * byte 1 - unknown
+  * byte 2 - unknown
+  * byte 3 - unknown
+  * byte 4 - taken from byte 3 of response to [FK](S21-Protocol#fk-command). Bit 0 is demand mode availability flag.
+  * byte 5 - unknown
+  * byte 6 - unknown
+  * byte 7 - unknown
 * eepid<BR>
   Raw hexadecimal representation of model ID, reported by [FC](S21-Protocol#fc-command)
 * cmpfrq<br>
