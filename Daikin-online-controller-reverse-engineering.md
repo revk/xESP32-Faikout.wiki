@@ -319,6 +319,16 @@ If not present, all speeds 1-5 are available
 * reg=[string]
   The app checks for reg=jp in multiple places; certain capabilities depend on it a lot. Looks like denotes a japanese version, but needs japanese controller. It's unclear whether reg= has any relationship with dst= parameter.
 
+### /aircon/det_monitordata
+Looks like monitor for some raw S21 values. Not used by the app, info provided by MUN0X: https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2332441985<br>
+Response:
+ret=OK,mondata=pv=3.20,cpv=3,cpv_minor=20,mac=204ef6663d8a,fan=303532,tap=35,mode=33,pow=30,rawrtmp=2b323435,humid=ff,trtmp=2b323135,fangl=2b323335,hetmp=2b313835,itelc=3030303031303030,eepid=31333544,cmpfrq=303432,otmp=2b323035,gx00=0000,gx01=0000,gx02=00000000,gx03=0000,gx04=0000,gx05=0000,gx06=30303030,gx07=00000000,gx08=00000000,gx09=00000000,gx0A=00000000,gx0B=0000,gx0C=0000
+
+* pv, cpv, cpv_minor<br>
+  Conditioner and controller protocol version. Duplicate information from /aircon/get_model_info
+* mac<br>
+  Wi-fi adapter MAC address. Duplicates information from /common/get_basic_info
+
 ### /aircon/get_timer
 Response:
 ret=PARAM NG,msg=404 Not Found
