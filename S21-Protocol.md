@@ -93,7 +93,7 @@ Command support matrix for different protocols. "BRP069B41" column indicates whe
 | FS                    | GS       | 4              |                                                    | No  | Yes | Yes | Yes
 | FT                    | GT       | 4              | Unknown                                            | No  | Yes | Yes | Yes | potentially outdoor unit capacity in units
 | [FU00](#fu00-command) | GU00     | 32             | Optional v3+ features                              | No  | No  | Yes | Yes | Only polled once
-| [FU02](#fu02-command) | GU02     | 32             | Optional features (?)                              | No  | No  | Yes | Yes
+| [FU02](#fu02-command) | GU02     | 32             | Allowed temperature ranges                         | No  | No  | Yes | Yes
 | [FU04](#fu04-command) | GU04     | 32             | Unknown                                            | No  | No  | Yes | Yes
 | FV                    | GV       |                | Unknown                                            | No ? | No ? | Yes ? | No  | Found by brute-forcing on FTXF20D5V1B
 | FX00                  | GX00     |                | Unknown                                            | No  | No  | Yes    | Yes
@@ -384,12 +384,14 @@ Apparently 0x30 and 0x33 are the only legitimate byte values for this command. E
 Example payload from FTXF20D5V1B: 0x33 0x33 0x33 0x30 0x33 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30
 
 ### FU02 command
-Optional features (?)<br>
+Temperature limits<br>
 Response code: GU00, payload length: 32 bytes<br>
 * byte 0 - unknown
-* byte 1 - unknown
-* byte 2 - Minimum allowed temperature for Heat mode. Reported by Daikin controller as hmlmt_l= in [/aircon/get_model_info](Daikin-online-controller-reverse-engineering#airconget_model_info). Valid values are from 0x30 to 0x6F (inclusive); the value is determined as: hmlt_l = (byte - 0x30) / 2.0 + 10.0. This yields range from 10.0 to 41.5 . If byte value is outside of the valid range, the hmlmt_t parameter is not present.
-* the rest - unknown
+* byte 1 - Unknown, also looks like temperature limit. Reported by Daikin controller as atlmt_l= in [/aircon/get_model_info](Daikin-online-controller-reverse-engineering#airconget_model_info) if enabled by byte 0 bit 6 of [FK](#fk-command) command. Valid values are from 0xA0 to 0xB0 (inclusive); the value is determined as: atlmt_l = (byte - 0xA0) / 2.0. This yields range from 0 to 8.0. If byte value is outside of the valid range, the atlmt_l parameter value defaults to zero.
+* byte 2 - Minimum allowed temperature for Heat mode. Reported by Daikin controller as hmlmt_l= in [/aircon/get_model_info](Daikin-online-controller-reverse-engineering#airconget_model_info). Valid values are from 0x30 to 0x6F (inclusive); the value is determined as: hmlmt_l = (byte - 0x30) / 2.0 + 10.0. This yields range from 10.0 to 41.5 . If byte value is outside of the valid range, the hmlmt_l parameter is not present.
+* byte 3 - unknown
+* byte 4 - unknown
+* the rest - looks like unused. 0xFF is often default content of unwritten EEPROMs.
 
 Example payload from FTXF20D5V1B: 0xA0, 0xA0, 0x30 ,0x31, 0x30, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF.
 
