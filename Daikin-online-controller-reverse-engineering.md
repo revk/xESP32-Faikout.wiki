@@ -226,15 +226,15 @@ From "Daikin online controller" app disassembly, the integer value is actually b
   * bit 5 Humidity setting is available in "Humidify" mode
   * bit 7 Humidity setting is available in principle. If disabled, the app doesn't present target humidity selection.
 * acled=[boolean]<BR>
-Depends on [FK](#S21-Protocol#fk-command) byte 0 bit 2. Perhaps provides LED control availability. No references found in "Daikin online controller" app.
+Depends on [FK](S21-Protocol#fk-command) byte 0 bit 2. Perhaps provides LED control availability. No references found in "Daikin online controller" app.
 * land=[boolean]<BR>
 "Laundry" operation mode is available. The app doesn't really handle this mode; only decoded name was found.
 * elec=[boolean]<BR>
-Depends on [FK](#S21-Protocol#fk-command) byte 1 bit 0. Not used by the app.
+Depends on [FK](S21-Protocol#fk-command) byte 1 bit 0. Not used by the app.
 * temp=[boolean ?]<BR>
 Unknown, no S21 command found, no use in the app
 * temp_rng=[boolean]<BR>
-  Depends on [FK](#S21-Protocol#fk-command) byte 1 bit 2. Specifies available temperature ranges, but only for protocol versions 2 or 3 and only if reg=jp parameter is present. Values are as follows (from Daikin online controller app):
+  Depends on [FK](S21-Protocol#fk-command) byte 1 bit 2. Specifies available temperature ranges, but only for protocol versions 2 or 3 and only if reg=jp parameter is present. Values are as follows (from Daikin online controller app):
 
 | Mode | temp_rng | Max | Min
 | ---- | -------- | --- | ---
@@ -245,9 +245,9 @@ Unknown, no S21 command found, no use in the app
 
 
 * m_dtct=[boolean]<BR>
-Depends on [FK](#S21-Protocol#fk-command) byte 1 bit 3. Perhaps stands for "motion detector present" AKA "Intelligent eye", but unconfirmed. The app doesn't use this parameter.
+Depends on [FK](S21-Protocol#fk-command) byte 1 bit 3. Perhaps stands for "motion detector present" AKA "Intelligent eye", but unconfirmed. The app doesn't use this parameter.
 * ac_dst=[string]<BR>
-Depends on [FK](#S21-Protocol#fk-command) byte 2 bit 0. Value of 0 is reported as "jp", value of 1 is "--". Clearly relates to region (jp or EU ?), but the app ignores this particular setting; and experiments show no connection with reg= in /common/get_basic_info.
+Depends on [FK](S21-Protocol#fk-command) byte 2 bit 0. Value of 0 is reported as "jp", value of 1 is "--". Clearly relates to region (jp or EU ?), but the app ignores this particular setting; and experiments show no connection with reg= in /common/get_basic_info.
 * disp_dry=[boolean ?]<BR>
 Totally unknown.
 * dmnd=[boolean ?]<BR>
@@ -261,7 +261,7 @@ Fan speed control is available<BR>
 Fan direction (swing) control is available<BR>
 * s_fdir=[integer]<BR>
 Available swing directions (bitmask). Bit 0 = vertical, bit 1 = horizontal<BR>
-These three bits are encoded in response to [FK](S21-Protocol/fk-command) command. Daikin apps present fan controls depending on these values.
+These three bits are encoded in response to [FK](S21-Protocol#fk-command) command. Daikin apps present fan controls depending on these values.
 * en_rtemp_a=[boolean]
 Unknown, no usage found.
 * en_spmode=[integer]<BR>
@@ -271,7 +271,7 @@ Unknown, no usage found.
   * bit 2 - Streamer
 
   Daikin application only obeys this setting with cpv=3 and cpv_minor=20, i. e. protocol v3.20. For protocol v2 and below the value is ignored.
-Respective S21 commands aren't discovered yet because i failed to properly emulate v3 protocol. Even with FVVXM profile, which is for sure known to be v3, my controller falls back to v2 protocol. Further research is pending.
+
 * en_ipw_sep=[boolean]<BR>
   Something to do with password lock. Controller's feature, not related to S21.
 * en_mompow=[boolean]<BR>
@@ -279,7 +279,7 @@ Respective S21 commands aren't discovered yet because i failed to properly emula
 * en_onofftmr=[boolean]<BR>
   On/off timer presence ? But not confirmed.
 * hmlmt_l=[decimal]<BR>
-  Depends on [FU02](#S21-Protocol#fu02-command) byte 3. This parameter is only present in v3 protocol; and only if `FU02` reports valid value.
+  Depends on [FU02](S21-Protocol#fu02-command) byte 3. This parameter is only present in v3 protocol; and only if `FU02` reports valid value.
 
 The following parameters are not reported by my controller, but i found them in app disassembly:
 
