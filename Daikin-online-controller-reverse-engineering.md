@@ -283,8 +283,8 @@ Unknown, no usage found.
   Unknown. Not used by app.
 * en_onofftmr=[boolean]<BR>
   On/off timer presence ? But not confirmed.
-* hmlmt_l=[decimal]<BR>
-  Depends on [FU02](S21-Protocol#fu02-command) byte 3. This parameter is only present in v3 protocol; and only if `FU02` reports valid value.
+* hmlmt_l=[float]<BR>
+  Minimum allowed temperature for Heat mode. Depends on [FU02](S21-Protocol#fu02-command) byte 3. This parameter is only present in v3 protocol; and only if `FU02` reports valid value. If missing, the "Daikin online controller" app defaults to 10.0.
 
 The following parameters are not reported by my controller, but i found them in app disassembly:
 
