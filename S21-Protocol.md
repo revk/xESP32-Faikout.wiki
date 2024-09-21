@@ -55,13 +55,13 @@ Most commands have no request payload, apart from F/U which is seen with strings
 TBD: Update for different protocol versions
 
 ## Protocol versions
-There appear to be different versions of the S21 protocol supported by different units. The `F8` command and corresponding `D8` response indicates the protocol version, which may affect the meaning and/or presence of various other commands. Additionally, the `FK` command is used to query for optional features supported by the unit. Below is a table of known responses for `F8`:
+There appear to be different versions of the S21 protocol supported by different units. version 3 is a major upgrade with more commands and longer codes.
 
-| D8 Response (hex)               | protocol version | Example |
-| ------------------------------- | ---------------- | ------- |
-| `0x30` **`0x32`** `0x00` `0x00` | **2**       | [1](https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2286458473), [2](https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2280398582) |
-| `0x30` **`0x32`** `0x30` `0x30` | **2**       | [1](https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2282645474) |
-| `0x30` **`0x00`** `0x00` `0x00` | **0**       | [1](https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2302695309), [2](https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2313071951) |
+Version 3 and beyond is indicated by [FY00](#commands-fy00) command. The response code is `GY00`, returned version may affect the meaning and/or presence of various other commands.
+
+For version 2 and below `FY00` command isn't supported and causes a `NAK` response. In this case protocol version is indicated by older [F8](#command-f8) and corresponding `D8` response. Note that for protocol v3 and above this command still indicates version 2, probably for backwards compatibility with some old software.
+
+Additionally, the `FK` command is used to query for optional features supported by the unit. 
 
 Command support matrix for different protocols. "BRP069B41" column indicates whether a command is used by that controller. "Optional" means that the command is not mandatory, and the A/C is allowed to respond NAK.
 | Command           | Response | Payload length | Semantics                                              | v1  | v2  | v3  | BRP069B41 | Notes
@@ -302,6 +302,14 @@ Response code: G8, payload length: 4 bytes
 * byte2, byte3: Only seen 0x00 (in ATX20K2V1B, real v2 protocol), or ASCII '0' (in v3 conditioners). Also seems to be ignored by Daikin controller.
 
 This command only reports real version number prior to v3. v3 protocol froze F8 response to '0200' ASCII (which stands for v2) and superseded this command by [FY00](#fy00-command). Daikin controller distinguishes between protocol versions by probing for FY00 command, which is not recognized and returns NAK prior to v3.
+
+Below is a table of known responses for `F8`:
+
+| D8 Response (hex)               | protocol version | Example |
+| ------------------------------- | ---------------- | ------- |
+| `0x30` **`0x32`** `0x00` `0x00` | **2**       | [1](https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2286458473), [2](https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2280398582) |
+| `0x30` **`0x32`** `0x30` `0x30` | **2**       | [1](https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2282645474) |
+| `0x30` **`0x00`** `0x00` `0x00` | **0**       | [1](https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2302695309), [2](https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2313071951) |
 
 ### FC command
 [Model code](../Model-codes) [protocol v2]<BR>
