@@ -26,6 +26,7 @@ Every query returns a ret= value, containing result code. From Daikin online con
 * PARAM_NG (Parameters not good) - invalid GET query arguments given
 * INTERNAL_NG
 * STATUS_NG
+* SERIAL IF FAILURE - appears if the unit is not responding or sending invalid data (can be caused by simulator)
 
 ## "Get" queries
 
