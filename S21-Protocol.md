@@ -366,14 +366,20 @@ Response code: GK, payload length: 4 bytes
 * byte3 - unknown, manipulating it doesn't change anything. Always has value of 0x31
 
 ### FU00 command
-Optional features<br>
+Special modes availability flags
 Response code: GU00, payload length: 32 bytes<br>
 * byte 0 - "Powerful" mode availability flag. 0x33 - enabled, 0x30 - disabled
 * byte 1 - "Econo" mode availability flag. 0x33 - enabled, 0x30 - disabled<br>
-  These two bytes effectively make up a bitmask, which is reported by Daikin controller as en_spmode= value in [/aircon/get_model_info](../Daikin-online-controller-reverse-engineering#airconget_model_info). Apparently 0x30 and 0x33 are the only legitimate values here. Experiments show that 0x31 and 0x32 are treated no differently from 0x30; and value of 0x34 causes the controller to report "SERIAL IF FAILURE" error with code 252. I didn't try any other values because it's very time-consuming process. Since the command is only polled once; after every change the controller has to be rebooted.
-* the rest - unknown
+* byte 3 - unknown. Set to 0x33 (enabled) on FTXF20D5V1B, but no mode_info flag was found.
+* byte 3 - unknown
+* byte 4 - unknown. Set to 0x33 (enabled) on FTXF20D5V1B, but no mode_info flag was found.
+* byte 5 - "Streamer" mode availability flag. 0x33 - enabled, 0x30 - disabled
+* the rest - unknown, could be reserved.
 
-Daikin controller only polls this command once, so this is clearly a constant.<br>
+Bytes 0, 1 and 5 effectively make up a bitmask, which is reported by Daikin controller as en_spmode= value in [/aircon/get_model_info](../Daikin-online-controller-reverse-engineering#airconget_model_info).
+
+Apparently 0x30 and 0x33 are the only legitimate byte values for this command. Experiments show that 0x31 and 0x32 are treated no differently from 0x30; and value of 0x34 causes the controller to report "SERIAL IF FAILURE" error with code 252. I didn't try any other values because it's very time-consuming process. Since the command is only polled once; after every change the controller has to be rebooted.
+
 Example payload from FTXF20D5V1B: 0x33 0x33 0x33 0x30 0x33 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30
 
 ### FU02 command
