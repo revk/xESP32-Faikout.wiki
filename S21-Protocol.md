@@ -375,6 +375,10 @@ Another example payload from the same A/C, but running Faikin: 0x33 0x33 0x33 0x
 ### FU02 command
 Unknown<BR>. Similar to FU00 above.
 Response code: GU00, payload length: 32 bytes<br>
+* byte 0 - unknown
+* byte 1 - unknown
+* byte 2 - reported by Daikin controller as hmlmt_l= in [/aircon/get_model_info](../Daikin-online-controller-reverse-engineering#airconget_model_info). Encoding: TBD
+* the rest - unknown
 Example payload from FTXF20D5V1B: {0x36, 0x43, 0x37, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF}. Non-FF data reads as a long hexadecimal number (assuming backwards order as usual): 00000000000007C6.
 
 ### FY00 command
