@@ -388,7 +388,7 @@ Optional features (?)<br>
 Response code: GU00, payload length: 32 bytes<br>
 * byte 0 - unknown
 * byte 1 - unknown
-* byte 2 - Maximum allowed temperature for Heat mode. Reported by Daikin controller as hmlmt_l= in [/aircon/get_model_info](Daikin-online-controller-reverse-engineering#airconget_model_info). Valid values are from 0x30 to 0x6F (inclusive); the value is determined as: hmlt_l = (byte - 0x30) / 2.0 + 10.0. This yields range from 10.0 to 41.5 . If byte value is outside of the valid range, the hmlmt_t parameter is not present.
+* byte 2 - Minimum allowed temperature for Heat mode. Reported by Daikin controller as hmlmt_l= in [/aircon/get_model_info](Daikin-online-controller-reverse-engineering#airconget_model_info). Valid values are from 0x30 to 0x6F (inclusive); the value is determined as: hmlt_l = (byte - 0x30) / 2.0 + 10.0. This yields range from 10.0 to 41.5 . If byte value is outside of the valid range, the hmlmt_t parameter is not present.
 * the rest - unknown
 
 Example payload from FTXF20D5V1B: 0xA0, 0xA0, 0x30 ,0x31, 0x30, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF.
