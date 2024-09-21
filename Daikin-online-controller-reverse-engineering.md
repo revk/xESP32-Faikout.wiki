@@ -288,6 +288,14 @@ Unknown, no usage found.
 
 The following parameters are not reported by my controller, but i found them in app disassembly:
 
+* cmlmt_h=[float]<BR>
+  Maximum allowed temperature for Cool mode (non-japanese version). Defaults to 32.
+* cmlmt_l=[float]<BR>
+  Minimum allowed temperature for Cool mode (non-japanese version). Defaults to 18.
+* hmlmt_h=[float]<BR>
+  Maximum allowed temperature for Heat mode (non-japanese version). Defaults to 30.
+* subtype=[string]<BR>
+  If the value is "qa", temperature range of {cmlmt_h, hmlmt_l} will be used for Auto mode. Otherwise defaults to {30, 18}.
 * en_frate_auto=[boolean]<BR>
 Specifies whether the A/C has "Auto" fan speed option. For protocol v2 defaults to 1 if not present.
 * en_frate_silent=[boolean]<BR>
@@ -303,16 +311,7 @@ Specifies how many fixed fan speeds (1 to 5, i. e. low to high) are available:
 | anything else | 5
 
 If not present, all speeds 1-5 are available
-* cmlmt_h=[float]<BR>
-  Maximum allowed temperature for Cool mode (non-japanese version). Defaults to 32.
-* cmlmt_l=[float]<BR>
-  Minimum allowed temperature for Cool mode (non-japanese version). Defaults to 18.
-* hmlmt_h=[float]<BR>
-  Maximum allowed temperature for Heat mode (non-japanese version). Defaults to 30.
-* hmlmt_l=[float]<BR>
-  Minimum allowed temperature for Heat mode (non-japanese version). Defaults to 10.
-* subtype=[string]<BR>
-  If the value is "qa", temperature range of {cmlmt_h, hmlmt_l} will be used for Auto mode. Otherwise defaults to {30, 18}.
+
 * reg=[string]
   The app checks for reg=jp in multiple places; certain capabilities depend on it a lot. Looks like denotes a japanese version, but needs japanese controller. It's unclear whether reg= has any relationship with dst= parameter.
 
