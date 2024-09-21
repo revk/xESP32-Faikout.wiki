@@ -352,7 +352,7 @@ ret=OK,mondata=pv=3.20,cpv=3,cpv_minor=20,mac=204ef6663d8a,fan=303532,tap=35,mod
   Raw hexadecimal representation of model ID, reported by [FC](S21-Protocol#fc-command)
 * cmpfrq<br>
   Raw hexadecimal representation of compressor RPM, reported by [Rd](S21-Protocol#rd-command)
-* otmp
+* otmp<br>
   Raw hexadecimal representation of outside temperature, reported by [Ra](S21-Protocol#ra-command)
 * gx??<br>
   Not verified, but it's easy to see that these are raw hex responses of respective FXxx commands (protocol v3+).
