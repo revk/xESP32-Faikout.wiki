@@ -69,7 +69,7 @@ Command support matrix for different protocols. "BRP069B41" column indicates whe
 | A<x>              | C<x>     | 1 (i.e. `x`)   |
 | [M](#m-command)   | M        | 4              | Supposedly model code for protocol v1                  | Yes | Rudimentary | Rudimentary | <=v2 or below | Reports 'MFFFF' (ASCII) for v2+ conditioners. BRP069B41 queries but appears to ignore it.
 | V                 | V        | 4              |                                                        |     | Yes | Yes  | No | 4 digit hex, seems constant per unit
-| [VS](#vs-command) | VS       | 14             |                                                        |     | Yes | Yes  | >=v3 | Only polled once
+| [VS000M](#vs000m-command) | VS       | 14             |                                                        |     | Yes | Yes  | >=v3 | Only polled once
 | F1                | G1       | 4              | Power, mode, setpoint, fan speed setting               | Yes | Yes | Yes | Yes |
 | [F2](#f2-command) | G2       | 4              | Optional features                                      | Yes | Yes | Yes | Yes |
 | [F3](#f3-command) | G3       | 4              | Powerful (for some model), other flags                 | Yes | Yes | Yes | Yes |
@@ -93,8 +93,8 @@ Command support matrix for different protocols. "BRP069B41" column indicates whe
 | FS                    | GS       | 4              |                                                    | No  | Yes | Yes | Yes
 | FT                    | GT       | 4              | Unknown - potentially outdoor unit capacity in units   | No  | Yes | Yes | Yes
 | [FU00](#fu00-command) | GU00     | 32             | Unknown                                            | No  | No  | Yes | Yes
-| [FU01](#fu01-command) | GU01     | 32             | Unknown                                  | No  | No  | Yes | Yes
-| FV                    | GV       |                | Unknown                                  | No  | ?   | ?   | No  | Found by brute-forcing
+| [FU01](#fu01-command) | GU01     | 32             | Unknown                                            | No  | No  | Yes | Yes
+| FV                    | GV       |                | Unknown                                            | No ? | No ? | Yes ?  | No  | Found by brute-forcing
 | [FY00](#fy00-command) | GY00     | 4              | Protocol version (v3+)                   | No  | No  | Yes | Yes | Only polled once
 | [FY10](#fy10-command) | GY10     | 8              | Unknown                                  | No  | No  | Yes | Yes | Only polled once
 | [FY20](#fy20-command) | GY20     | 4              | Unknown                                  | No  | No  | Yes | Yes | Only polled once
