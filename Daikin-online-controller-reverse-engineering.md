@@ -286,7 +286,7 @@ Unknown, no usage found.
 * atlmt_l=[float]
   Unknown. Enabled for protocol v3+ if byte 0 bit 6 of [FK](S21-Protocol#k-command) is set to zero. Daikin online controller app doesn't use it.
 * atlmt_h=[float]
-  Unknown. Enabled for protocol v3+ if byte 0 bit 6 of [FK](S21-Protocol#k-command) is set to zero. Daikin online controller app doesn't use it.
+  Unknown. Enabled for protocol v3+ if byte 0 bit 6 of [FK](S21-Protocol#k-command) is set to zero. The value is determined by [FU02](S21-Protocol#fu02-command) byte 1, Daikin online controller app doesn't use it. 
 * hmlmt_l=[float]<BR>
   Minimum allowed temperature for Heat mode. Depends on [FU02](S21-Protocol#fu02-command) byte 3. This parameter is only present in v3 protocol; and only if `FU02` reports valid value. If missing, the "Daikin online controller" app defaults to 10.0.
 
