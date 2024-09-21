@@ -61,22 +61,22 @@ Version 3 and beyond is indicated by [FY00](#commands-fy00) command. The respons
 
 For version 2 and below `FY00` command isn't supported and causes a `NAK` response. In this case protocol version is indicated by older [F8](#command-f8) and corresponding `D8` response. Note that for protocol v3 and above this command still indicates version 2, probably for backwards compatibility with some old software.
 
-Additionally, the `FK` command is used to query for optional features supported by the unit. 
+Additionally, [F2](#f2-command) and [FK](#fk-command) commands are used to query for optional features supported by the unit. 
 
-Command support matrix for different protocols. "BRP069B41" column indicates whether a command is used by that controller. "Optional" means that the command is not mandatory, and the A/C is allowed to respond NAK.
+Command support matrix for different protocols. "BRP069B41" column indicates whether a command is used by that controller. "Optional" means that the command is not mandatory, and the A/C is allowed to respond NAK. "Rudimentary" means that the command is supported, but the response looks like a stub and most likely not used.
 | Command           | Response | Payload length | Semantics                                              | v1  | v2  | v3  | BRP069B41 | Notes
 | ----------------- | -------- | -------------- | ------------------------------------------------------ | --- | --- | --- | --------- | -----
 | A<x>              | C<x>     | 1 (i.e. `x`)   |
-| [M](#m-command)   | M        | 4              | Supposedly model code for protocol v1                  | Yes | Rudimentary | Rudimentary | <=v2 or below | Reports 'MFFFF' (ASCII) for v2+ conditioners. BRP069B41 queries but appears to ignore it.
+| [M](#m-command)   | M        | 4              | Supposedly model code for protocol v1                  | Yes | Rudimentary | Rudimentary | <=v2 or below | Reports 'FFFF' (ASCII) for v2+ conditioners. BRP069B41 queries but appears to ignore it.
 | V                 | V        | 4              |                                                        |     | Yes | Yes  | No | 4 digit hex, seems constant per unit
-| [VS000M](#vs000m-command) | VS       | 14             |                                                        |     | Yes | Yes  | >=v3 | Only polled once
+| [VS000M](#vs000m-command) | VS | 14           |                                                        |     | Yes | Yes  | >=v3 | Only polled once
 | F1                | G1       | 4              | Power, mode, setpoint, fan speed setting               | Yes | Yes | Yes | Yes |
 | [F2](#f2-command) | G2       | 4              | Optional features                                      | Yes | Yes | Yes | Yes |
 | [F3](#f3-command) | G3       | 4              | Powerful (for some model), other flags                 | Yes | Yes | Yes | Yes |
 | [F4](#f4-command) | G4       | 4              | Error status(?)                                        | Yes | Yes | Yes | Yes |
 | F5                | G5       | 4              | Swing, humidity setting                                | Yes | Yes | Yes | Yes | Supported values depend on optional features, see [F2](#f2-command)
 | [F6](#f6-command) | G6       | 4              | Powerful mode, other flags                             |     | Optional (?) | Yes  | Yes |
-| F7                | G7       | 4              | Demand mode, econo mode                                | No  | Yes |
+| F7                | G7       | 4              | Demand mode, econo mode                                | No  | Yes | Yes | Yes
 | [F8](#f8-command) | G8       | 4              | Protocol version (up to v2)                            | Yes | Yes | Rudimentary | Yes
 | F9                | G9       | 4              | Coarse indoor, outdoor temperature (℃), humidity (%)  | No  | Yes | Yes | Yes | Format: bytes 0, 1 are 0x80 + value/2. Byte 2 is '0' + value. Meaning: Byte 0: indoor temperature in C (granularity of 1C, rounded down), byte 1: outdoor temperature in C (granularity of 1C, rounded down), byte 2: indoor humidity in units of 1% (granularity of 5%, rounded down). e.g. `0xac:aa:4e:30` 22C inside, 21C outside, 30% humidity | [1](https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2294876858)
 | FA                | GA       | 4              |                                                        | No  | Yes |     | 
@@ -91,11 +91,24 @@ Command support matrix for different protocols. "BRP069B41" column indicates whe
 | FQ                    | GQ       | 4              |                                                    | No  | Yes | Yes | Yes
 | FR                    | GR       | 4              | Swing modes                                        | No  | Yes | Yes | Yes | bytes 0, 1 indicate swing modes
 | FS                    | GS       | 4              |                                                    | No  | Yes | Yes | Yes
-| FT                    | GT       | 4              | Unknown - potentially outdoor unit capacity in units   | No  | Yes | Yes | Yes
+| FT                    | GT       | 4              | Unknown                                            | No  | Yes | Yes | Yes | potentially outdoor unit capacity in units
 | [FU00](#fu00-command) | GU00     | 32             | Unknown                                            | No  | No  | Yes | Yes
 | [FU02](#fu02-command) | GU02     | 32             | Unknown                                            | No  | No  | Yes | Yes
 | FU04                  | GU04     | 32             | Unknown                                            | No  | No  | Yes | Yes
-| FV                    | GV       |                | Unknown                                            | No ? | No ? | Yes ?  | No  | Found by brute-forcing
+| FV                    | GV       |                | Unknown                                            | No ? | No ? | Yes ?  | No  | Found by brute-forcing on FTXF20D5V1B
+| FX00                  | GX00     |                | Unknown                                            | No   | No   | Yes    | Yes
+| FX10                  | GX10     |                | Unknown                                            | No   | No   | Yes    | Yes
+| FX20                  | GX20     |                | Unknown                                            | No   | No   | Yes    | Yes
+| FX30                  | GX30     |                | Unknown                                            | No   | No   | Yes    | Yes
+| FX40                  | GX40     |                | Unknown                                            | No   | No   | Yes    | Yes
+| FX50                  | GX50     |                | Unknown                                            | No   | No   | Yes    | Yes
+| FX60                  | GX60     |                | Unknown                                            | No   | No   | Yes    | Yes
+| FX70                  | GX70     |                | Unknown                                            | No   | No   | Yes    | Yes
+| FX80                  | GX80     |                | Unknown                                            | No   | No   | Yes    | Yes
+| FX90                  | GX90     |                | Unknown                                            | No   | No   | Yes    | Yes
+| FXA0                  | GXA0     |                | Unknown                                            | No   | No   | Yes    | Yes
+| FXB0                  | GXB0     |                | Unknown                                            | No   | No   | Yes    | Yes
+| FXC0                  | GXC0     |                | Unknown                                            | No   | No   | Yes    | Yes
 | [FY00](#fy00-command) | GY00     | 4              | Protocol version (v3+)                   | No  | No  | Yes | Yes | Only polled once
 | [FY10](#fy10-command) | GY10     | 8              | Unknown                                  | No  | No  | Yes | Yes | Only polled once
 | [FY20](#fy20-command) | GY20     | 4              | Unknown                                  | No  | No  | Yes | Yes | Only polled once
