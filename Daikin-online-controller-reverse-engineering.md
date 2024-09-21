@@ -203,10 +203,10 @@ A/C model info and optional features:
 [model code](Model-codes), as reported by [FC](S21-Protocol#fc-command) command. Four ASCII characters, reported by the A/C, are passed with no changes. The code reads as a hexadecimal number, which supposedly can be looked up in Daikin's internal model database.
 * type=[character]<BR>
 Can be C or N, depending on [F2](S21-Protocol#f2-command) byte 1 bit 3. Unknown.
-* pv=[integer]<BR>
-Conditioner protocol version, as reported by [F8](S21-Protocol#f8-command) command.
-* cpv=2<BR>
-Controller Protocol Version, or Current Protocol Version. "Daikin online controller" app checks this instead of pv. Meaning of this is a guess, based on experiments and app's usage. My BRP069B41 sets cpv=0 in response to any other version than 2, reported by F8. Perhaps the controller should actually know pv version number, and 0 is a fallback with minimum functionality.
+* pv=[decimal]<BR>
+Conditioner protocol version, as reported by [FY00](S21-Protocol#fy00-command) and [F8](S21-Protocol#f8-command) commands. For v3+ also includes minor number, for example: pv=3.20
+* cpv=[integer]<BR>
+Controller Protocol Version, or Current Protocol Version. "Daikin online controller" app checks this instead of pv. Meaning of this is a guess, based on experiments and usage in Daikin app. My BRP069B41 sets cpv=0 in response to any other version than 2, reported by F8. Perhaps the controller should actually know pv version number, and 0 is a fallback with minimum functionality.
 * cpv_minor=[string]<BR>
 Controller/Current Protocol Version minor number. "Daikin online controller" app checks for cpv=3,cpv_minor="00" (yes, string comparison) in couple of places, related to password and "demand" mode.
 * mid=[string]<BR>
