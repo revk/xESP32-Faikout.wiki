@@ -6,10 +6,10 @@ This page contains known information about model codes, reported by [FC](S21-Pro
 |--------------|------| ----------------
 | ATX20K2V1B   | 0000 | 2
 | FTXF20D5V1B  | 135D | 3.20
-| CTXM25RVMA   | 0EB0 | 2
-| CTXM35RVMA   | 0EB1 | 2
-| CTXM60RVMA   | 0EB4 | 2
-| S22ZTES-W    | 1A01 | 2
+| CTXM25RVMA   | 0EB0 | 2 (3.20 ?)
+| CTXM35RVMA   | 0EB1 | 2 (3.20 ?)
+| CTXM60RVMA   | 0EB4 | 2 (3.20 ?)
+| S22ZTES-W    | 1A01 | 3.0
 | FVXM25       | 0EC3 | 3.20
 | FTHF35VAVMB  | 1353 | 2
 
