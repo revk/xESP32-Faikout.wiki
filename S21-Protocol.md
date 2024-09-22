@@ -98,7 +98,7 @@ Command support matrix for different protocols. "BRP069B41" column indicates whe
 | [FU00](#fu00-command) | GU00 | 32             | Optional v3+ features                              | No  | No  | >=v3.01 ? | Yes | Only polled once. Not supported on S22ZTES-W (v3.00)
 | [FU02](#fu02-command) | GU02 | 32             | Allowed temperature ranges                         | No  | No  | Yes       | >= v3.01
 | [FU04](#fu04-command) | GU04 | 32             | Unknown                                            | No  | No  | >=v3.01 ? | >= v3.20 ? | Not supported on S22ZTES-W (v3.00)
-| FV                    | GV   |                | Unknown                                            | No ? | No ? | Yes ? | No  | Found by brute-forcing; tested on FTXF20D5V1B (v3.20) and ATX20K2V1B (v2)
+| FV                    | GV   |                | Unknown                                            | No ? | No ? | >= v3.01 ? | No  | Found by brute-forcing; tested on FTXF20D5V1B (v3.20), S22ZTES-W (v3.00) and ATX20K2V1B (v2)
 | FX00                  | GX00 |                | Unknown                                            | No  | No  | Yes    | Yes
 | FX10                  | GX10 |                | Unknown                                            | No  | No  | Yes    | Yes
 | FX20                  | GX20 |                | Unknown                                            | No  | No  | Yes    | Yes
