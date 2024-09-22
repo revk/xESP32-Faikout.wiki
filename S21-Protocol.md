@@ -258,7 +258,8 @@ Payload bytes are bit masks:
   * bit 5 - Shield bit (0x30)
   * bit 6 - Zero
   * bit 7 - Zero
-* byte2 - Always zero. Perhaps not used.
+* byte2 - seen to be 0x00 on startup
+  * bit 7 - Set to 1 by [DJ](#dj-command) command. Purpose is unknown.
 * byte3
   * bit 0 - Zero
   * bit 1 - "humidity" operation mode is available
