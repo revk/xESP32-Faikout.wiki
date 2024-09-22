@@ -82,10 +82,10 @@ There is also a known higher version number of 3.40, found in FTXM35R "Perfera":
 | DY20              | N/A      | 4              | Unknown                                                |     |     | Yes | >=v3.00 | Payload: 
 | F1                | G1       | 4              | Power, mode, setpoint, fan speed setting               | Yes | Yes | Yes | Yes |
 | [F2](#f2-command) | G2       | 4              | Optional features                                      | Yes | Yes | Yes | Yes |
-| [F3](#f3-command) | G3       | 4              | Powerful (for some model), other flags                 | Yes | Yes | Yes | Yes |
+| [F3](#f3-command) | G3       | 4              | On/off times. "Powerful" mode on some models           | Yes | Yes | Yes | Yes |
 | [F4](#f4-command) | G4       | 4              | Error status(?)                                        | Yes | Yes | Yes | Yes |
 | F5                | G5       | 4              | Swing, humidity setting                                | Yes | Yes | Yes | Yes | Supported values depend on optional features, see [F2](#f2-command)
-| [F6](#f6-command) | G6       | 4              | Powerful mode, other flags                             |     | Optional (?) | Yes  | Yes |
+| [F6](#f6-command) | G6       | 4              | Powerful, Comfort, Quiet, Streamer, Sensor modes' LED control | | Partial | Yes  | Yes | See description for protocol version details.
 | F7                | G7       | 4              | Demand mode, econo mode                                | No  | Yes | Yes | Yes
 | [F8](#f8-command) | G8       | 4              | Protocol version (up to v2)                            | Yes | Yes | Rudimentary | Yes
 | F9                | G9       | 4              | Coarse indoor, outdoor temperature (℃), humidity (%)  | No  | Yes | Yes | Yes | Format: bytes 0, 1 are 0x80 + value/2. Byte 2 is '0' + value. Meaning: Byte 0: indoor temperature in C (granularity of 1C, rounded down), byte 1: outdoor temperature in C (granularity of 1C, rounded down), byte 2: indoor humidity in units of 1% (granularity of 5%, rounded down). e.g. `0xac:aa:4e:30` 22C inside, 21C outside, 30% humidity | [1](https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2294876858)
@@ -281,18 +281,20 @@ bit 4 = 1, bit 1 = 1; s_humd=183 (0xB7)
 |Humidify |      y  | -   | y        | y    | y
 
 ### F3 command
-Response format: G3 [byte0] [byte1] [byte2] [byte3]<br>
-The exact meaning of this command is unknown. On some A/C models byte3 appears to provide "powerful" mode; it's known that those models do not support F6 command. Unfortunately the exact relevant A/C model isn't known.
-* byte3
-  * Bit 1: 'powerful' mode (if F6 command isn't supported)
+On-off timer<br>
+Response format: G3, payload size: 4 bytes<br>
+* byte 0:
+  * Bit 0 - On timer is set
+  * Bit 1 - Off timer is set
+  * Bits 4, 5 - shield bits, making up 0x30 (ASCII '0')
+* byte 1 - On timer setting
+* byte 2 - Off timer setting
+* byte 3
+ * Bit 1 -  "Powerful" mode on some models according to commit [0c5f769894365d344012b36846f0b91023840d94](https://github.com/revk/ESP32-Faikin/commit/0c5f769894365d344012b36846f0b91023840d94). Those models apparently do not support [F6](#f6-command) command, but unfortunately there's no information on which exact model that is.
 
-Example responses:
-0x30 0xfe 0xfe 0x00 - FTXF20D5V1B, CTXMxxRVMA<br>
-0x30 0x30 0x30 0x00 - ATX20K2V1B
+Timer settings range from 1 to 12 hours, and corresponding values are: 0x36, 0x3C, 0x42, 0x48, 0x4E, 0x54, 0x5A, 0x60, 0x66, 0x6C, 0x72, 0x78. In other words, time value starts from 0x30 (which would be 0), then one hour equals to an increment of 6. This gives an idea that perhaps timer granularity is 10 minutes (1/6 of hour), but it's unclear if the unit would accept them properly.
 
-In all examples we've seen so far byte3 equals to 0x00. It can be suggested that value of 0x00 indicates the byte isn't used; "Powerful" flag, if present, would have values 0x30 or 0x32 (ASCII '0' or '2') for off and on; this would be consistent with [F6](#f6_command) and also "adv=" number in controller's [/aircon/get_control_info](../Daikin-online-controller-reverse-engineering#airconget_control_info)
-
-Experiments with BRP069B41 controller show that if simulator is set to produce ATX20K2V1B response, the controller NAKs it and keeps retrying. It's also known that this controller actually works with this conditioner. Perhaps the A/C changes values in response to something. It's currently unknown. Any different response, e. g. '1' '0' '0' \0, 0' '1' '0' \0, etc, works.
+On majority of units if the timer is disabled, the respective setting bytes are set to 0xFE. However, on ATX20K2V1B and S22ZTES-W they read as 0x30 in this case. Experiments with BRP069B41 controller on simulator show that it doesn't accept response of '0000' ASCII; it sends NAK and keeps retrying, falling into "SERIAL IF FALURE" state. It's also known that this controller actually works with ATX20K2V1B, so snooping during a boot process is required; probably there's more to it. Investigation pending.
 
 ### F4 command
 Response code: G4, payload length: 4 bytes
@@ -307,16 +309,21 @@ Experiments show, that once read, the bit resets to 0. It's not known which acti
 ### F6 command
 Special modes status<br>
 Response code: G6, payload length: 4 bytes
-* byte0: 0x30 ('0') = no special mode; 0x32 ('2') = powerful; 0x70 = comfort.
-* byte1: bit 7 - streamer mode on
-* byte2 - not used ?
-* byte3 - according to current Faikin code:
+* byte 0: Special modes.
+  * bit 2 - "Powerful" mode on
+  * bit 6 - "Comfort" mode on
+  * Bit 7 - "Quiet" mode on
+* byte 1
+  * bit 7 - streamer mode on
+* byte 2 - not used ?
+* byte 3 - according to current Faikin code:
   * Bit 3: "Sensor" mode on
   * Bits 3, 4 (mask 0x0C): if both set (value & 0x0C == 0x0C), LED is turned off.
 
-Commit [0c5f769894365d344012b36846f0b91023840d94](https://github.com/revk/ESP32-Faikin/commit/0c5f769894365d344012b36846f0b91023840d94) suggests support for this command is optional. If not supported, "Powerful" mode flag would come from [F3](#command_f3). Unfortunately information on which A/C model exhibits this behavior has been lost.
+Protocol version specifics:<br>
+Set of available special modes is determined by [FU00](#fu00-command), which is only supported in protocol v3. Early protocol versions (tested on ATX20K2V1B, also reported for FTXS series, which is known to be v0) support this command too, but only report "Powerful" mode. Those conditioners also appear not to support respective [D6](#d6-command) control command. Therefore Faikin currently has no way of controlling special modes on those models. It's unknown whether they can be controlled over S21 protocol in principle.
 
-Some models (observed on ATX20K2V1B) respond to this command, but don't report "comfort" mode, even if available.
+Commit [0c5f769894365d344012b36846f0b91023840d94](https://github.com/revk/ESP32-Faikin/commit/0c5f769894365d344012b36846f0b91023840d94) suggests that some models don't support this command at all. If such a case "Powerful" mode flag would come from [F3](#command_f3). Unfortunately information on which A/C model exhibits this behavior has been lost.
 
 ### F8 command
 Protocol version (old, prior to v3)
