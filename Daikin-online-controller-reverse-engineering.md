@@ -283,7 +283,7 @@ These three bits are encoded in response to [FK](S21-Protocol#fk-command) comman
 * en_mompow=[boolean]<BR>
   Unknown. Not used by app.
 * en_onofftmr=[boolean]<BR>
-  On/off timer presence ? But not confirmed.
+  Reads like "enable on/off timer". Has always been seen reporting 1, and in fact [F3](S21-Protocol#f3-command) is mandatory; BRP069B41 controller keeps looping with NAK response and fails to start up if simulator returns NAK to this command. The app also does not contain any references to this flag.
 * atlmt_l=[float]
   Unknown, only present when en_rtemp_a=1. Daikin online controller app doesn't use it.
 * atlmt_h=[float]
