@@ -69,7 +69,10 @@ Command support matrix for different protocols. "BRP069B41" column indicates whe
 | A<x>              | C<x>     | 1 (i.e. `x`)   | Ping ?                                                 | ?   | Yes | Yes | No        | Replies back with the same payload. On payloads longer than 1 byte replies something.
 | [M](#m-command)   | M        | 4              | Supposedly model code for protocol v1                  | Yes | Rudimentary | Rudimentary | <=v2  | Reports 'FFFF' (ASCII) for v2+ conditioners. BRP069B41 queries but appears to ignore it.
 | V                 | V        | 4              |                                                        |     | Yes | Yes  | No | 4 digit hex, seems constant per unit
-| [VS000M](#vs000m-command) | VS | 14           |                                                        |     | Yes | Yes  | >=v3 | Only polled once
+| [VS000M](#vs000m-command) | VS | 14           |                                                        |     | Yes | Yes  | >=v3.01 | Only polled once
+| DJ20              | N/A      | 2              | Unknown                                                |     |     | Yes | >=v3.00 | Payload:  31 30
+| DY10              | N/A      | 8              | Unknown                                                |     |     | Yes | >=v3.00 | Payload: 41 38 44 33 36 36 36 46
+| DY20              | N/A      | 4              | Unknown                                                |     |     | Yes | >=v3.00 | Payload: 
 | F1                | G1       | 4              | Power, mode, setpoint, fan speed setting               | Yes | Yes | Yes | Yes |
 | [F2](#f2-command) | G2       | 4              | Optional features                                      | Yes | Yes | Yes | Yes |
 | [F3](#f3-command) | G3       | 4              | Powerful (for some model), other flags                 | Yes | Yes | Yes | Yes |
@@ -92,9 +95,9 @@ Command support matrix for different protocols. "BRP069B41" column indicates whe
 | FR                    | GR   | 4              | Swing modes                                        | No  | Yes | Yes | Yes | bytes 0, 1 indicate swing modes
 | FS                    | GS   | 4              |                                                    | No  | Yes | Yes | Yes
 | FT                    | GT   | 4              | Unknown                                            | No  | Yes | Yes | Yes | potentially outdoor unit capacity in units
-| [FU00](#fu00-command) | GU00 | 32             | Optional v3+ features                              | No  | No  | Yes | Yes | Only polled once
-| [FU02](#fu02-command) | GU02 | 32             | Allowed temperature ranges                         | No  | No  | Yes | Yes
-| [FU04](#fu04-command) | GU04 | 32             | Unknown                                            | No  | No  | Yes | Yes
+| [FU00](#fu00-command) | GU00 | 32             | Optional v3+ features                              | No  | No  | >=v3.01 ? | Yes | Only polled once. Not supported on S22ZTES-W (v3.00)
+| [FU02](#fu02-command) | GU02 | 32             | Allowed temperature ranges                         | No  | No  | Yes       | >= v3.01
+| [FU04](#fu04-command) | GU04 | 32             | Unknown                                            | No  | No  | >=v3.01 ? | >= v3.20 ? | Not supported on S22ZTES-W (v3.00)
 | FV                    | GV   |                | Unknown                                            | No ? | No ? | Yes ? | No  | Found by brute-forcing; tested on FTXF20D5V1B (v3.20) and ATX20K2V1B (v2)
 | FX00                  | GX00 |                | Unknown                                            | No  | No  | Yes    | Yes
 | FX10                  | GX10 |                | Unknown                                            | No  | No  | Yes    | Yes
