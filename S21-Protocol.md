@@ -369,7 +369,7 @@ Below is a table of known responses for `F8`:
 | `0x30` **`0x00`** `0x00` `0x00` | **0**       | [1](https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2302695309), [2](https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2313071951) |
 
 ### FC command
-[Model code](../Model-codes) [protocol v2]<BR>
+[Model code](Model-codes)<BR>
 Response code: GC, payload length: 4 bytes
 
 Payload is 4 ASCII characters in reverse order (byte3 to byte0), which are reported as model= in [/aircon/get_model_info](../Daikin-online-controller-reverse-engineering#airconget_model_info). The controller by itself does not seem to do anything with this string, just pass. 
