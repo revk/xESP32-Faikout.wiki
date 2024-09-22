@@ -63,7 +63,11 @@ For version 2 and below `FY00` command isn't supported and causes a `NAK` respon
 
 Additionally, [F2](#f2-command), [FK](#fk-command), and [FU00](#fu00-command) commands, if supported. are used to query for optional features supported by the unit. 
 
-Command support matrix for different protocols. "BRP069B41" column indicates whether a command is used by that controller. "Optional" means that the command is not mandatory, and the A/C is allowed to respond NAK. "Rudimentary" means that the command is supported, but the response looks like a stub and most likely not used.
+BRP069B41 also has own protocol version; reported in [/aircon/get_model_info](Daikin-online-controller-reverse-engineering#airconget_model_info) as cpv= and cpv_minor= parameters. The controller tries to match own version against reported by the conditioner; and uses lowest common demoninator. For example, with version set to 3.10 in the simulator: pv=3.10,cpv=3,cpv_minor=01 . This means it treats the simulated A/C as conforming to version 3.01, which it knows, despite a higher number has been reported. Based on this we can understand which versions can be seen in the wild.
+The following version numbers have been found to be recognized by BRP069B41: v0, v1, v2, v3.00, v3.01, v3.20
+
+## Commands support matrix for different protocols.
+"BRP069B41" column indicates whether a command is used by that controller. "Optional" means that the command is not mandatory, and the A/C is allowed to respond NAK. "Rudimentary" means that the command is supported, but the response looks like a stub and most likely not used.
 | Command           | Response | Payload length | Semantics                                              | v1  | v2  | v3  | BRP069B41 | Notes
 | ----------------- | -------- | -------------- | ------------------------------------------------------ | --- | --- | --- | --------- | -----
 | A<x>              | C<x>     | 1 (i.e. `x`)   | Ping ?                                                 | ?   | Yes | Yes | No        | Replies back with the same payload. On payloads longer than 1 byte replies something.
