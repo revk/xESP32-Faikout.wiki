@@ -98,5 +98,5 @@ See [Wiring](https://github.com/revk/ESP32-Faikin/wiki/Wiring).
 |FTXS42JV1B| Wall-Mounted | S21 connector - Tested with ESP8266 fork|
 |FTXC35BV1B| Wall-Mount | Model 2019, S21, used original Daikin-Cables from BRP069B41 (4 leads)|
 |ATXF35D5V1B| Wall-Mount | Model 2022, S21, used original Daikin-Cables from BRP069B41 (4 leads)|
-
+|FX60GV1B| Wall-Mounted | S21 connector - Tested with ESP8266 fork|
 Any not working - please advise.
