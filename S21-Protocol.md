@@ -77,6 +77,7 @@ There is also a known higher version number of 3.40, found in FTXM35R "Perfera":
 | V                 | V        | 4              |                                                        |     | Yes | Yes  | No | 4 digit hex, seems constant per unit
 | [VS000M](#vs000m-command) | VS | 14           |                                                        |     | Yes | Yes  | >=v3.01 | Only polled once
 | DJ                | N/A      | 4              | Unknown                                                |     |     | Yes | >=v3.00 | Payload:  31 30
+| DL                | N/A      | 4              | Unknown                                                |     |     | Yes | Yes     | Payload: '0000' ASCII
 | DY10              | N/A      | 8              | Unknown                                                |     |     | Yes | >=v3.00 | Payload: 41 38 44 33 36 36 36 46
 | DY20              | N/A      | 4              | Unknown                                                |     |     | Yes | >=v3.00 | Payload: 
 | F1                | G1       | 4              | Power, mode, setpoint, fan speed setting               | Yes | Yes | Yes | Yes |
