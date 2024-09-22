@@ -268,7 +268,8 @@ Fan direction (swing) control is available<BR>
 Available swing directions (bitmask). Bit 0 = vertical, bit 1 = horizontal<BR>
 These three bits are encoded in response to [FK](S21-Protocol#fk-command) command. Daikin apps present fan controls depending on these values.
 * en_rtemp_a=[boolean]<br>
-  Unknown. Enabled for protocol v3+ if byte 0 bit 6 of [FK](S21-Protocol#k-command) is set to zero. Daikin online controller app doesn't use it. TBD: FK description is incorrect, now being re-checked.
+  Unknown. Enabled for protocol v3+ if byte 0 bit 6 of [FK](S21-Protocol#k-command) is set to zero. Daikin online controller app doesn't use it.<br>
+  When enabled, also enables presence of atlmt_l= and atlmt_h= parameters, (see below)
 * en_spmode=[integer]<BR>
   Bitmask, telling which special modes are present:
   * bit 0 - Powerful
