@@ -99,7 +99,7 @@ There is also a known higher version number of 3.40, found in FTXM35R "Perfera":
 | FN                    | GN   | 4              |                                                    | No  | Yes | Yes | Yes
 | FP                    | GP   | 4              |                                                    | No  | Yes | Yes | Yes
 | FQ                    | GQ   | 4              |                                                    | No  | Yes | Yes | Yes
-| FR                    | GR   | 4              | Swing modes                                        | No  | Yes | Yes | Yes | bytes 0, 1 indicate swing modes
+| [FR](#fr-command)     | GR   | 4              | Louver position setting                            | No  | Yes | Yes | Yes
 | FS                    | GS   | 4              |                                                    | No  | Yes | Yes | Yes
 | FT                    | GT   | 4              | Unknown                                            | No  | Yes | Yes | Yes | potentially outdoor unit capacity in units
 | [FU00](#fu00-command) | GU00 | 32             | Optional v3+ features                              | No  | No  | >=v3.20 | >= v3.20 | Only polled once.
@@ -375,6 +375,15 @@ Response code: GK, payload length: 4 bytes
   * bit 7 - Zero
 * byte3
   * bit 0 - Demand mode if available. Daikin controller ignores this bit in protocol <= 2
+
+### FR command
+Louver angle setting<br>
+Response code: GR, payload length: 4 bytes
+* byte 0 - ASCII character; reflects the requested louver angle setting:
+  * '?' - Swing is active, no constant setting
+  * '0' - Default position. Also reported on units, which don't support manual angle setting.
+  * '1' - '5' - Manual setting in order: Upper position, high middle position, middle position, low middle position, lower position
+* bytes 1 - 3 - always '0' ASCII, reserved.
 
 ### FU00 command
 Special modes availability flags
