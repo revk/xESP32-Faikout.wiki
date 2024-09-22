@@ -101,9 +101,9 @@ There is also a known higher version number of 3.40, found in FTXM35R "Perfera":
 | FR                    | GR   | 4              | Swing modes                                        | No  | Yes | Yes | Yes | bytes 0, 1 indicate swing modes
 | FS                    | GS   | 4              |                                                    | No  | Yes | Yes | Yes
 | FT                    | GT   | 4              | Unknown                                            | No  | Yes | Yes | Yes | potentially outdoor unit capacity in units
-| [FU00](#fu00-command) | GU00 | 32             | Optional v3+ features                              | No  | No  | >=v3.01 ? | Yes | Only polled once. Not supported on S22ZTES-W (v3.00)
-| [FU02](#fu02-command) | GU02 | 32             | Allowed temperature ranges                         | No  | No  | Yes       | >= v3.01
-| [FU04](#fu04-command) | GU04 | 32             | Unknown                                            | No  | No  | >=v3.01 ? | >= v3.20 ? | Not supported on S22ZTES-W (v3.00)
+| [FU00](#fu00-command) | GU00 | 32             | Optional v3+ features                              | No  | No  | >=v3.20 | >= v3.20 | Only polled once.
+| [FU02](#fu02-command) | GU02 | 32             | Allowed temperature ranges                         | No  | No  | Yes     | >= v3.01
+| [FU04](#fu04-command) | GU04 | 32             | Unknown                                            | No  | No  | >=v3.20 | >= v3.20 |
 | FV                    | GV   |                | Unknown                                            | No ? | No ? | >= v3.01 ? | No  | Found by brute-forcing; tested on FTXF20D5V1B (v3.20), S22ZTES-W (v3.00) and ATX20K2V1B (v2)
 | FX00                  | GX00 |                | Unknown                                            | No  | No  | Yes    | Yes
 | FX10                  | GX10 |                | Unknown                                            | No  | No  | Yes    | Yes
