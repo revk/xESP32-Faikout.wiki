@@ -83,7 +83,7 @@ There is also a known higher version number of 3.40, found in FTXM35R "Perfera":
 | DY20              | N/A      | 4              | Unknown                                                |     |     | Yes | >=v3.00 | Payload: 
 | F1                | G1       | 4              | Power, mode, setpoint, fan speed setting               | Yes | Yes | Yes | Yes |
 | [F2](#f2-command) | G2       | 4              | Optional features                                      | Yes | Yes | Yes | Yes |
-| [F3](#f3-command) | G3       | 4              | On/off times. "Powerful" mode on some models           | Yes | Yes | Yes | Yes |
+| [F3](#f3-command) | G3       | 4              | On/off timer. "Powerful" mode on some models (?)       | Yes | Yes | Yes | Yes |
 | [F4](#f4-command) | G4       | 4              | Error status(?)                                        | Yes | Yes | Yes | Yes |
 | F5                | G5       | 4              | Swing, humidity setting                                | Yes | Yes | Yes | Yes | Supported values depend on optional features, see [F2](#f2-command)
 | [F6](#f6-command) | G6       | 4              | Powerful, Comfort, Quiet, Streamer, Sensor modes' LED control | | Partial | Yes  | Yes | See description for protocol version details.
