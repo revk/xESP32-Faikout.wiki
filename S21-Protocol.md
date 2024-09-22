@@ -67,7 +67,7 @@ Command support matrix for different protocols. "BRP069B41" column indicates whe
 | Command           | Response | Payload length | Semantics                                              | v1  | v2  | v3  | BRP069B41 | Notes
 | ----------------- | -------- | -------------- | ------------------------------------------------------ | --- | --- | --- | --------- | -----
 | A<x>              | C<x>     | 1 (i.e. `x`)   |
-| [M](#m-command)   | M        | 4              | Supposedly model code for protocol v1                  | Yes | Rudimentary | Rudimentary | <=v2 or below | Reports 'FFFF' (ASCII) for v2+ conditioners. BRP069B41 queries but appears to ignore it.
+| [M](#m-command)   | M        | 4              | Supposedly model code for protocol v1                  | Yes | Rudimentary | Rudimentary | <=v2  | Reports 'FFFF' (ASCII) for v2+ conditioners. BRP069B41 queries but appears to ignore it.
 | V                 | V        | 4              |                                                        |     | Yes | Yes  | No | 4 digit hex, seems constant per unit
 | [VS000M](#vs000m-command) | VS | 14           |                                                        |     | Yes | Yes  | >=v3 | Only polled once
 | F1                | G1       | 4              | Power, mode, setpoint, fan speed setting               | Yes | Yes | Yes | Yes |
@@ -95,7 +95,7 @@ Command support matrix for different protocols. "BRP069B41" column indicates whe
 | [FU00](#fu00-command) | GU00 | 32             | Optional v3+ features                              | No  | No  | Yes | Yes | Only polled once
 | [FU02](#fu02-command) | GU02 | 32             | Allowed temperature ranges                         | No  | No  | Yes | Yes
 | [FU04](#fu04-command) | GU04 | 32             | Unknown                                            | No  | No  | Yes | Yes
-| FV                    | GV   |                | Unknown                                            | No ? | No ? | Yes ? | No  | Found by brute-forcing on FTXF20D5V1B
+| FV                    | GV   |                | Unknown                                            | No ? | No ? | Yes ? | No  | Found by brute-forcing; tested on FTXF20D5V1B (v3.20) and ATX20K2V1B (v2)
 | FX00                  | GX00 |                | Unknown                                            | No  | No  | Yes    | Yes
 | FX10                  | GX10 |                | Unknown                                            | No  | No  | Yes    | Yes
 | FX20                  | GX20 |                | Unknown                                            | No  | No  | Yes    | Yes
@@ -112,27 +112,27 @@ Command support matrix for different protocols. "BRP069B41" column indicates whe
 | [FY00](#fy00-command) | GY00 | 4              | Protocol version (v3+)                             | No  | No  | Yes | Yes | Only polled once
 | [FY10](#fy10-command) | GY10 | 8              | Unknown                                            | No  | No  | Yes | Yes | Only polled once
 | [FY20](#fy20-command) | GY20 | 4              | Unknown                                            | No  | No  | Yes | Yes | Only polled once
-| RA                | SA       | 1              | Power on/off                                       | Yes | Yes |     | No
-| RB                | SB       | 1              | Current indor unit mode?                               | Yes |     |     | No  | One ASCII digit, using the same mapping as F1. Seems to always reflect the setting from F1, even if the mode is changed while the unit is off.
-| RC                | SC       | 4              | Temperature set point                                  | Yes | Yes |     | No  | 4 digit ASCII encoded signed decimal in reverse e.g. "542+" for 24.5C
-| RD                | SD       | 3              | On timer setting                                       | Yes | Yes |     | No
-| RE                | SE       | 3              | Off timer setting                                      | Yes | Yes |     | No
+| RA                | SA       | 1              | Power on/off                                       | Yes | Yes | Yes | No
+| RB                | SB       | 1              | Current indoor unit mode?                          | Yes | Yes | Yes | No  | One ASCII digit, using the same mapping as F1. Seems to always reflect the setting from F1, even if the mode is changed while the unit is off.
+| RC                | SC       | 4              | Temperature set point                              | Yes | Yes | Yes | No  | 4 digit ASCII encoded signed decimal in reverse e.g. "542+" for 24.5C
+| RD                | SD       | 3              | On timer setting                                   | Yes | Yes | Yes | No
+| RE                | SE       | 3              | Off timer setting                                  | Yes | Yes | Yes | No
 | RF
-| RG                | SG       | 1              | Fan mode                                               | Yes | Yes |     | No  | "A" = auto (or night on some models), "B" = night mode (on other models), "1" through "7" for fixed speeds
-| [RH](#rh-command) | SH       |                | Indoor temperature                                     | Yes | Yes | Yes | Yes |
-| [RI](#ri-command) | SI       | 4              | Liquid temperature                                     | Yes | Yes | Yes | Yes |
-| RK                | SK       | 3              | Fan set point                                          | Yes | Yes |     | No
-| [RL](#rl-command) | SL       |                | Fan speed                                              | Yes | Yes | Yes | Yes
-| RM                | SM       | 4              | Louvre angle set point                                 | Yes | Yes |     | No
-| [RN](#rn-command) | SN       | 4              | Vertical swing angle                                   | Yes | Yes | Yes | Yes
-| RW                | SW       | 2              |                                                        | Yes | Yes |     | No
-| [RX](#rx-command) | SX       |                | Target temperature (not set point, see details)        | Yes | Yes | Yes | Yes | 
-| [Ra](#ra-command) | Sa       | 4              | Outside temperature (0.5C granularity)                 | Yes | Yes | Yes | Yes |
-| Rb                | Sb       | 3              | Indoor frequency command signal                        | Yes | Yes |     | No  | Unsigned ASCII decimal. Represents how much this indoor unit currently "pulls" on the compressor. Ranges from 0-15 indicating no load through to maximum load, with a value determined by the difference between the target and indoor temperatures. The compressor uses this signal to determine its target operating frequency (documented in [service manuals][^ftxslv_service_freq]).
-| [Rd](#rn-command) | Sd       | 3              | Compressor frequency                                   | Yes | Yes | Yes | Yes
-| Re                | Se       | 3              | Indoor humidity (1% granularity)                       | Yes | Yes |     | No  | 3 digit unsigned ASCII decimal in reverse, [e.g. `970` means 79% humidity](https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2294876858). Units with no humidity sensor seem to always report 50%.
-| Rg                | Sg       | 1              | Compressor on/off                                      | Yes | Yes |     | No
-| Rz                | Sz       | 4              | System state/System query?                             | Yes | Yes |     | No  | Seems to reflect the state of the full system, including the outdoors unit and what other indoor units are doing. Format initially differs between units in a multizone configuration. Sending a third byte, like `Rz1` or `Rz2` seems to change the return format in a "sticky" way (`Rz` subsequently returns what `Rz*` last returned), which the remote control seems to reset. The initial format variance between indoor units likely reflects the last probed field of some internal state querying routine.
+| RG                | SG       | 1              | Fan mode                                           | Yes | Yes | Yes | No  | "A" = auto (or night on some models), "B" = night mode (on other models), "1" through "7" for fixed speeds
+| [RH](#rh-command) | SH       | 4              | Indoor temperature                                 | Yes | Yes | Yes | Yes |
+| [RI](#ri-command) | SI       | 4              | Liquid temperature                                 | Yes | Yes | Yes | Yes |
+| RK                | SK       | 3              | Fan set point                                      | Yes | Yes | Yes | No
+| [RL](#rl-command) | SL       |                | Fan speed                                          | Yes | Yes | Yes | Yes
+| RM                | SM       | 4              | Louvre angle set point                             | Yes | Yes | Yes | No
+| [RN](#rn-command) | SN       | 4              | Vertical swing angle                               | Yes | Yes | Yes | Yes
+| RW                | SW       | 2              |                                                    | Yes | Yes | Yes | No
+| [RX](#rx-command) | SX       |                | Target temperature (not set point, see details)    | Yes | Yes | Yes | Yes | 
+| [Ra](#ra-command) | Sa       | 4              | Outside temperature (0.5C granularity)             | Yes | Yes | Yes | Yes |
+| [Rb](#rb-command) | Sb       | 3              | Indoor frequency command signal                    | Yes | Yes | Yes | No  |
+| [Rd](#rd-command) | Sd       | 3              | Compressor frequency                               | Yes | Yes | Yes | Yes
+| [Re](#re-command) | Se       | 3              | Indoor humidity (1% granularity)                   | Yes | Yes | Yes | No  | 
+| Rg                | Sg       | 1              | Compressor on/off                                  | Yes | Yes | Yes | No
+| [Rz](#rz-command) | Sz       | 4              | System state/System query?                         | Yes | Yes | ?   | No  | Empty reply on my FTXF20 (v3), but was turned off
 
 ## Commands with data
 The F/U command has string 02 or 04.
@@ -460,9 +460,22 @@ Temp. the indoor unit is actually trying to match, accounts for any powerful mod
 
 ### Ra command
 Outside temperature
+Response code: Ga, payload length: 4 bytes<br>
+Payload format: signed ASCII in reverse order with one decimal place implied. Example: '123+' would stand for +32.1 C<BR>
+
+### Rb command
+Unsigned ASCII decimal. Represents how much this indoor unit currently "pulls" on the compressor. Ranges from 0-15 indicating no load through to maximum load, with a value determined by the difference between the target and indoor temperatures. The compressor uses this signal to determine its target operating frequency (documented in [service manuals][^ftxslv_service_freq]).
 
 ### Rd command
 Compressor speed (RPM)
+
+### Re command
+Indoor humidity<br>
+Response code: Gy, payload length: 3 bytes<br>
+Payload format:3 digit unsigned ASCII decimal in reverse, [e.g. `970` means 79% humidity](https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2294876858). Units with no humidity sensor seem to always report 50%.
+
+### Rz command
+Seems to reflect the state of the full system, including the outdoors unit and what other indoor units are doing. Format initially differs between units in a multizone configuration. Sending a third byte, like `Rz1` or `Rz2` seems to change the return format in a "sticky" way (`Rz` subsequently returns what `Rz*` last returned), which the remote control seems to reset. The initial format variance between indoor units likely reflects the last probed field of some internal state querying routine.
 
 ## F/G Responses
 
