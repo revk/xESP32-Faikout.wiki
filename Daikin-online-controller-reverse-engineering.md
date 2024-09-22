@@ -267,8 +267,8 @@ Fan direction (swing) control is available<BR>
 * s_fdir=[integer]<BR>
 Available swing directions (bitmask). Bit 0 = vertical, bit 1 = horizontal<BR>
 These three bits are encoded in response to [FK](S21-Protocol#fk-command) command. Daikin apps present fan controls depending on these values.
-* en_rtemp_a=[boolean]
-Unknown, no usage found.
+* en_rtemp_a=[boolean]<br>
+  Unknown. Enabled for protocol v3+ if byte 0 bit 6 of [FK](S21-Protocol#k-command) is set to zero. Daikin online controller app doesn't use it. TBD: FK description is incorrect, now being re-checked.
 * en_spmode=[integer]<BR>
   Bitmask, telling which special modes are present:
   * bit 0 - Powerful
@@ -284,9 +284,9 @@ Unknown, no usage found.
 * en_onofftmr=[boolean]<BR>
   On/off timer presence ? But not confirmed.
 * atlmt_l=[float]
-  Unknown. Enabled for protocol v3+ if byte 0 bit 6 of [FK](S21-Protocol#k-command) is set to zero. Daikin online controller app doesn't use it.
+  Unknown, only present when en_rtemp_a=1. Daikin online controller app doesn't use it.
 * atlmt_h=[float]
-  Unknown. Enabled for protocol v3+ if byte 0 bit 6 of [FK](S21-Protocol#k-command) is set to zero. The value is determined by [FU02](S21-Protocol#fu02-command) byte 1, Daikin online controller app doesn't use it. 
+  Unknown, only present when en_rtemp_a=1. The value is determined by [FU02](S21-Protocol#fu02-command) byte 1, Daikin online controller app doesn't use it. 
 * hmlmt_l=[float]<BR>
   Minimum allowed temperature for Heat mode. Depends on [FU02](S21-Protocol#fu02-command) byte 3. This parameter is only present in v3 protocol; and only if `FU02` reports valid value. If missing, the "Daikin online controller" app defaults to 10.0.
 
