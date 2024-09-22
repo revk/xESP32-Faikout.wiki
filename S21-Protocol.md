@@ -166,8 +166,23 @@ The D2 command is unknown. It has a 1 character payload.
 | --- | ------------------ | -------------------- |
 | 1   | Unknown            | 0                    |
 
+### D3 command
+Set on/off timer<br>
+Payload size: 3 bytes<br>
+
+Sets on/off timer value. Payload is exactly the same as first 3 bytes, reported by [F3](#f3-command):<br>
+
+* byte 0:
+  * Bit 0 - On timer is set
+  * Bit 1 - Off timer is set
+  * Bits 4, 5 - shield bits, making up 0x30 (ASCII '0')
+* byte 1 - On timer setting
+* byte 2 - Off timer setting
+
+Timer settings range from 1 to 12 hours, and corresponding values are: 0x36, 0x3C, 0x42, 0x48, 0x4E, 0x54, 0x5A, 0x60, 0x66, 0x6C, 0x72, 0x78. In other words, time value starts from 0x30 (which would be 0), then one hour equals to an increment of 6. This gives an idea that perhaps timer granularity is 10 minutes (1/6 of hour), but it's unclear if the unit would accept them properly.
+
 ### D5 command
-The D5 command controls the louvre. It has a 4 character payload.
+The D5 command controls the louver swing. It has a 4 character payload.
 
 | Pos | Description        | Values               |
 | --- | ------------------ | -------------------- |
