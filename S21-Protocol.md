@@ -448,12 +448,12 @@ Example payload from FTXF20: {'1', '8', '1', '5', '1', '0', '7', '1', 'M', '0', 
 
 ### RH command
 Home temperature<br>
-Response code: GH, payload length: 4 bytes<br>
+Response code: SH, payload length: 4 bytes<br>
 Payload format: signed ASCII in reverse order with one decimal place implied. Example: '123+' would stand for +32.1 C<BR>
 
 ### RI command
 Inlet temperature
-Response code: GI, payload length: 4 bytes<br>
+Response code: SI, payload length: 4 bytes<br>
 Payload format: signed ASCII in reverse order with one decimal place implied. Example: '123+' would stand for +32.1 C<BR>
 
 ### RL command
@@ -461,16 +461,18 @@ Fan speed (RPM)<BR>
 
 ### RN command
 Louver angle<BR>
+Response code: SN, payload length: 4 bytes<br>
+Payload formart: signed ASCII in reverse, the same as temperature. On my ATXF20 with swing on i observed the value changing from +000 to +090 and back.
 
 ### RX command
 Target temperature<br>
-Response code: GX, payload length: 4 bytes<br>
+Response code: SX, payload length: 4 bytes<br>
 Payload format: signed ASCII in reverse order with one decimal place implied. Example: '123+' would stand for +32.1 C<BR>
 Temp. the indoor unit is actually trying to match, accounts for any powerful mode or intelligent eye modifiers or similar (heuristics are detailled in [service manuals][^ftxslv_service_man])
 
 ### Ra command
 Outside temperature
-Response code: Ga, payload length: 4 bytes<br>
+Response code: Sa, payload length: 4 bytes<br>
 Payload format: signed ASCII in reverse order with one decimal place implied. Example: '123+' would stand for +32.1 C<BR>
 
 ### Rb command
@@ -481,7 +483,7 @@ Compressor speed (RPM)
 
 ### Re command
 Indoor humidity<br>
-Response code: Gy, payload length: 3 bytes<br>
+Response code: Se, payload length: 3 bytes<br>
 Payload format:3 digit unsigned ASCII decimal in reverse, [e.g. `970` means 79% humidity](https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2294876858). Units with no humidity sensor seem to always report 50%.
 
 ### Rz command
