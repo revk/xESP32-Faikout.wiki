@@ -107,6 +107,14 @@ Response: ret=OK,type=aircon,reg=eu,dst=1,ver=1_14_88,rev=8A618141,pow=0,err=0,l
 * en_grp=[boolean]<BR>
   Enable groups ?
 
+### /common/get_datetime
+Response: ret=OK,sta=2,cur=2024/9/23 1:33:23,reg=eu,dst=1,zone=252<br>
+Get current date and time
+
+### /common/get_progsum
+Response: ret=OK,csum=148eedb<br>
+Get firmware checksum
+
 ### /common/reboot
 Response: ret=OK<br>
 Accessing this URL reboots the controller.
