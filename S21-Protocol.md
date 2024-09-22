@@ -66,7 +66,7 @@ Additionally, [F2](#f2-command), [FK](#fk-command), and [FU00](#fu00-command) co
 Command support matrix for different protocols. "BRP069B41" column indicates whether a command is used by that controller. "Optional" means that the command is not mandatory, and the A/C is allowed to respond NAK. "Rudimentary" means that the command is supported, but the response looks like a stub and most likely not used.
 | Command           | Response | Payload length | Semantics                                              | v1  | v2  | v3  | BRP069B41 | Notes
 | ----------------- | -------- | -------------- | ------------------------------------------------------ | --- | --- | --- | --------- | -----
-| A<x>              | C<x>     | 1 (i.e. `x`)   |
+| A<x>              | C<x>     | 1 (i.e. `x`)   | Ping ?                                                 | ?   | Yes | Yes | No        | Replies back with the same payload. On payloads longer than 1 byte replies something.
 | [M](#m-command)   | M        | 4              | Supposedly model code for protocol v1                  | Yes | Rudimentary | Rudimentary | <=v2  | Reports 'FFFF' (ASCII) for v2+ conditioners. BRP069B41 queries but appears to ignore it.
 | V                 | V        | 4              |                                                        |     | Yes | Yes  | No | 4 digit hex, seems constant per unit
 | [VS000M](#vs000m-command) | VS | 14           |                                                        |     | Yes | Yes  | >=v3 | Only polled once
