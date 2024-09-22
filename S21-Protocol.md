@@ -76,6 +76,7 @@ There is also a known higher version number of 3.40, found in FTXM35R "Perfera":
 | [M](#m-command)   | M        | 4              | Supposedly model code for protocol v1                  | Yes | Rudimentary | Rudimentary | <=v2  | Reports 'FFFF' (ASCII) for v2+ conditioners. BRP069B41 queries but appears to ignore it.
 | V                 | V        | 4              |                                                        |     | Yes | Yes  | No | 4 digit hex, seems constant per unit
 | [VS000M](#vs000m-command) | VS | 14           |                                                        |     | Yes | Yes  | >=v3.01 | Only polled once
+| [D3](#d3-command) | N/A      | 3              | Set on/off timer                                       |     | Yes | Yes | No
 | DJ                | N/A      | 4              | Unknown                                                |     | Yes | Yes | Yes | Payload:  31 30
 | DL                | N/A      | 4              | Unknown                                                |     |     | Yes | Yes     | Payload: '0000' ASCII
 | DY10              | N/A      | 8              | Unknown                                                |     |     | Yes | >=v3.00 | Payload: 41 38 44 33 36 36 36 46
