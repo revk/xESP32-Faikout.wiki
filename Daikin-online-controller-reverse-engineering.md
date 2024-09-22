@@ -255,8 +255,8 @@ Depends on [FK](S21-Protocol#fk-command) byte 1 bit 3. Perhaps stands for "motio
 Depends on [FK](S21-Protocol#fk-command) byte 2 bit 0. Value of 0 is reported as "jp", value of 1 is "--". Clearly relates to region (jp or EU ?), but the app ignores this particular setting; and experiments show no connection with reg= in /common/get_basic_info.
 * disp_dry=[boolean ?]<BR>
 Totally unknown.
-* dmnd=[boolean ?]<BR>
-Demand mode available ? Related S21 functionality isn't known.
+* dmnd=[boolean]<BR>
+Demand mode available. Specified by bit 0 of byte 3 in [FK](S21-Protocol#fk-command), only if protocol >= v3.
 * en_scdltmr=[integer]<BR>
 Supposedly a weekly schedule timer availability flag.<Br> The app knows two values: 1 and 2. Probably the number specifies timer API version (see [/aircon/get_scdltimer_info](Daikin-online-controller-reverse-engineering#airconget_scdltimer_info).
 Since this feature is quite complex, it's most likely implemented by controller itself, and does not map to any S21 functionality.
@@ -271,12 +271,10 @@ These three bits are encoded in response to [FK](S21-Protocol#fk-command) comman
   Unknown. Enabled for protocol v3+ if byte 0 bit 6 of [FK](S21-Protocol#k-command) is set to zero. Daikin online controller app doesn't use it.<br>
   When enabled, also enables presence of atlmt_l= and atlmt_h= parameters, (see below)
 * en_spmode=[integer]<BR>
-  Bitmask, telling which special modes are present:
+  Bitmask, telling which special modes are present. Taken from [FU00](S21-Protocol#fu00-command), requires protocol v3.20.
   * bit 0 - Powerful
   * bit 1 - Eco
   * bit 2 - Streamer
-
-  Daikin application only obeys this setting with cpv=3 and cpv_minor=20, i. e. protocol v3.20. For protocol v2 and below the value is ignored.
 
 * en_ipw_sep=[boolean]<BR>
   Something to do with password lock. Controller's feature, not related to S21.
