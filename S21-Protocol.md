@@ -77,7 +77,7 @@ There is also a known higher version number of 3.40, found in FTXM35R "Perfera":
 | V                 | V        | 4              |                                                        |     | Yes | Yes  | No | 4 digit hex, seems constant per unit
 | [VS000M](#vs000m-command) | VS | 14           |                                                        |     | Yes | Yes  | >=v3.01 | Only polled once
 | [D3](#d3-command) | N/A      | 3              | Set on/off timer                                       |     | Yes | Yes | No
-| DJ                | N/A      | 4              | Unknown                                                |     | Yes | Yes | Yes | Payload:  31 30
+| [DJ](#dj-command) | N/A      | 4              | Unknown                                                |     | Yes | Yes | Yes |
 | DL                | N/A      | 4              | Unknown                                                |     |     | Yes | Yes     | Payload: '0000' ASCII
 | DY10              | N/A      | 8              | Unknown                                                |     |     | Yes | >=v3.00 | Payload: 41 38 44 33 36 36 36 46
 | DY20              | N/A      | 4              | Unknown                                                |     |     | Yes | >=v3.00 | Payload: 
@@ -224,6 +224,14 @@ The DH command is unknown.
 | 3   | Unknown            | 0       |
 | 4   | Unknown            | 0       |
 
+### DJ command
+Purpose unknown<br>
+Payload length: 4 bytes<br>
+
+This command is send by BRP069B41 controller on startup. The payload is sometimes '2010' and sometimes '2030' ASCII. The effect is the following:
+1. Byte 2 bit 7 in [F2](#f2-command) is set to 1
+2. Byte 3 in [F3](#f3-command) is changed from 0x00 to 0x30
+
 ## Query commands
 The following commands have no payload, when sent to the conditioner. They are used to query various values, and produce a response, whose body contains values requested
 
@@ -305,12 +313,13 @@ Response format: G3, payload size: 4 bytes<br>
   * Bits 4, 5 - shield bits, making up 0x30 (ASCII '0')
 * byte 1 - On timer setting
 * byte 2 - Off timer setting
-* byte 3
- * Bit 1 -  "Powerful" mode on some models according to commit [0c5f769894365d344012b36846f0b91023840d94](https://github.com/revk/ESP32-Faikin/commit/0c5f769894365d344012b36846f0b91023840d94). Those models apparently do not support [F6](#f6-command) command, but unfortunately there's no information on which exact model that is.
+* byte 3 - Reports 0x00 after bootup, changed to 0x30 by [DJ](#dj-command). Meaning unknown.
 
 Timer settings range from 1 to 12 hours, and corresponding values are: 0x36, 0x3C, 0x42, 0x48, 0x4E, 0x54, 0x5A, 0x60, 0x66, 0x6C, 0x72, 0x78. In other words, time value starts from 0x30 (which would be 0), then one hour equals to an increment of 6. This gives an idea that perhaps timer granularity is 10 minutes (1/6 of hour), but it's unclear if the unit would accept them properly.
 
-On majority of units if the timer is disabled, the respective setting bytes are set to 0xFE. However, on ATX20K2V1B and S22ZTES-W they read as 0x30 in this case. Experiments with BRP069B41 controller on simulator show that it doesn't accept response of '0000' ASCII; it sends NAK and keeps retrying, falling into "SERIAL IF FALURE" state. It's also known that this controller actually works with ATX20K2V1B, so snooping during a boot process is required; probably there's more to it. Investigation pending.
+On majority of units if the timer is disabled, the respective setting bytes are set to 0xFE. However, on ATX20K2V1B and S22ZTES-W they read as 0x30 in this case. Experiments with BRP069B41 controller on simulator show that it doesn't accept response of 0x30 0x30 0x30 0x00; it sends NAK and keeps retrying, falling into "SERIAL IF FALURE" state. It's also known that this controller actually works with ATX20K2V1B. I tried snooping boot process on my ATX20K2V1B; that yielded no clue. The response on bootup is 0x30 0x30 0x30 0x00; and everything works just fine.
+
+According to commit [0c5f769894365d344012b36846f0b91023840d94](https://github.com/revk/ESP32-Faikin/commit/0c5f769894365d344012b36846f0b91023840d94) on some models bit 1 of byte 3 is used as "Powerful" mode flag. Those models apparently do not support [F6](#f6-command) command, but unfortunately there's no information on which exact model that is. Given the above, that could be a mistake.
 
 ### F4 command
 Response code: G4, payload length: 4 bytes
