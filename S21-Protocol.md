@@ -75,7 +75,7 @@ There is also a known higher version number of 3.40, found in FTXM35R "Perfera":
 | A<x>              | C<x>     | 1 (i.e. `x`)   | Ping ?                                                 | ?   | Yes | Yes | No        | Replies back with the same payload. On payloads longer than 1 byte replies something.
 | [M](#m-command)   | M        | 4              | Supposedly model code for protocol v1                  | Yes | Rudimentary | Rudimentary | <=v2  | Reports 'FFFF' (ASCII) for v2+ conditioners. BRP069B41 queries but appears to ignore it.
 | V                 | V        | 4              |                                                        |     | Yes | Yes  | No | 4 digit hex, seems constant per unit
-| [VS000M](#vs000m-command) | VS | 14           |                                                        |     | Yes | Yes  | >=v3.01 | Only polled once
+| [VS000M](#vs000m-command) | VS | 14           | Indoor unit firmware version                           |     | Yes | Yes  | >=v3.01 | Only polled once
 | [D3](#d3-command) | N/A      | 3              | Set on/off timer                                       |     | Yes | Yes | No
 | [DJ](#dj-command) | N/A      | 4              | Unknown                                                |     | Yes | Yes | Yes |
 | DL                | N/A      | 4              | Unknown                                                |     |     | Yes | Yes     | Payload: '0000' ASCII
@@ -483,10 +483,14 @@ One of rare, perhaps very old, commands, whose code only consists of one byte.Un
 The command is supported in v2+ protocols, but the only seen reply is 'MFFFF' (ASCII). The controller doesn't seem to do anything about the payload.<br>
 
 ### VS000M command
-Unknown, could be some code of textual nature<br>
+Indoor unit firmware version<br>
 Response code: VS, payload size: 14 bytes<BR>
-Another interesting command with non-standard response form. Daikin controller issues this command for protocol v3, but only polls it once, which hints that this is some device-specific constant. Despite this, the command is supported also by v2 units (tested on ATX20K2V1B)<BR>
-Example payload from FTXF20: {'1', '8', '1', '5', '1', '0', '7', '1', 'M', '0', '0', '0', '0', '0'}<BR>
+
+* Bytes 0 - 7 - firmware version in text format in reversed ASCII as usual. Shown as "Indoor unit software" on "Indoor unit" page by Onecta app when using new cloud-only controller. Info provided by [@nikbyte](https://github.com/revk/ESP32-Faikin/issues/342) using FTXA35C2V1B's integrated controller.
+* Bytes 8 - 13 - Always read as '00000M' again in reversed ASCII.
+
+Example payload: 0x31 0x30 0x31 0x37 0x31 0x30 0x32 0x32 0x4D 0x30 0x30 0x30 0x30 0x30 ; firmware version "22017101"<br>
+This command is only polled once. BRP069B41 controller also polls this command, but no HTTP API endpoints are known to expose this information.
 
 ### RH command
 Home temperature<br>
