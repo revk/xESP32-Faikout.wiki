@@ -91,8 +91,12 @@ The following version numbers have been found to be recognized by BRP069B41: v0,
 * Known models: ATX20K2VTB
 * Supported R commands: RA, RB, RC, RD, RE, RF, RG, RH, RI, RK, RL, RM, RN, RW, RX, Ra, Rb, Rd, Re, Rg, Rz
 * Supported miscellaneous commands: A, M, V, VS000M
-* BRP068B41 startup sequence: F2 F1 F3 F4 F5 F8 F9 F6 F7 FB FG FK FM FN FP FQ FS FT FC M DJ2010
+* BRP068B41 startup sequence: F2 F1 F3 F4 F5 F8 F9 F6 F7 FB FG FK FM FN FP FQ FS FT FC FY00 M DJ2010
 * BRP068B41 polling loop: F2 F1 F3 F4 F5 F8 F9 F6 F7 FB FG FK FM FN FP FQ FS FT [sensor]
+* BRP068B41 sensor polling sequence: TBD
+
+FY00 is used to distinguish between v2 and v3 protocols (see [F8](#f8-command) description). v2 protocol units respond with NAK<BR>
+If model code, returned by [FC](#fc-command) is '0000' (the case on ATX20KV1B), FY00 command is skipped completely.
 
 ### Protocol version 3.20
 * **"F8" result:** "G8 0200"
@@ -101,6 +105,7 @@ The following version numbers have been found to be recognized by BRP069B41: v0,
 * Known models: [FTXF\*\*D](https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2351006849), [FVXM\*\*?](https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2329743688), [FVXM\*\*A](https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2369694160)
 * BRP068B41 startup sequence: F2 F1 F3 F4 F5 F8 F9 F6 F7 FB FG FK FM FN FP FQ FS FT FC FY00 FY10 FY20 FU00 FU02 VS000M DJ5010 D70000
 * BRP068B41 polling loop: F2 F1 F3 F4 F5 F8 F9 F6 F7 FB FG FK FM FN FP FQ FS FT FU02 FU04 [sensor]<BR>
+* BRP068B41 sensor polling sequence: TBD
 
 ### Protocol version 3.40
 * **"F8" result:** "G8 0200"
