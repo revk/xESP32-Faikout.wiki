@@ -70,13 +70,21 @@ The following version numbers have been found to be recognized by BRP069B41: v0,
 > Note the [model number nomenclature](https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2313645735) that Daikin follows when adding a model to the list. The first 4 letters denote the device class, not the revision.
 
 ### Protocol version 0
-* **"F8" result:** "G8 0␀␀␀"
+* **"F8" result:** "G8 '0' 0x00 0x00 0x00
 * **"FY00" result:** NAK
-* **Reported BRP069 protocol version:** `pv=0,cpv=0`
+* **Reported BRP069 protocol version:** `pv=0,cpv=0,cpv_minor=00`
 * Known models: [FTXS\*\*L](https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2313256060), [FTXS\*\*G](https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2322853834)
 * Supported R commands: RA, RB, RC, RD, RE, RF, RG, RH, RI, RK, RL, RM, RN, RW, RX, Ra, Rb, Rd, Re, Rg, Rz
 * Supported F commands: F1, F2, F3, F4, F5, F8
 * Supported miscellaneous commands: A, M, V
+
+### Protocol version 2.0
+* **"FB" result:** G8 '0' '2' 0x00 0x00
+* **"FY00" result:** NAK
+* **Reported BRP069 protocol version:** `pv=2,cpv=2,cpv_minor=00`
+* Known models: ATX20K2VTB
+* Supported R commands: RA, RB, RC, RD, RE, RF, RG, RH, RI, RK, RL, RM, RN, RW, RX, Ra, Rb, Rd, Re, Rg, Rz
+* Supported miscellaneous commands: A, M, V, VS000M
 
 ### Protocol version 3.20
 * **"F8" result:** "G8 0200"
