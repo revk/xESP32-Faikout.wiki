@@ -151,10 +151,10 @@ ret=OK,type=1,en_demand=0,mode=0,max_pow=70,scdl_per_day=4,moc=0,tuc=0,wec=0,thc
   * Medium - 50
   * High - 60
 
-  Note that the controller does not read the demand setting back from the controller ([F7](S21-protocol#f7-command) command byte 0), instead it remembers values, set by the app via [/aircon/set_demand_control](#aircon-set-demand-control) internally and writes to the controller (using [D7](S21-protocol#f7-command) command) only when settings are changed by the app. The value being written to the conditioner is inverted (i. e. 100 - max_pow), in other words while max_pow represent consumption limit, the A/C value represent "saving percentage" with 0 being "no saving" (i. e. demand mode off) and 100 being theoretical maximum (save 100%).
+  Note that the controller does not read the demand setting back from the controller ([F7](S21-protocol#f7-command) command byte 0), instead it remembers values, set by the app via [/aircon/set_demand_control](#airconset_demand_control) internally and writes to the controller (using [D7](S21-protocol#f7-command) command) only when settings are changed by the app. The value being written to the conditioner is inverted (i. e. 100 - max_pow), in other words while max_pow represent consumption limit, the A/C value represent "saving percentage" with 0 being "no saving" (i. e. demand mode off) and 100 being theoretical maximum (save 100%).
 
 * scdl_per_day=[integer]<BR>
- Has to do with schedule timer. Perhaps duplicates [/aircon/get_scdltimer_info](Daikin-online-controller-reverse-engineering#aircon_get_scdl_timer_info). If not present, the app defaults it to 4.
+ Has to do with schedule timer. Perhaps duplicates [/aircon/get_scdltimer_info](#aircon_get_scdl_timer_info). If not present, the app defaults it to 4.
 
 ### /aircon/get_price
 Response:
