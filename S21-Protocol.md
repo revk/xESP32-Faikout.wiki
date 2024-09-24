@@ -69,6 +69,12 @@ The following version numbers have been found to be recognized by BRP069B41: v0,
 > [!NOTE]
 > Note the [model number nomenclature](https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2313645735) that Daikin follows when adding a model to the list. The first 4 letters denote the device class, not the revision.
 
+> [!NOTE]
+> Below commands, queried by BRP069B41 controller are listed in their order. This gives a good overview of which commands are actually known by the controller and officially used by Daikin. `[sensor]` denotes one `R` family command out of sensor query sequence (TBD). I. e. the controller asks one particular each poll iteration. On next iteration next sensor will be queried.
+
+> [!NOTE]
+> DJ and D7 commands aren't understood. DJ payload varies (saw also DJ2010 and DJ2030). It's unclear what it depends on. Maybe daytime after all ?
+
 ### Protocol version 0
 * **"F8" result:** "G8 '0' 0x00 0x00 0x00
 * **"FY00" result:** NAK
@@ -85,16 +91,20 @@ The following version numbers have been found to be recognized by BRP069B41: v0,
 * Known models: ATX20K2VTB
 * Supported R commands: RA, RB, RC, RD, RE, RF, RG, RH, RI, RK, RL, RM, RN, RW, RX, Ra, Rb, Rd, Re, Rg, Rz
 * Supported miscellaneous commands: A, M, V, VS000M
+* BRP068B41 startup sequence: F2 F1 F3 F4 F5 F8 F9 F6 F7 FB FG FK FM FN FP FQ FS FT FC M DJ2010
+* BRP068B41 polling loop: F2 F1 F3 F4 F5 F8 F9 F6 F7 FB FG FK FM FN FP FQ FS FT [sensor]
 
 ### Protocol version 3.20
 * **"F8" result:** "G8 0200"
 * **"FY00" result:** "GY00 0230"
 * **Reported BRP069 protocol version:** `pv=3.20,cpv=3,cpv_minor=20`
 * Known models: [FTXF\*\*D](https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2351006849), [FVXM\*\*?](https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2329743688), [FVXM\*\*A](https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2369694160)
+* BRP068B41 startup sequence: F2 F1 F3 F4 F5 F8 F9 F6 F7 FB FG FK FM FN FP FQ FS FT FC FY00 FY10 FY20 FU00 FU02 VS000M DJ5010 D70000
+* BRP068B41 polling loop: F2 F1 F3 F4 F5 F8 F9 F6 F7 FB FG FK FM FN FP FQ FS FT FU02 FU04 [sensor]<BR>
 
 ### Protocol version 3.40
 * **"F8" result:** "G8 0200"
-* **"FY00" result:** ???
+* **"FY00" result:** "GB00 0430
 * **Reported BRP069 protocol version:** `pv=3.40,cpv=3,cpv_minor=20`
 * Known models: [FTXM\*\*R](https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2369694160)
 
@@ -110,8 +120,9 @@ BRP069B41 controller does not recognize this version and considers it to be 3.20
 | V                 | V        | 4              |                                                        |     | Yes | Yes  | No | 4 digit hex, seems constant per unit
 | [VS000M](#vs000m-command) | VS | 14           | Indoor unit firmware version                           |     | Yes | Yes  | >=v3.01 | Only polled once
 | [D3](#d3-command) | N/A      | 3              | Set on/off timer                                       |     | Yes | Yes | No
+| D7                | N/A      | 4              | Unknown                                                |     | Yes | Yes | Yes | Payload: '0000' ASCII
 | [DJ](#dj-command) | N/A      | 4              | Unknown                                                |     | Yes | Yes | Yes |
-| DL                | N/A      | 4              | Unknown                                                |     |     | Yes | Yes     | Payload: '0000' ASCII
+| DL                | N/A      | 4              | Unknown                                                |     |     | Yes | Yes | Payload: '0000' ASCII
 | DY10              | N/A      | 8              | Unknown                                                |     |     | Yes | >=v3.00 | Payload: 41 38 44 33 36 36 36 46
 | DY20              | N/A      | 4              | Unknown                                                |     |     | Yes | >=v3.00 | Payload: 
 | F1                | G1       | 4              | Power, mode, setpoint, fan speed setting               | Yes | Yes | Yes | Yes |
