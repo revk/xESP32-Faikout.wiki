@@ -83,6 +83,9 @@ The following version numbers have been found to be recognized by BRP069B41: v0,
 * Supported R commands: RA, RB, RC, RD, RE, RF, RG, RH, RI, RK, RL, RM, RN, RW, RX, Ra, Rb, Rd, Re, Rg, Rz
 * Supported F commands: F1, F2, F3, F4, F5, F8
 * Supported miscellaneous commands: A, M, V
+* BRP068B41 startup sequence: TBD
+* BRP068B41 polling loop: TBD
+* BRP068B41 sensor polling sequence: TBD
 
 ### Protocol version 2.0
 * **"F8" result:** G8 '0' '2' 0x00 0x00
@@ -97,6 +100,24 @@ The following version numbers have been found to be recognized by BRP069B41: v0,
 
 FY00 is used to distinguish between v2 and v3 protocols (see [F8](#f8-command) description). v2 protocol units respond with NAK<BR>
 If model code, returned by [FC](#fc-command) is '0000' (the case on ATX20KV1B), FY00 command is skipped completely.
+
+## Protocol version 3.00
+* **"F8" result:** "G8" '0' '2' 0x00 0x00
+* **"FY00" result:** "GY00 0030"
+* **Reported BRP069 protocol version:** `pv=3.00,cpv=3,cpv_minor=00`
+* Known models: [S22ZTES-W](https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2365485114)
+* BRP068B41 startup sequence: TBD
+* BRP068B41 polling loop: TBD
+* BRP068B41 sensor polling sequence: TBD
+
+## Protocol version 3.10
+* **"F8" result:** "G8 0200"
+* **"FY00" result:** "GY00 0030"
+* **Reported BRP069 protocol version:** `pv=3.00,cpv=3,cpv_minor=00`
+* Known models: None; found by probing on BRP069
+* BRP068B41 startup sequence: TBD
+* BRP068B41 polling loop: TBD
+* BRP068B41 sensor polling sequence: TBD
 
 ### Protocol version 3.20
 * **"F8" result:** "G8 0200"
@@ -125,7 +146,7 @@ BRP069B41 controller does not recognize this version and considers it to be 3.20
 | V                 | V        | 4              |                                                        |     | Yes | Yes  | No | 4 digit hex, seems constant per unit
 | [VS000M](#vs000m-command) | VS | 14           | Indoor unit firmware version                           |     | Yes | Yes  | >=v3.01 | Only polled once
 | [D3](#d3-command) | N/A      | 3              | Set on/off timer                                       |     | Yes | Yes | No
-| D7                | N/A      | 4              | Unknown                                                |     | Yes | Yes | Yes | Payload: '0000' ASCII
+| D7                | N/A      | 4              | Unknown                                                |     | Yes | Yes | >= v3 | Payload: '0000' ASCII
 | [DJ](#dj-command) | N/A      | 4              | Unknown                                                |     | Yes | Yes | Yes |
 | DL                | N/A      | 4              | Unknown                                                |     |     | Yes | Yes | Payload: '0000' ASCII
 | DY10              | N/A      | 8              | Unknown                                                |     |     | Yes | >=v3.00 | Payload: 41 38 44 33 36 36 36 46
@@ -164,7 +185,7 @@ BRP069B41 controller does not recognize this version and considers it to be 3.20
 | FX50                  | GX50 | 2              | Unknown                                            | No  | No  | Optional | Yes
 | FX60                  | GX60 | 4              | Unknown                                            | No  | No  | Optional | Yes
 | FX70                  | GX70 | 4              | Unknown                                            | No  | No  | Optional | Yes
-| FX80                  | GX80 |                | Unknown                                            | No  | No  | Optional | Yes
+| FX80                  | GX80 | 4              | Unknown                                            | No  | No  | Optional | Yes
 | FX90                  | GX90 | 4              | Unknown                                            | No  | No  | Optional | Yes
 | FXA0                  | GXA0 | 4              | Unknown                                            | No  | No  | Optional | Yes
 | FXB0                  | GXB0 | 2              | Unknown                                            | No  | No  | Optional | Yes
@@ -194,13 +215,12 @@ BRP069B41 controller does not recognize this version and considers it to be 3.20
 | Rg                | Sg       | 1              | Compressor on/off                                  | Yes | Yes | Yes | No
 | [Rz](#rz-command) | Sz       | 4              | System state/System query?                         | Yes | Yes | ?   | No  | Empty reply on my FTXF20 (v3), but was turned off
 
-## Commands with data
-The F/U command has string 02 or 04.
-The F/X command seems to regularly have a string progressing 00, 10, … C0, and repeating. Each provides a different response string.
-The D commands appear to be to change settings, and also appear not to get a response, i.e. no E message. However, whilst testing the app is reporting errors.
+## Set commands
+Commands, starting with D, change control values of the conditioner. They are sent together with the payload; the reply is simple ACK or NAK (if not supported).
 
 ### D1 command
-The D1 command sets the power, mode, temp, and fan rates. It has a 4 character payload.
+Set the power, mode, temp, and fan rates.<br>
+Payload length: 4 characters
 
 | Pos | Description        | Values               |
 | --- | ------------------ | -------------------- |
