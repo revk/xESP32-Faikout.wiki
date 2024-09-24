@@ -85,7 +85,7 @@ The following version numbers have been found to be recognized by BRP069B41: v0,
 * Supported miscellaneous commands: A, M, V
 
 ### Protocol version 2.0
-* **"FB" result:** G8 '0' '2' 0x00 0x00
+* **"F8" result:** G8 '0' '2' 0x00 0x00
 * **"FY00" result:** NAK
 * **Reported BRP069 protocol version:** `pv=2,cpv=2,cpv_minor=00`
 * Known models: ATX20K2VTB
@@ -109,7 +109,7 @@ If model code, returned by [FC](#fc-command) is '0000' (the case on ATX20KV1B), 
 
 ### Protocol version 3.40
 * **"F8" result:** "G8 0200"
-* **"FY00" result:** "GB00 0430
+* **"FY00" result:** "GY00 0430
 * **Reported BRP069 protocol version:** `pv=3.40,cpv=3,cpv_minor=20`
 * Known models: [FTXM\*\*R](https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2369694160)
 
