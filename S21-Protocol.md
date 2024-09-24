@@ -55,11 +55,11 @@ Most commands have no request payload, apart from F/U which is seen with strings
 TBD: Update for different protocol versions
 
 ## Protocol versions
-There appear to be different versions of the S21 protocol supported by different units. version 3 is a major upgrade with more commands and longer codes. Protocol v0 does exist; but we're currently assuming it to be identical to v1. More info needs to be added if wrong.
-
-Version 3 and beyond is indicated by [FY00](#commands-fy00) command. The response code is `GY00`, returned version may affect the meaning and/or presence of various other commands.
+There appear to be different versions of the S21 protocol supported by different units. The protocol version appears to determine which commands a unit is known to respond to, and official controllers will alter their behavior based version probing. Supported R commands doesn't seem to vary across versions.
 
 For version 2 and below `FY00` command isn't supported and causes a `NAK` response. In this case protocol version is indicated by older [F8](#command-f8) and corresponding `D8` response. Note that for protocol v3 and above this command still indicates version 2, probably for backwards compatibility with some old software.
+
+Version 3 and beyond is indicated by [FY00](#commands-fy00) command. The response code is `GY00`, returned version may affect the meaning and/or presence of various other commands.
 
 Additionally, [F2](#f2-command), [FK](#fk-command), and [FU00](#fu00-command) commands, if supported. are used to query for optional features supported by the unit. 
 
@@ -67,6 +67,28 @@ BRP069B41 also has own protocol version; reported in [/aircon/get_model_info](Da
 The following version numbers have been found to be recognized by BRP069B41: v0, v1, v2, v3.00, v3.01, v3.20.
 
 There is also a known higher version number of 3.40, found in FTXM35R "Perfera": https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2365567933. BRP069B41 controller does not recognize it and falls back to 3.20; it looks like newer versions are only supported in new cloud-only controllers.
+
+### Protocol version 0
+* **"F8" result:** "G80␀␀␀"
+* **"FY00" result:** NAK
+* **Reported BRP069 protocol version:** `pv=1`
+* Known models: [FTXS\*\*L](https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2313256060), [FTXS\*\*G](https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2322853834)
+* Supported R commands: RA, RB, RC, RD, RE, RF, RG, RH, RI, RK, RL, RM, RN, RW, RX, Ra, Rb, Rd, Re, Rg, Rz
+* Supported F commands: F1, F2, F3, F4, F5, F8
+* Supported miscellaneous commands: A, M, V
+
+### Protocol version 3.20
+* **"F8" result:** "G80200"
+* **"FY00" result:** "GY00 0230"
+* **Reported BRP069 protocol version:** `pv=3.20,cpv=3,cpv_minor=20`
+* Known models: [FTXF\*\*D](https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2351006849), [FVXM\*\*?](https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2329743688)
+
+### Protocol version 3.40
+* **"F8" result:** "G80200"
+* **"FY00" result:** ???
+* **Reported BRP069 protocol version:** `pv=3.40,cpv=3,cpv_minor=20`
+* Known models: [FVXM\*\*A](https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2369694160)
+
 
 ## Commands support matrix for different protocols.
 "BRP069B41" column indicates whether a command is used by that controller. "Optional" means that the command is not mandatory, and the A/C is allowed to respond NAK. "Rudimentary" means that the command is supported, but the response looks like a stub and most likely not used.
