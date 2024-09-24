@@ -139,7 +139,7 @@ BRP069B41 controller does not recognize this version and considers it to be 3.20
 | F7                | G7       | 4              | Demand mode, econo mode                                | No  | Yes | Yes | Yes
 | [F8](#f8-command) | G8       | 4              | Protocol version (up to v2)                            | Yes | Yes | Rudimentary | Yes
 | F9                | G9       | 4              | Coarse indoor, outdoor temperature (℃), humidity (%)  | No  | Yes | Yes | Yes | Format: bytes 0, 1 are 0x80 + value/2. Byte 2 is '0' + value. Meaning: Byte 0: indoor temperature in C (granularity of 1C, rounded down), byte 1: outdoor temperature in C (granularity of 1C, rounded down), byte 2: indoor humidity in units of 1% (granularity of 5%, rounded down). e.g. `0xac:aa:4e:30` 22C inside, 21C outside, 30% humidity | [1](https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2294876858)
-| FA                | GA       | 4              |                                                        | No  | Yes |     | 
+| FA                | GA       | 4              |                                                        | No  | Yes | Yes | No
 | FB                | GB       | 4              |                                                        | No  | Yes | Yes | Yes
 | [FC](#fc-command) | GC       | 4              | Model code                                             | No  | Yes | Yes | Yes | Only polled once. First byte appears to indicate unit size/capacity
 | FG                | GG       | 4              | IR remote counter                                      | No  | Yes | Yes | Yes | increments on each IR command
@@ -156,19 +156,19 @@ BRP069B41 controller does not recognize this version and considers it to be 3.20
 | [FU02](#fu02-command) | GU02 | 32             | Allowed temperature ranges                         | No  | No  | Yes     | >= v3.01
 | [FU04](#fu04-command) | GU04 | 32             | Unknown                                            | No  | No  | >=v3.20 | >= v3.20 |
 | FV                    | GV   |                | Unknown                                            | No ? | No ? | >= v3.01 ? | No  | Found by brute-forcing; tested on FTXF20D5V1B (v3.20), S22ZTES-W (v3.00) and ATX20K2V1B (v2)
-| FX00                  | GX00 |                | Unknown                                            | No  | No  | Yes    | Yes
-| FX10                  | GX10 |                | Unknown                                            | No  | No  | Yes    | Yes
-| FX20                  | GX20 |                | Unknown                                            | No  | No  | Yes    | Yes
-| FX30                  | GX30 |                | Unknown                                            | No  | No  | Yes    | Yes
-| FX40                  | GX40 |                | Unknown                                            | No  | No  | Yes    | Yes
-| FX50                  | GX50 |                | Unknown                                            | No  | No  | Yes    | Yes
-| FX60                  | GX60 |                | Unknown                                            | No  | No  | Yes    | Yes
-| FX70                  | GX70 |                | Unknown                                            | No  | No  | Yes    | Yes
-| FX80                  | GX80 |                | Unknown                                            | No  | No  | Yes    | Yes
-| FX90                  | GX90 |                | Unknown                                            | No  | No  | Yes    | Yes
-| FXA0                  | GXA0 |                | Unknown                                            | No  | No  | Yes    | Yes
-| FXB0                  | GXB0 |                | Unknown                                            | No  | No  | Yes    | Yes
-| FXC0                  | GXC0 |                | Unknown                                            | No  | No  | Yes | Yes
+| FX00                  | GX00 | 2              | Unknown                                            | No  | No  | Optional | Yes
+| FX10                  | GX10 | 2              | Unknown                                            | No  | No  | Optional | Yes
+| FX20                  | GX20 | 4              | Unknown                                            | No  | No  | Optional | Yes
+| FX30                  | GX30 | 2              | Unknown                                            | No  | No  | Optional | Yes
+| FX40                  | GX40 | 2              | Unknown                                            | No  | No  | Optional | Yes
+| FX50                  | GX50 | 2              | Unknown                                            | No  | No  | Optional | Yes
+| FX60                  | GX60 | 4              | Unknown                                            | No  | No  | Optional | Yes
+| FX70                  | GX70 | 4              | Unknown                                            | No  | No  | Optional | Yes
+| FX80                  | GX80 |                | Unknown                                            | No  | No  | Optional | Yes
+| FX90                  | GX90 | 4              | Unknown                                            | No  | No  | Optional | Yes
+| FXA0                  | GXA0 | 4              | Unknown                                            | No  | No  | Optional | Yes
+| FXB0                  | GXB0 | 2              | Unknown                                            | No  | No  | Optional | Yes
+| FXC0                  | GXC0 | 2              | Unknown                                            | No  | No  | Optional | Yes
 | [FY00](#fy00-command) | GY00 | 4              | Protocol version (v3+)                             | No  | No  | Yes | Yes | Only polled once
 | [FY10](#fy10-command) | GY10 | 8              | Unknown                                            | No  | No  | Yes | Yes | Only polled once
 | [FY20](#fy20-command) | GY20 | 4              | Unknown                                            | No  | No  | Yes | Yes | Only polled once
