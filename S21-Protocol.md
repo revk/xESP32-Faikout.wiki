@@ -145,6 +145,7 @@ BRP069B41 controller does not recognize this version and considers it to be 3.20
 | D7                | N/A      | 4              | Unknown                                                |     | Yes | Yes | >= v3 | Payload: '0000' ASCII
 | [DJ](#dj-command) | N/A      | 4              | Unknown                                                |     | Yes | Yes | Yes |
 | DL                | N/A      | 4              | Unknown                                                |     |     | Yes | Yes | Payload: '0000' ASCII
+| [DR](#dr-command) | N/A      | 4              | Set louver angle                                       | ?   | Yes | Yes | No
 | DY10              | N/A      | 8              | Unknown                                                |     |     | Yes | >=v3.00 | Payload: 41 38 44 33 36 36 36 46
 | DY20              | N/A      | 4              | Unknown                                                |     |     | Yes | >=v3.00 | Payload: 
 | F1                | G1       | 4              | Power, mode, setpoint, fan speed setting               | Yes | Yes | Yes | Yes |
@@ -357,6 +358,14 @@ This command is send by BRP069B41 controller on startup. The payload is sometime
 
 ## Query commands
 The following commands have no payload, when sent to the conditioner. They are used to query various values, and produce a response, whose body contains values requested
+
+### DR command
+Set louver angle
+Payload length: 4 bytes<br>
+
+* byte 0
+  ASCII character. Louver position to set. Values are the same as per [FR](#fr-command) byte 0. Writing '?' turns on vertical swing (at least on my ATX20K2V1B, equivalent to sending [D5](#d5-command) with respective value); and writing '0' stops the swing (it it was on), leaving the louver where it was (equivalent to disabling swing via `D5`).
+* byte 1 - 3 - have only seen '0's, look like reserved.
 
 ### F2 command
 Query optional features<BR>
