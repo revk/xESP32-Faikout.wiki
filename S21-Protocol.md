@@ -215,6 +215,64 @@ BRP069B41 controller does not recognize this version and considers it to be 3.20
 | Rg                | Sg       | 1              | Compressor on/off                                  | Yes | Yes | Yes | No
 | [Rz](#rz-command) | Sz       | 4              | System state/System query?                         | Yes | Yes | ?   | No  | Empty reply on my FTXF20 (v3), but was turned off
 
+## Data formats
+
+All multi-byte values are transmitted in little-endian rather than in wire order. That means a command with a result of "GM 1D00" is to be interpreted as having returned "00D1".
+
+A number of data formats are used more than once.
+
+### Plain decimal number
+**Example value:** Wire "300", Rectified "003", Interpreted `3`
+
+Just a regular ASCII number string. Used for things like fan speed and humidity sensors. There's never any actual decimal separator, but one may be implied. 
+
+### Signed decimal number
+**Example value:** Wire "720+", Rectified "+027", interpreted `+27`
+
+ASCII number string with the sign always present. Used for things like temperature sensors and fin angle.  
+
+### Hexadecimal number
+**Example value:** Wire "B233", Rectified "332B", Interpreted `13099`
+
+Hexadecimal number as an ASCII string, more compact than the decimal one. Used for things like lifetime power consumption.
+
+### Operating mode
+ASCII character representing what an indoor or outdoor unit is doing or should be doing.
+
+|Value|Mode|
+|-----|----|
+|"0"  |Idle/Off?|
+|"1"  |Auto |
+|"2"  |Dry  |
+|"3"  |Cool |
+|"4"  |Heat |
+|"6"  |Fan  |
+
+### Fan speed setting
+ASCII character representing one of the fan speed modes that the remote control can set.
+
+|Value|Mode|
+|-----|----|
+|"3"  |Low|
+|"4"  |Mid-low |
+|"5"  |Medium|
+|"6"  |Mid-high |
+|"7"  |High |
+|"A"  |Auto  |
+|"B"  |Night/Quiet  |
+
+### Compact temperature setting
+ASCII character representing a setpoint temperature that a remote can send to the unit.
+
+|Value|Meaning|
+|-----|----|
+|"@" | 18.0C |
+|"A" | 18.5C |
+|…   |       |
+|"W" | 29.5C |
+|"X" | 30.0C |
+|0x80| N/A (for dry mode) |
+
 ## Set commands
 Commands, starting with D, change control values of the conditioner. They are sent together with the payload; the reply is simple ACK or NAK (if not supported).
 
