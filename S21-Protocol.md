@@ -60,7 +60,7 @@ Version 3 and beyond is indicated by [FY00](#commands-fy00) command. The respons
 Additionally, [F2](#f2-command), [FK](#fk-command), and [FU00](#fu00-command) commands, if supported. are used to query for optional features supported by the unit. 
 
 BRP069B41 also has own protocol version; reported in [/aircon/get_model_info](Daikin-online-controller-reverse-engineering#airconget_model_info) as cpv= and cpv_minor= parameters. The controller tries to match own version against reported by the conditioner; and uses lowest common demoninator. For example, with version set to 3.10 in the simulator: pv=3.10,cpv=3,cpv_minor=01 . This means it treats the simulated A/C as conforming to version 3.01, which it knows, despite a higher number has been reported. Based on this we can understand which versions can be seen in the wild.
-The following version numbers have been found to be recognized by BRP069B41: v0, v1, v2, v3.00, v3.01, v3.20.
+The following version numbers have been found to be recognized by BRP069B41: v0, v2, v3.00, v3.01, v3.20.
 
 > [!NOTE]
 > Note the [model number nomenclature](https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2313645735) that Daikin follows when adding a model to the list. The first 4 letters denote the device class, not the revision.
@@ -82,8 +82,6 @@ The following version numbers have been found to be recognized by BRP069B41: v0,
 * BRP069B41 startup sequence: F2 F1 F3 F4 F5 F8 RH Ra M
 * BRP069B41 polling loop: F2 F1 F3 F4 F5 F8 [sensor]
 * BRP069B41 sensor polling sequence: TBD
-
-Protocol version 1 behaves identically to protocol v0
 
 ### Protocol version 2.0
 * **"F8" result:** G8 '0' '2' 0x00 0x00
