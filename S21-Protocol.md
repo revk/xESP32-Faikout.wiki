@@ -111,8 +111,8 @@ If model code, returned by [FC](#fc-command) is '0000' (the case on ATX20KV1B), 
 * **"FY00" result:** "GY00 0030"
 * **Reported BRP069 protocol version:** `pv=3.00,cpv=3,cpv_minor=00`
 * Known models: None; found by probing on BRP069
-* BRP069B41 startup sequence: TBD
-* BRP069B41 polling loop: TBD
+* BRP069B41 startup sequence: F2 F1 F3 F4 F5 F8 F9 F6 F7 FB FG FK FM FN FP FQ FS FT FC FY00 FY10 FY20 M VS000M DJ4030
+* BRP069B41 polling loop: F2 F1 F3 F4 F5 F8 F9 F6 F7 FB FG FK FM FN FP FQ FS FT [sensor]
 * BRP069B41 sensor polling sequence: TBD
 
 ### Protocol version 3.20
