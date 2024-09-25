@@ -79,9 +79,11 @@ The following version numbers have been found to be recognized by BRP069B41: v0,
 * Supported R commands: RA, RB, RC, RD, RE, RF, RG, RH, RI, RK, RL, RM, RN, RW, RX, Ra, Rb, Rd, Re, Rg, Rz
 * Supported F commands: F1, F2, F3, F4, F5, F8
 * Supported miscellaneous commands: A, M, V
-* BRP068B41 startup sequence: TBD
-* BRP068B41 polling loop: TBD
-* BRP068B41 sensor polling sequence: TBD
+* BRP069B41 startup sequence: F2 F1 F3 F4 F5 F8 RH Ra M
+* BRP069B41 polling loop: F2 F1 F3 F4 F5 F8 [sensor]
+* BRP069B41 sensor polling sequence: TBD
+
+Protocol version 1 behaves identically to protocol v0
 
 ### Protocol version 2.0
 * **"F8" result:** G8 '0' '2' 0x00 0x00
