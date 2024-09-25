@@ -163,7 +163,7 @@ BRP069B41 controller does not recognize this version and considers it to be 3.20
 | [FK](#fk-command) | GK       | 4              | Optional features (v2+)                                | No  | Yes | Yes | Yes
 | FL                | GL       | 4              |                                                        | No  | Yes |     |
 | FM                | GM       | 4              | Power consumption                                      | No  | Yes | Yes | Yes | 4 digit ASCII encoded hex number in reverse- indicates total Wh/10
-| FN                    | GN   | 4              |                                                    | No  | Yes | Yes | Yes
+| [FN](#fn-command)     | GN   | 4              | ITELC. Some Daikin internal code.                  | No  | Yes | Yes | Yes
 | FP                    | GP   | 4              |                                                    | No  | Yes | Yes | Yes
 | FQ                    | GQ   | 4              |                                                    | No  | Yes | Yes | Yes
 | [FR](#fr-command)     | GR   | 4              | Louver position setting                            | No  | Yes | Yes | Yes
@@ -532,6 +532,11 @@ Response code: GK, payload length: 4 bytes
 * byte3
   * bit 0 - Demand mode if available. Daikin controller ignores this bit in protocol <= 2
 
+### FN command
+ITELC, whatever that means<br>
+Response code: GN, payload length: 4 bytes<br>
+4 bytes of the payload are displayed by BRP069B41 in reversed order as itelc= parameter in [/aircon/get_monitordata](Daikin-online-controller-reverse-engineering#airconget_monitordata). The exact meaning of this isn't known; "ITELC" isn't mentioned anywhere on the web and in service manuals. Some internal code.
+
 ### FR command
 Louver angle setting<br>
 Response code: GR, payload length: 4 bytes
@@ -552,7 +557,7 @@ Response code: GU00, payload length: 32 bytes<br>
 * byte 5 - "Streamer" mode availability flag. 0x33 - enabled, 0x30 - disabled
 * the rest - unknown, could be reserved.
 
-Bytes 0, 1 and 5 effectively make up a bitmask, which is reported by Daikin controller as en_spmode= value in [/aircon/get_model_info](../Daikin-online-controller-reverse-engineering#airconget_model_info).
+Bytes 0, 1 and 5 effectively make up a bitmask, which is reported by Daikin controller as en_spmode= value in [/aircon/get_model_info](Daikin-online-controller-reverse-engineering#airconget_model_info).
 
 Apparently 0x30 and 0x33 are the only legitimate byte values for this command. Experiments show that 0x31 and 0x32 are treated no differently from 0x30; and value of 0x34 causes the controller to report "SERIAL IF FAILURE" error with code 252. I didn't try any other values because it's very time-consuming process. Since the command is only polled once; after every change the controller has to be rebooted.
 
