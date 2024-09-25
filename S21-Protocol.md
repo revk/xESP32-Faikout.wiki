@@ -102,27 +102,27 @@ If model code, returned by [FC](#fc-command) is '0000' (the case on ATX20KV1B), 
 * **"FY00" result:** "GY00 0030"
 * **Reported BRP069 protocol version:** `pv=3.00,cpv=3,cpv_minor=00`
 * Known models: [S22ZTES-W](https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2365485114)
-* BRP068B41 startup sequence: TBD
-* BRP068B41 polling loop: TBD
-* BRP068B41 sensor polling sequence: TBD
+* BRP069B41 startup sequence: F2 F1 F3 F4 F5 F8 F9 F6 F7 FB FG FK FM FN FP FQ FS FT FC FY00 FY10 FY20 M DJ2030 DJ2010
+* BRP069B41 polling loop: F2 F1 F3 F4 F5 F8 F9 F6 F7 FB FG FK FM FN FP FQ FS FT [sensor]
+* BRP069B41 sensor polling sequence: TBD
 
 ### Protocol version 3.10
 * **"F8" result:** "G8 0200"
 * **"FY00" result:** "GY00 0030"
 * **Reported BRP069 protocol version:** `pv=3.00,cpv=3,cpv_minor=00`
 * Known models: None; found by probing on BRP069
-* BRP068B41 startup sequence: TBD
-* BRP068B41 polling loop: TBD
-* BRP068B41 sensor polling sequence: TBD
+* BRP069B41 startup sequence: TBD
+* BRP069B41 polling loop: TBD
+* BRP069B41 sensor polling sequence: TBD
 
 ### Protocol version 3.20
 * **"F8" result:** "G8 0200"
 * **"FY00" result:** "GY00 0230"
 * **Reported BRP069 protocol version:** `pv=3.20,cpv=3,cpv_minor=20`
 * Known models: [FTXF\*\*D](https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2351006849), [FVXM\*\*?](https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2329743688), [FVXM\*\*A](https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2369694160)
-* BRP068B41 startup sequence: F2 F1 F3 F4 F5 F8 F9 F6 F7 FB FG FK FM FN FP FQ FS FT FC FY00 FY10 FY20 FU00 FU02 VS000M DJ5010 D70000
-* BRP068B41 polling loop: F2 F1 F3 F4 F5 F8 F9 F6 F7 FB FG FK FM FN FP FQ FS FT FU02 FU04 [sensor]<BR>
-* BRP068B41 sensor polling sequence: TBD
+* BRP069B41 startup sequence: F2 F1 F3 F4 F5 F8 F9 F6 F7 FB FG FK FM FN FP FQ FS FT FC FY00 FY10 FY20 FU00 FU02 VS000M DJ5010 D70000
+* BRP069B41 polling loop: F2 F1 F3 F4 F5 F8 F9 F6 F7 FB FG FK FM FN FP FQ FS FT FU02 FU04 [sensor]<BR>
+* BRP069B41 sensor polling sequence: TBD
 
 ### Protocol version 3.40
 * **"F8" result:** "G8 0200"
