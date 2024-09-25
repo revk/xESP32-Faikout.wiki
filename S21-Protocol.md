@@ -1,4 +1,6 @@
-The S21 protocol was reverse engineered by inspecting the flows going between indoor air conditioning units and the standard wifi controllers. This appears to be a protocol referred to as S21, as it is the S21 connector to which the device connects. This is an older protocol, but one which there is some documentation on the Internet.
+The "S21 protocol" is the name given to the serial protocol used by Daikin indoor units over what the service manual calls the "HA connector" (which corresponds to [header S21](https://github.com/revk/ESP32-Faikin/wiki/Wiring) on most boards), used to connect wired thermostats and Wi-Fi controllers to residential mini-split installations. It was reverse engineered by inspecting the flows going between indoor air conditioning units and the standard wifi controllers, as well as by [sending arbitrary queries](https://github.com/revk/ESP32-Faikin/blob/main/Manuals/Advanced.md) to see how the unit reacts or how the results change over time. This is an older protocol, but one which there is some documentation on the Internet.
+
+Commercial and multi-split units, like the Daikin VRV, SkyAir or Altherma lines, will usually use the [P1P2 protocol](https://github.com/Arnold-n/P1P2MQTT/blob/main/doc/PhysicalFormat/README.md) instead, while ducted HVAC units (called "Unitary" by Daikin One) likely have their own different protocol.
 
 ## Data Packets
 The data is a simple 8-bit serial at 2400 baud, even parity, two stop bits.
