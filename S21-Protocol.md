@@ -39,22 +39,16 @@ The packet format uses ASCII a lot, and each packet starts with STX (`0x02`), en
 
 Since certain bytes have special meaning, they cannot be present in data payload. These bytes include: `02`(STX), `03`(ETX), `06`(ACK), `0A`, `15`(NAK). In order to prevent these values from appearing in data stream, Daikin adds some bits, which we call "shield bits" below. Most often these constitute a value of 0x30, which is ASCII for '0'. Therefore in many cases (but not all) data bytes can also be interpreted as valid ASCII.
 
-## Unknown
-Lots of commands and responses are not 100% known.
-
 ## Commands
+
+> [!WARNING]
+> This page documents current knowledge of how the protocol works, but a lot of what these commands do and mean is still unknown.
 
 Majority of command codes consist of two characters. However this rule has exceptions:
 * FUxx, FYxx - v3 protocol commands with extended 4-character codes
 * M - 1-character code, probably obsolete, but Daikin controllers still query it .
 
-The basic polling loop (v3) seems to consist of F/G commands: 2, 1, 3, 4, 5, 8, 9, 6, 7, B, G, K, M, N, P, Q, S, T, U00, U02, X, and less frequently R/S commands: H, N, I, a, X, d, L
-
-Additional commands seen: H, X
-
 Most commands have no request payload, apart from F/U which is seen with strings `02` and `04`.
-
-TBD: Update for different protocol versions
 
 ## Protocol versions
 There appear to be different versions of the S21 protocol supported by different units. The protocol version appears to determine which commands a unit is known to respond to, and official controllers will alter their behavior based version probing. The list of supported R commands doesn't seem to vary across versions.
@@ -103,7 +97,7 @@ The following version numbers have been found to be recognized by BRP069B41: v0,
 FY00 is used to distinguish between v2 and v3 protocols (see [F8](#f8-command) description). v2 protocol units respond with NAK<BR>
 If model code, returned by [FC](#fc-command) is '0000' (the case on ATX20KV1B), FY00 command is skipped completely.
 
-## Protocol version 3.00
+### Protocol version 3.00
 * **"F8" result:** "G8" '0' '2' 0x00 0x00
 * **"FY00" result:** "GY00 0030"
 * **Reported BRP069 protocol version:** `pv=3.00,cpv=3,cpv_minor=00`
@@ -112,7 +106,7 @@ If model code, returned by [FC](#fc-command) is '0000' (the case on ATX20KV1B), 
 * BRP068B41 polling loop: TBD
 * BRP068B41 sensor polling sequence: TBD
 
-## Protocol version 3.10
+### Protocol version 3.10
 * **"F8" result:** "G8 0200"
 * **"FY00" result:** "GY00 0030"
 * **Reported BRP069 protocol version:** `pv=3.00,cpv=3,cpv_minor=00`
