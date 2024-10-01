@@ -10,6 +10,8 @@ New software is normally updated automatically. But there are three levels of re
 
 ## 2024-09 Beta
 
+- Configurable `homeassistant` prefix
+
 ## 2024-08/09 Release
 
 - Additional HA switches of econo, comfort, etc.
