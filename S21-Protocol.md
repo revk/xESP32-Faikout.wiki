@@ -192,6 +192,18 @@ If model code, returned by [FC](#fc-command) is '0000' (the case on ATX20KV1B), 
 | FXA0                  | GXA0 | 4              | Unknown                                            | No  | No  | Optional | Yes
 | FXB0                  | GXB0 | 2              | Unknown                                            | No  | No  | Optional | Yes
 | FXC0                  | GXC0 | 2              | Unknown                                            | No  | No  | Optional | Yes
+| FXD0                  | GXD0 | 8              | Unknown                                            | No  | No  | Optional (>=3.40) | Yes
+| FXE0                  | GXE0 | 8              | Unknown                                            | No  | No  | Optional (>=3.40) | Yes
+| FXF0                  | GXF0 | 8              | Unknown                                            | No  | No  | Optional (>=3.40) | Yes
+| FX01                  | GX01 | 8              | Unknown                                            | No  | No  | Optional (>=3.40) | Yes
+| FX11                  | GX11 | 8              | Unknown                                            | No  | No  | Optional (>=3.40) | Yes
+| FX21                  | GX21 | 2              | Unknown                                            | No  | No  | Optional (>=3.40) | Yes
+| FX31                  | GX31 | 8              | Unknown                                            | No  | No  | Optional (>=3.40) | Yes
+| FX41                  | GX41 | 8              | Unknown                                            | No  | No  | Optional (>=3.40) | Yes
+| FX51                  | GX51 | 4              | Unknown                                            | No  | No  | Optional (>=3.40) | Yes
+| FX61                  | GX61 | 2              | Unknown                                            | No  | No  | Optional (>=3.40) | Yes
+| FX71                  | GX71 | 2              | Unknown                                            | No  | No  | Optional (>=3.40) | Yes
+| FX81                  | GX81 | 2              | Unknown                                            | No  | No  | Optional (>=3.40) | Yes
 | [FY00](#fy00-command) | GY00 | 4              | Protocol version (v3+)                             | No  | No  | Yes | Yes | Only polled once
 | [FY10](#fy10-command) | GY10 | 8              | Unknown                                            | No  | No  | Yes | Yes | Only polled once
 | [FY20](#fy20-command) | GY20 | 4              | Unknown                                            | No  | No  | Yes | Yes | Only polled once
