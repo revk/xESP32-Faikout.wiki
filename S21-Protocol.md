@@ -118,24 +118,27 @@ If model code, returned by [FC](#fc-command) is '0000' (the case on ATX20KV1B), 
 ### Protocol version 3.20
 * **"F8" result:** "G8 0200"
 * **"FY00" result:** "GY00 0230"
-* **Reported BRP069 protocol version:** `pv=3.20,cpv=3,cpv_minor=20`
+* **Reported BRP069B41 protocol version:** `pv=3.20,cpv=3,cpv_minor=20`
 * Known models: [FTXF\*\*D](https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2351006849), [FVXM\*\*?](https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2329743688), [FVXM\*\*A](https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2369694160)
 * BRP069B41 startup sequence: F2 F1 F3 F4 F5 F8 F9 F6 F7 FB FG FK FM FN FP FQ FS FT FC FY00 FY10 FY20 FU00 FU02 VS000M DJ5010 D70000
 * BRP069B41 polling loop: F2 F1 F3 F4 F5 F8 F9 F6 F7 FB FG FK FM FN FP FQ FS FT FU02 FU04 [sensor]<BR>
 * BRP069B41 sensor polling sequence: TBD
 
+> [!NOTE]
+> Versions higher than 3.20 are only supported by "new" Daikin controllers, which are cloud-only and don't have local API (at least full implementation) Therefore information, specific to online controller's HTTP API is not available any more. BRP069C41 controller is used for testing those.
+
 ### Protocol version 3.40
 * **"F8" result:** "G8 0200"
 * **"FY00" result:** "GY00 0430
-* **Reported BRP069 protocol version:** `pv=3.40,cpv=3,cpv_minor=20`
+* **Reported BRP069B41 protocol version:** `pv=3.40,cpv=3,cpv_minor=20`
 * Known models: [FTXM\*\*R](https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2369694160)
-
-BRP069B41 controller does not recognize this version and considers it to be 3.20. It looks like newer versions are only supported in new cloud-only controllers.
-
+* BRP069C41 startup sequence: TBD
+* BRP069C41 polling loop: TBD
+* BRP069C41 sensor polling sequence: TBD
 
 ## Commands support matrix for different protocols.
-"BRP069B41" column indicates whether a command is used by that controller. "Optional" means that the command is not mandatory, and the A/C is allowed to respond NAK. "Rudimentary" means that the command is supported, but the response looks like a stub and most likely not used.
-| Command           | Response | Payload length | Semantics                                              | v1  | v2  | v3  | BRP069B41 | Notes
+"BRP069" column indicates whether a command is used by original Daikin controller. "Optional" means that the command is not mandatory, and the A/C is allowed to respond NAK. "Rudimentary" means that the command is supported, but the response looks like a stub and most likely not used.
+| Command           | Response | Payload length | Semantics                                              | v1  | v2  | v3  | BRP069    | Notes
 | ----------------- | -------- | -------------- | ------------------------------------------------------ | --- | --- | --- | --------- | -----
 | A<x>              | C<x>     | 1 (i.e. `x`)   | Ping ?                                                 | ?   | Yes | Yes | No        | Replies back with the same payload. On payloads longer than 1 byte replies something.
 | [M](#m-command)   | M        | 4              | Supposedly model code for protocol v1                  | Yes | Rudimentary | Rudimentary | <=v2  | Reports 'FFFF' (ASCII) for v2+ conditioners. BRP069B41 queries but appears to ignore it.
@@ -173,6 +176,7 @@ BRP069B41 controller does not recognize this version and considers it to be 3.20
 | [FU00](#fu00-command) | GU00 | 32             | Optional v3+ features                              | No  | No  | >=v3.20 | >= v3.20 | Only polled once.
 | [FU02](#fu02-command) | GU02 | 32             | Allowed temperature ranges                         | No  | No  | Yes     | >= v3.01
 | [FU04](#fu04-command) | GU04 | 32             | Unknown                                            | No  | No  | >=v3.20 | >= v3.20 |
+| [FU05](#fu05-command) | GU05 | 32             | Model name                                         | No  | No  | >=v3.40 |  
 | FV                    | GV   |                | Unknown                                            | No ? | No ? | >= v3.01 ? | No  | Found by brute-forcing; tested on FTXF20D5V1B (v3.20), S22ZTES-W (v3.00) and ATX20K2V1B (v2)
 | FX00                  | GX00 | 2              | Unknown                                            | No  | No  | Optional | Yes
 | FX10                  | GX10 | 2              | Unknown                                            | No  | No  | Optional | Yes
@@ -591,6 +595,13 @@ Seems to contain very long hexadecimal value, which slowly increases over time. 
 Example payloads from FTXF20D5V1B:<BR>
 0x36, 0x43, 0x37, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF - non-FF bytes read as 00000000000007C6 (assuming inversion)<BR>
 0x30, 0x44, 0x37, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF - 00000000000007D0
+
+### FY05 command
+Model name
+Response code: GU05, payload length: 32 bytes
+Contains conditioner model name, spelled in ASCII, not backwards. The actual string length is 22 bytes; remaining 10 bytes are filled with 0xFF
+Example payload from FTXA35C2V1B:<br>
+0x46 0x54 0x58 0x41 0x33 0x35 0x43 0x32 0x56 0x31 0x42 0x53 0x20 0x20 0x20 0x20 0x20 0x20 0x20 0x20 0x20 0x20 0xFF 0xFF 0xFF 0xFF 0xFF 0xFF 0xFF 0xFF 0xFF 0xFF
 
 ### FY00 command
 Protocol version (v3 and beyond)<br>
