@@ -24,6 +24,7 @@ See [Wiring](https://github.com/revk/ESP32-Faikin/wiki/Wiring).
 |FTXS35D2VMW|Wall-Mount|S21, powerful not working [#329](https://github.com/revk/ESP32-Faikin/issues/329)|
 |FTXS35DAVMW|Wall-Mount|S21, powerful not working [#329](https://github.com/revk/ESP32-Faikin/issues/329)|
 |FTXS35KVMA|Wall-Mount|S21, fits inside the case|
+|FTXS35K2V1B|Wall-Mount|S21, fits inside the case|
 |FTXS71JVMA|Wall-Mount|S21, fits inside the case|
 |FTXS35G2V1B|Wall-Mount|S21, powerful not working [#329](https://github.com/revk/ESP32-Faikin/issues/329)|
 |FTX24UVJU|Wall-Mount|S21, fits inside the case|
@@ -91,7 +92,8 @@ See [Wiring](https://github.com/revk/ESP32-Faikin/wiki/Wiring).
 |FTXV71WVMA| Daikin Cora Reverse Cycle Split System (Australian model) | Direct to S403 connector, no mods needed, 2mm JST Shaved down fits. High Voltage Caution required|
 |ATXC25CV1B| Wall-mount | Native S21, used an ESP C6 with a bump converter from 14Vcc to 5Vcc and a logic TTL converter for Rx and Tx. Not all queries working - getting NAK from S21 for RH/RI/Ra/RL queries |
 |FTXF35C5V1B| Wall-mount 2021/06 | Native S21, the supplied connector did not work. But a set of female to female dupont cables did the job. 
-|FTXG26EV1BW| Wall-Mount | Native S21, the supplied connector did work but a female to female cables required.| 
+|FTXG26EV1BW| Wall-Mount | Native S21, the supplied connector did work but a female to female cables required.|
+|FTXG35LV1BW| Wall-Mount | Native S21, cable included and fits inside dedicated compartment| 
 |FTXF35E5V1B| Sensira Wall-Mounted | S403 connector |
 |CTXM25RVMA, CTXM35RVMA| Australian indoor wall mounted 2.5/3.5kW Cora unit for R32 multi split system|S403 connector with XAP-10V-1 connector. [Very likely will work on CT(X/K)M(20/25/35/42)RVMA](https://github.com/revk/ESP32-Faikin/issues/208#issuecomment-2277969191) |
 |CTXM85RVMA| NZ indoor wall mounted | S21 connector |
