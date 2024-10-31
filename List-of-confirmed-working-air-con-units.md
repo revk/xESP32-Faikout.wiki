@@ -40,6 +40,7 @@ See [Wiring](https://github.com/revk/ESP32-Faikin/wiki/Wiring).
 |FTXF42D5V1B| Sensira wall-mounted | |
 |FVXG25K2V1B| Nexura Series Floor Standing Unit | S21, No radiant heating control (as with official controller) |
 |FVXG35K2V1B| Nexura Series Floor Standing Unit | S21, No radiant heating control (as with official controller) |
+|FDXS25EAVMB| Concealed ceiling unit | S21, Older unit (2006) |
 |FDXS50CVMB| Slim Concealed Ceiling Unit | S21, Older unit (2008) |
 |FTXJ20A2V1BW | Daikin Emura 3 | [Photos](https://github.com/revk/ESP32-Faikin/issues/54) - bought an EKRS21 cable, had to join s21 male-to-male - [More photos to open the device](https://github.com/revk/ESP32-Faikin/discussions/525) |
 |FTXJ35A2V1BB, FTXJ25A2V1BB | Daikin Emura 3 | See this [Topic](https://github.com/revk/ESP32-Faikin/issues/434#issuecomment-2317745441) Take care with PIN assignment |
