@@ -17,6 +17,7 @@ See [Wiring](https://github.com/revk/ESP32-Faikin/wiki/Wiring).
 |FTXM50WVMA|5kW split system (Australia)|Needs newer, smaller PAP S21 cable|
 |FTXB12BXVJU|Entra wall mount|S21, lead not pre-installed, fits inside the case|
 |FTXJ25MV1BS|Wall mount|Fits inside the case, lead seems to be pre-installed|
+|FTXM20A2V1B|Wall mount|Fits inside the case|
 |FTXM25F3V1B9|Ducted|Needs cable, uses X50 port|
 |FTXS12LVJU|Wall-Mount||
 |FTXS09LVJU|Wall-Mount||
