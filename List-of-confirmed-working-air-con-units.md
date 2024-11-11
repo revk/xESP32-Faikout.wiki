@@ -108,4 +108,5 @@ See [Wiring](https://github.com/revk/ESP32-Faikin/wiki/Wiring).
 |FX60GV1B| Wall-Mounted | S21 connector - Tested with ESP8266 fork|
 Any not working - please advise.
 |FBQ71C7VEB |Ducted|Has X50 port, but port is disabled - Tried with ESP8266 port - DOES NOT WORK|
-
+|FTXV35UVMA| Wall-Mount | Native S21. Econo, Powerful, Stream/filter, Sensor mode, Comfort mode, Quiet outdoor all toggle off.
+|FTXV60WVMA| Wall-Mount | Native S21. Econo, Powerful, Stream/filter, Sensor mode, Comfort mode, Quiet outdoor all toggle off.
