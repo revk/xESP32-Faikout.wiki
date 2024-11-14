@@ -287,7 +287,7 @@ ASCII character representing a setpoint temperature that a remote can send to th
 |"X" | 30.0C |
 |0x80| N/A (for dry mode) |
 
-## Set commands
+## State setting commands (D*)
 Commands, starting with D, change control values of the conditioner. They are sent together with the payload; the reply is simple ACK or NAK (if not supported).
 
 ### D1 command
@@ -383,6 +383,8 @@ Payload length: 4 bytes<br>
 * byte 0
   ASCII character. Louver position to set. Values are the same as per [FR](#fr-command) byte 0. Writing '?' turns on vertical swing (at least on my ATX20K2V1B, equivalent to sending [D5](#d5-command) with respective value); and writing '0' stops the swing (it it was on), leaving the louver where it was (equivalent to disabling swing via `D5`).
 * byte 1 - 3 - have only seen '0's, look like reserved.
+
+## State reading commands (F*)
 
 ### F2 command
 Query optional features<BR>
@@ -654,6 +656,10 @@ Response code: VS, payload size: 14 bytes<BR>
 Example payload: 0x31 0x30 0x31 0x37 0x31 0x30 0x32 0x32 0x4D 0x30 0x30 0x30 0x30 0x30 ; firmware version "22017101"<br>
 This command is only polled once. BRP069B41 controller also polls this command, but no HTTP API endpoints are known to expose this information.
 
+## Sensor reading commands (R*)
+
+Commands whose return values are mostly neatly formatted, ready to display strings representing volatile sensor data.
+
 ### RH command
 Home temperature<br>
 Response code: SH, payload length: 4 bytes<br>
@@ -694,8 +700,21 @@ Indoor humidity<br>
 Response code: Se, payload length: 3 bytes<br>
 Payload format:3 digit unsigned ASCII decimal in reverse, [e.g. `970` means 79% humidity](https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2294876858). Units with no humidity sensor seem to always report 50%.
 
-### Rz command
-Seems to reflect the state of the full system, including the outdoors unit and what other indoor units are doing. Format initially differs between units in a multizone configuration. Sending a third byte, like `Rz1` or `Rz2` seems to change the return format in a "sticky" way (`Rz` subsequently returns what `Rz*` last returned), which the remote control seems to reset. The initial format variance between indoor units likely reflects the last probed field of some internal state querying routine.
+## Extension sensor reading commands (Rz**)
+
+The Rz command family contains a number of extra queriable data fields (with a 2 byte response payload), some of which mirror the various other R* commands, and some of which contain unique information. Input validation appear to be looser than other commands, since it can interpret the checksum byte as input if the command is shorter than expected, and seems to alias values that are invalid or unknown (including non-ASCII input bytes) using some yet unknown logic. The results of these commands appear to be fairly consistant and reliable, though.
+
+### RzC3 command
+
+Likely representing the state of the system/compressor. [Still being looked into](https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2474449016).
+
+### Rz52 command
+
+Queried by BRP069C, seemingly static, meaning unknown.
+
+### Rz72 command
+
+Queried by BRP069C, seemingly static, meaning unknown.
 
 ## F/G Responses
 
