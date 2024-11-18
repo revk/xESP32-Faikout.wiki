@@ -14,9 +14,9 @@ See [Wiring](https://github.com/revk/ESP32-Faikin/wiki/Wiring).
 
 |Model|Description|Notes|
 |-----|-----------|-----|
-|FTXV25WVMA|Cora|Standard S21 cable|
-|FTXM35QVMA|Cora|Standard S21 cable|
-|FTXM71QVMA|Cora|Standard S21 cable|
+|FTKSxxLVMA|L-series cooling only|Standard S21 cable|
+|FTXVxxWVMA|Cora|Standard S21 cable|
+|FTXMxxQVMA|Cora|Standard S21 cable|
 |FTXM50WVMA|5kW split system (Australia)|Needs newer, smaller PAP S21 cable|
 |FTXB12BXVJU|Entra wall mount|S21, lead not pre-installed, fits inside the case|
 |FTXJ25MV1BS|Wall mount|Fits inside the case, lead seems to be pre-installed|
