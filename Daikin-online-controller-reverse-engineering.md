@@ -75,6 +75,7 @@ Response: ret=OK,type=aircon,reg=eu,dst=1,ver=1_14_88,rev=8A618141,pow=0,err=0,l
   * 1 - STMicroWired
   * 2 - STMicroWireless
   * 3 - MarvelWireless
+  * 4 - Reported by BRP069C41, which is also using Marvel platform, but completely different firmware.
 
   These names are names of folders within assets/ directory in the APK, where a firmware update file for the respective controller is stored. The firmware update doesn't seem to be downloaded online; instead it comes in the APK, and gets updated together with the APK.
   Interesting that binary files for GainSpan are 0 bytes long. Perhaps obsolete and not supported any more.
