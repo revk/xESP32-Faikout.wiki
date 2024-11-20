@@ -704,9 +704,43 @@ Payload format:3 digit unsigned ASCII decimal in reverse, [e.g. `970` means 79% 
 
 The Rz command family contains a number of extra queriable data fields (with a 2 byte response payload), some of which mirror the various other R* commands, and some of which contain unique information. Input validation appear to be looser than other commands, since it can interpret the checksum byte as input if the command is shorter than expected, and seems to alias values that are invalid or unknown (including non-ASCII input bytes) using some yet unknown logic. The results of these commands appear to be fairly consistant and reliable, though.
 
-### RzC3 command
+### RzB2 command: Unit state
 
-Likely representing the state of the system/compressor. [Still being looked into](https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2474449016).
+Bit-field as ASCII string. Represents the state of the unit.
+
+* 0x01: *Unknown, not observed yet*
+* 0x02: Defrost in progress
+* 0x04: Refrigerant valve to this unit open (meaning it is actively heating or cooling)
+* 0x08: Unit online, whether or not it uses the compressor
+	* The unit reads as offline if it is turned off or if its current mode conflicts with the compressor (i.e: trying to use fan mode while the compressor is heating)
+
+> [!NOTE]
+> It's not clear yet whether a unit that is offline will still register that the defrost sequence is in progress.
+
+### RzC3 command: System state
+
+Bit-field as ASCII string. Represents the state of the unit with regards to the whole system.
+
+* 0x01: Compressor locked/"3 minutes standby"
+* 0x02: *Unknown, not observed yet*
+* 0x04: Refrigerant valve to this unit open (meaning it is actively heating or cooling)
+* 0x08: Defrost in progress
+* 0x10: *Unknown, not observed yet*
+* 0x20: (Multi-zone) Other units are online in a compressor-reliant mode, whether they're active or idle
+
+Whenever the compressor stops for any reason (besides defrost) or if restarting after a power outage, it enters "[3 minutes standby][^3-min-standby]" and will not resume operation until a 3 minutes period has passed.
+
+#### Response payload examples
+
+| Wire order | Reverse order    | Meaning                                                  |
+| ---------- | ---------------- | -------------------------------------------------------- |
+| "SzC340"   | 04               | This unit is actively heating/cooling                    |
+| "SzC380"   | 08               | Defrost sequence, unit is idle                           |
+| "SzC3C0"   | 0C (0x04 + 0x08) | Defrost sequence, unit is cooling                        |
+| "SzC302"   | 20               | This unit is idle or offline, but other units are online |
+| "SzC310"   | 01               | Compressor just stopped and is unavailable               |
+| "SzC312"   | 21               | Compressor unavailable, other units are online           |
+| "SzC300"   | 00               | Unit is idle, compressor probably not in use             |
 
 ### Rz52 command
 
@@ -748,3 +782,4 @@ More tests needed to work out the exact pattern.
 
 [^ftxslv_service_man]: https://www.daikinac.com/content/assets/DOC/ServiceManuals/SiUS091133-FTXS-LFDXS-L-Inverter-Pair-Service-Manual.pdf#page=38
 [^ftxslv_service_freq]: https://www.daikinac.com/content/assets/DOC/ServiceManuals/SiUS091133-FTXS-LFDXS-L-Inverter-Pair-Service-Manual.pdf#page=53
+[^3-min-standby]: https://www.daikinac.com/content/assets/DOC/ServiceManuals/SiUS091133-FTXS-LFDXS-L-Inverter-Pair-Service-Manual.pdf#page=55
