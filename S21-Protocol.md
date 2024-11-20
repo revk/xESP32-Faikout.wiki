@@ -717,6 +717,14 @@ Bit-field as ASCII string. Represents the state of the unit.
 > [!NOTE]
 > It's not clear yet whether a unit that is offline will still register that the defrost sequence is in progress.
 
+| Wire order | Reverse order | Meaning                                          |
+| ---------- | ------------- | ------------------------------------------------ |
+| "SzB200"   | 00            | Unit is turned off                               |
+| "SzB280"   | 08            | Unit is turned on and idle                       |
+| "SzB2C0"   | 0C (08+04)    | Unit is turned on and actively heating/cooling   |
+| "SzB2A0"   | 0A (08+02)    | Unit is turned on and defrost is starting/ending |
+| "SzB2E0"   | 0E (08+04+02) | Unit is turned on and cooling for defrost        |
+
 ### RzC3 command: System state
 
 Bit-field as ASCII string. Represents the state of the unit with regards to the whole system.
