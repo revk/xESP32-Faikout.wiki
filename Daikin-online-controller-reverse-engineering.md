@@ -30,7 +30,7 @@ Every query returns a ret= value, containing result code. From Daikin online con
 
 ## "Get" queries
 
-### /common/get_basic_info
+### /common/basic_info
 Response: ret=OK,type=aircon,reg=eu,dst=1,ver=1_14_88,rev=8A618141,pow=0,err=0,location=0,name=%44%61%69%6b%69%6e%41%50%36%33%37%31%32,icon=0,method=polling,port=30050,id=55687f7c-7595-40b0-bda6-2c4cbcf857a7,pw=,lpw_flag=0,adp_kind=3,pv=2,cpv=2,cpv_minor=00,led=1,en_setzone=1,mac=204EF6663D8A,adp_mode=run,en_hol=0,ssid1=my_wlan_ssid_here,radio1=-54,ssid=DaikinAP63712,grp_name=,en_grp=0
 
 * type=[string]<BR>
@@ -266,7 +266,7 @@ Unknown, no S21 command found, no use in the app
 * m_dtct=[boolean]<BR>
 Depends on [FK](S21-Protocol#fk-command) byte 1 bit 3. Perhaps stands for "motion detector present" AKA "Intelligent eye", but unconfirmed. The app doesn't use this parameter.
 * ac_dst=[string]<BR>
-Depends on [FK](S21-Protocol#fk-command) byte 2 bit 0. Value of 0 is reported as "jp", value of 1 is "--". Clearly relates to region (jp or EU ?), but the app ignores this particular setting; and experiments show no connection with reg= in /common/get_basic_info.
+Depends on [FK](S21-Protocol#fk-command) byte 2 bit 0. Value of 0 is reported as "jp", value of 1 is "--". Clearly relates to region (jp or EU ?), but the app ignores this particular setting; and experiments show no connection with reg= in /common/basic_info.
 * disp_dry=[boolean ?]<BR>
 Totally unknown.
 * dmnd=[boolean]<BR>
@@ -340,7 +340,7 @@ ret=OK,mondata=pv=3.20,cpv=3,cpv_minor=20,mac=204ef6663d8a,fan=303532,tap=35,mod
 * pv, cpv, cpv_minor<br>
   Conditioner and controller protocol version. Duplicate information from /aircon/get_model_info
 * mac<br>
-  Wi-fi adapter MAC address. Duplicates information from /common/get_basic_info
+  Wi-fi adapter MAC address. Duplicates information from /common/basic_info
 * fan<br>
   Raw hexadecimal representation of fan RPM, reported by [RL](S21-Protocol#rl-command)
 * tap<br>
