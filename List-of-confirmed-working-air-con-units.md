@@ -30,6 +30,7 @@ See [Wiring](https://github.com/revk/ESP32-Faikin/wiki/Wiring).
 |FTXS35DAVMW|Wall-Mount|S21, powerful not working [#329](https://github.com/revk/ESP32-Faikin/issues/329)|
 |FTXS35KVMA|Wall-Mount|S21, fits inside the case|
 |FTXS35K2V1B|Wall-Mount|S21, fits inside the case|
+|FTXS60BVMB|Wall-Mount|S21, fits inside the case|
 |FTXS71JVMA|Wall-Mount|S21, fits inside the case|
 |FTXS35G2V1B|Wall-Mount|S21, powerful not working [#329](https://github.com/revk/ESP32-Faikin/issues/329)|
 |FTX24UVJU|Wall-Mount|S21, fits inside the case|
