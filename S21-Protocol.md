@@ -735,6 +735,7 @@ Bit-field as ASCII string. Represents the state of the unit with regards to the 
 * 0x08: Defrost in progress
 * 0x10: *Unknown, not observed yet*
 * 0x20: (Multi-zone) Other units are online in a compressor-reliant mode, whether they're active or idle
+* 0x40: *Unknown*, observed on protocol v2+ units, both single-zone and multi-zone.
 
 Whenever the compressor stops for any reason (besides defrost) or if restarting after a power outage, it enters "[3 minutes standby][^3-min-standby]" and will not resume operation until a 3 minutes period has passed.
 
