@@ -1,10 +1,19 @@
 # HTTP API endpoints
 
-This description is based on reverse engineering Daikin BRP068B41 controller. Can be used for two purposes:
+This description is based on reverse engineering Daikin BRP068B41 and BRP072C42 controllers. Can be used for two purposes:
 1. Linking S21 commands to values, presented by this API
 2. Implementing this API in Faikin for compatibility with existing automation systems, relying on this API
 
 List of these endpoints has been obtained by reverse engineering Daikin online controller android app. Responses listed are produced by a simulated FTXF20D5V1B. Simulator profile is based on a real unit.
+
+### Authentication
+
+Some controllers (found in BRP072C42) use https protocol instead of http; and also require all requests to be authenticated with a UUID. The UUID must be supplied in hexadecimal form with '-' stripped. For example:<br>
+`curl --insecure -H "X-Daikin-uuid: 039c1fd567fe4f72af227f6f42249072" "https://192.168.0.104/common/basic_info"`<br>
+--insecure is specified because connection certificate is signed by unknown authority (most likely Daikin themselves, i didn't bother to check)<br>
+In order for the controller to recognize the given UUID, it must be registered using [/common/register_terminal](Daikin-online-controller-reverse-engineering#commonregister_terminal). The registration can be revoked by using [/common/unregister_terminal](Daikin-online-controller-reverse-engineering#commonunregister_terminal) endpoint.<br>
+Authentication requirement is also reflected in [/common/basic_info](Daikin-online-controller-reverse-engineering#commonbasic_info) as "en_secure=1" parameter.
+Huge thanks to [MuzzaMcD](https://github.com/revk/ESP32-Faikin/discussions/220#discussioncomment-11318081) for hints provided.
 
 ### Query resut
 
@@ -42,7 +51,7 @@ Response: ret=OK,type=aircon,reg=eu,dst=1,ver=1_14_88,rev=8A618141,pow=0,err=0,l
 
   Apparently there are several families of Daikin devices, sharing (more or less) the same protocol. 
 * reg=[string]<BR>
-  Region. Currently known values: "jp" (from the app), "eu" (seen from controller). Seems to be firmware's property, having nothing to do with ac_dst parameter from [/aircon/model_info](Daikin-online-controller-reverse-engineering#airconget_model_info)
+  Region. Currently known values: "jp" (from the app), "eu" (reported by BRP069 series), "th" (reported by BRP072C42). This code is a firmware's property, having nothing to do with ac_dst parameter from [/aircon/model_info](Daikin-online-controller-reverse-engineering#airconget_model_info). Used for region-locking mobile applications.
 * dst=[boolean ?]<BR>
   No information yet. Could be "daylight saving time active"
 * ver=[string]<BR>
@@ -74,7 +83,7 @@ Response: ret=OK,type=aircon,reg=eu,dst=1,ver=1_14_88,rev=8A618141,pow=0,err=0,l
   * 0 - GainSpan
   * 1 - STMicroWired
   * 2 - STMicroWireless
-  * 3 - MarvelWireless
+  * 3 - MarvelWireless. Used by BRP069A41, BRP069B41 (eu) and BRP072C42 (thai) controllers.
   * 4 - Reported by BRP069C41, which is also using Marvel platform, but completely different firmware.
 
   These names are names of folders within assets/ directory in the APK, where a firmware update file for the respective controller is stored. The firmware update doesn't seem to be downloaded online; instead it comes in the APK, and gets updated together with the APK.
@@ -107,6 +116,8 @@ Response: ret=OK,type=aircon,reg=eu,dst=1,ver=1_14_88,rev=8A618141,pow=0,err=0,l
   Group name ?
 * en_grp=[boolean]<BR>
   Enable groups ?
+* en_secure=[boolean]<BR>
+ If set to 1, every request must be authenticated by supplying "X-Daikin-uuid:" header with a registered UUID (see [authentication](Daikin-online-controller-reverse-engineering#authentication) above). Seen in BRP072C42.
 
 ### /common/get_datetime
 Response: ret=OK,sta=2,cur=2024/9/23 1:33:23,reg=eu,dst=1,zone=252<br>
@@ -115,6 +126,12 @@ Get current date and time
 ### /common/get_progsum
 Response: ret=OK,csum=148eedb<br>
 Get firmware checksum
+
+### /common/get_regioncode
+Response: ret=OK,reg=eu<br>
+Get controller's region code. Duplicates "reg" field, reported by [/common/basic_info](Daikin-online-controller-reverse-engineering#commonbasic_info)<br>
+The region code is stored in NVRAM and can be reprogrammed using [/common/set_regioncode](Daikin-online-controller-reverse-engineering#commonbasic_info) Daikin apps may required it to have a certain value. For example, "Daikin mobile controller", being asian app, only recognizes Thai (th) or Japanese (jp) controllers.<br>
+Known values: "eu" for BRP069 series, "th" for BRP072C42.
 
 ### /common/reboot
 Response: ret=OK<br>
@@ -384,6 +401,21 @@ ret=PARAM NG,msg=404 Not Found
 Not supported
 
 ## "Set" queries
+
+### /common/register_terminal
+Parameters: key=[hex_string]
+Register a client UUID. Supplied key must be the same key as printed on controller's sticker. If correct, responds with "ret=OK" and adds "X-Daikin-uuid:" header value to internal controller's database, thus authorizing the specified client.<br>
+
+### /common/unregister_terminal
+Parameters: type=[integer]
+Unregister a client's UUID or everyone accorging to 'type' value given:
+* 0 - Unregister self (only given UUID)
+* 1 - Unregister others (except given UUID)
+* 2 - Unregister everyone
+
+### /common/set_regioncode
+Parameters: reg=[code]<br>
+Changes controller's region code, reported by [/common/basic_info](Daikin-online-controller-reverse-engineering#commonbasic_info). The code is programmed into controller's NVRAM.
 
 ### /aircon/set_control_info
 
