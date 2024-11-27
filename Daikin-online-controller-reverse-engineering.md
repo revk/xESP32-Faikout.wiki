@@ -405,30 +405,30 @@ TBD
   Raw hexadecimal representation of model number string, reported by [FU05](S21-Protocol#fu05-command) with trailing FF bytes omitted
 * prod_site=[4 bytes hex]<BR>
   Production site ??? Raw hexadecimal representation of bytes 0...3, reported by [FU15](S21-Protocol#fu15-command)
-* prod_line<BR>
-  Production line ???
+* prod_line=[6 bytes hex]<BR>
+  Production line ??? Raw hexadecimal representation of bytes 4...9, reported by [FU15](S21-Protocol#fu15-command)
 * prod_order<BR>
   Production order ??? Raw hexadecimal representation of data, reported by [FU25](S21-Protocol#fu25-command)
 * inp_site=[2 bytes hex]<BR>
   Raw hexadecimal representation of bytes 0...1, reported by [FU35](S21-Protocol#fu35-command)
 * inp_base=[1 byte hex]<BR>
-  TBD
+  Raw hexadecimal representation of byte 2, reported by [FU35](S21-Protocol#fu35-command)
 * inp_dev=[1 byte hex]<BR>
-  TBD
+  Raw hexadecimal representation of byte 3, reported by [FU35](S21-Protocol#fu35-command)
 * inp_mdate=[8 bytes hex]<br>
-  Indoor unit manufacture date ??? Raw hexadecimal representation of bytes 4...11, reported by [FU35](S21-Protocol#fu35-command)
-* inp_serial
-  TBD
+  Raw hexadecimal representation of bytes 4...11, reported by [FU35](S21-Protocol#fu35-command)
+* inp_serial=[12 bytex hex]<br>
+  Raw hexadecimal representation of bytes 12...23, reported by [FU35](S21-Protocol#fu35-command)
 * outp_site=[2 bytex hes]<br>
   Raw hexadecimal representation of bytes 0...1, reported by [FU45](S21-Protocol#fu45-command)
-* outp_base
-  TBD
-* outp_dev
-  TBD
-* outp_mdate
-  TBD
-* outp_serial
-  TBD
+* outp_base=[1 byte hex]<BR>
+  Raw hexadecimal representation of byte 2, reported by [FU45](S21-Protocol#fu45-command)
+* outp_dev=[1 byte hex]<BR>
+  Raw hexadecimal representation of byte 3, reported by [FU45](S21-Protocol#fu45-command)
+* outp_mdate=[8 bytes hex]<br>
+  Raw hexadecimal representation of bytes 4...11, reported by [FU45](S21-Protocol#fu45-command)
+* outp_serial=[12 bytex hex]<br>
+  Raw hexadecimal representation of bytes 12...23, reported by [FU45](S21-Protocol#fu45-command)
 
 ### /aircon/get_timer
 Response:
