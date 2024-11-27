@@ -399,28 +399,28 @@ ret=OK,mondata=pv=3.40,cpv=3,cpv_minor=40,mac=204ef6663d8a,fan=303532,tap=35,mod
 gx00=0000,gx01=0000,gx02=00000000,gx03=0000,gx04=0000,gx05=0000,gx06=30303030,gx07=00000000,gx08=00000000,gx09=00000000,gx0A=00000000,gx0B=0000,gx0C
 * fdir_ud<br>
 TBD
-* f_dir_lr=00<BR>
+* f_dir_lr<BR>
 TBD
 * prod_model<BR>
   Raw hexadecimal representation of model number string, reported by [FU05](S21-Protocol#fu05-command) with trailing FF bytes omitted
-* prod_site<BR>
-  TBD
+* prod_site=[4 bytes hex]<BR>
+  Production site ??? Raw hexadecimal representation of bytes 0...3, reported by [FU15](S21-Protocol#fu15-command)
 * prod_line<BR>
-  TBD
+  Production line ???
 * prod_order<BR>
+  Production order ??? Raw hexadecimal representation of data, reported by [FU25](S21-Protocol#fu25-command)
+* inp_site=[2 bytes hex]<BR>
+  Raw hexadecimal representation of bytes 0...1, reported by [FU35](S21-Protocol#fu35-command)
+* inp_base=[1 byte hex]<BR>
   TBD
-* inp_site<BR>
+* inp_dev=[1 byte hex]<BR>
   TBD
-* inp_base<BR>
-  TBD
-*inp_dev<BR>
-  TBD
-* inp_mdate
-  TBD
+* inp_mdate=[8 bytes hex]<br>
+  Indoor unit manufacture date ??? Raw hexadecimal representation of bytes 4...11, reported by [FU35](S21-Protocol#fu35-command)
 * inp_serial
   TBD
 * outp_site
-  TBD
+  Raw hexadecimal representation of bytes 0...1, reported by [FU45](S21-Protocol#fu45-command)
 * outp_base
   TBD
 * outp_dev
