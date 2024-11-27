@@ -352,8 +352,10 @@ If not present, all speeds 1-5 are available
 
 ### /aircon/get_monitordata
 Looks like monitor for some raw S21 values. Not used by the app, info provided by MUN0X: https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2332441985<br>
-Response:
+Response (protocol 3.20):<br>
 ret=OK,mondata=pv=3.20,cpv=3,cpv_minor=20,mac=204ef6663d8a,fan=303532,tap=35,mode=33,pow=30,rawrtmp=2b323435,humid=ff,trtmp=2b323135,fangl=2b323335,hetmp=2b313835,itelc=3030303031303031,eepid=31333544,cmpfrq=303432,otmp=2b323035,gx00=0000,gx01=0000,gx02=00000000,gx03=0000,gx04=0000,gx05=0000,gx06=30303030,gx07=00000000,gx08=00000000,gx09=00000000,gx0A=00000000,gx0B=0000,gx0C=0000
+Response (protocol 3.40):<br>
+ret=OK,mondata=pv=3.40,cpv=3,cpv_minor=40,mac=204ef6663d8a,fan=303532,tap=35,mode=33,pow=30,rawrtmp=2b323435,humid=ff,trtmp=2b323135,fangl=2b323335,hetmp=2b313835,itelc=3030303031303030,eepid=31333544,cmpfrq=303432,otmp=2b323035,stemp=49,deltaH=3034,tgthum=3332,fdir=303f,gx00=3241,gx01=3637,gx02=30303030,gx03=3030,gx04=3430,gx05=3030,gx06=30303030,gx07=30313930,gx08=00000000,swid=3137303135313831,gx09=46464646,gx0A=37343041,gx0B=3030,gx0C=3030,gx0D=3030303030303030,gx0E=3030303030303030,gx0F=3030303030303030,gx10=3030303030303030,gx11=3030303030303030,gx12=3033,gx13=303030030303030,gx14=3030303030313030,gx15=30303030,gx16=3643,gx17=3030,gx18=3032,fdir_ud=00,f_dir_lr=00,prod_model=46545841333543325631425320202020202020202020,prod_site=31202020,prod_line=202020202020,prod_order=322020202020202020202020202020,inp_site=3330,inp_base=30,inp_dev=30,inp_mdate=3230303030303030,inp_serial=303030303030303030303030,outp_site=3420,outp_base=20,outp_dev=20,outp_mdate=2020202020202020,outp_serial=202020202020202020202020,ResetCount=0,LastResetTime=----/--/-- --:--:--,RouterDisconCnt=0,PollingErrCnt=0
 
 * pv, cpv, cpv_minor<br>
   Conditioner and controller protocol version. Duplicate information from /aircon/get_model_info
@@ -393,6 +395,38 @@ ret=OK,mondata=pv=3.20,cpv=3,cpv_minor=20,mac=204ef6663d8a,fan=303532,tap=35,mod
 * gx??<br>
   Not verified, but it's easy to see that these are raw hex responses of respective FXxx commands (protocol v3+).
 gx00=0000,gx01=0000,gx02=00000000,gx03=0000,gx04=0000,gx05=0000,gx06=30303030,gx07=00000000,gx08=00000000,gx09=00000000,gx0A=00000000,gx0B=0000,gx0C
+* fdir_ud<br>
+TBD
+* f_dir_lr=00<BR>
+TBD
+* prod_model<BR>
+  Raw hexadecimal representation of model number string, reported by [FU05](S21-Protocol#fu05-command) with trailing FF bytes omitted
+* prod_site<BR>
+  TBD
+* prod_line<BR>
+  TBD
+* prod_order<BR>
+  TBD
+* inp_site<BR>
+  TBD
+* inp_base<BR>
+  TBD
+*inp_dev<BR>
+  TBD
+* inp_mdate
+  TBD
+* inp_serial
+  TBD
+* outp_site
+  TBD
+* outp_base
+  TBD
+* outp_dev
+  TBD
+* outp_mdate
+  TBD
+* outp_serial
+  TBD
 
 ### /aircon/get_timer
 Response:
