@@ -419,7 +419,7 @@ TBD
   Indoor unit manufacture date ??? Raw hexadecimal representation of bytes 4...11, reported by [FU35](S21-Protocol#fu35-command)
 * inp_serial
   TBD
-* outp_site
+* outp_site=[2 bytex hes]<br>
   Raw hexadecimal representation of bytes 0...1, reported by [FU45](S21-Protocol#fu45-command)
 * outp_base
   TBD
