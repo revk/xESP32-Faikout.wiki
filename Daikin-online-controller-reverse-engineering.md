@@ -397,6 +397,8 @@ ret=OK,mondata=pv=3.40,cpv=3,cpv_minor=40,mac=204ef6663d8a,fan=303532,tap=35,mod
 * gx??<br>
   Not verified, but it's easy to see that these are raw hex responses of respective FXxx commands (protocol v3+).
 gx00=0000,gx01=0000,gx02=00000000,gx03=0000,gx04=0000,gx05=0000,gx06=30303030,gx07=00000000,gx08=00000000,gx09=00000000,gx0A=00000000,gx0B=0000,gx0C
+* swid=[8 bytes hex]
+  Raw hexadecimal representation of indoor unit firmware version string, reported by bytes 0...7 of [VS000M](S21-Protocol#vs000m-command)
 * fdir_ud<br>
 TBD
 * f_dir_lr<BR>
