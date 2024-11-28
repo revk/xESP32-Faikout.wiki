@@ -574,6 +574,8 @@ Response code: GR, payload length: 4 bytes
   * '1' - '5' - Manual setting in order: Upper position, high middle position, middle position, low middle position, lower position
 * bytes 1 - 3 - always '0' ASCII, reserved.
 
+## Extension constant field reading commands (FU\*\*)
+
 ### FU00 command
 Special modes availability flags
 Response code: GU00, payload length: 32 bytes<br>
@@ -618,6 +620,9 @@ Contains conditioner model name, spelled in ASCII, not backwards. The actual str
 Example payload from FTXA35C2V1B:<br>
 0x46 0x54 0x58 0x41 0x33 0x35 0x43 0x32 0x56 0x31 0x42 0x53 0x20 0x20 0x20 0x20 0x20 0x20 0x20 0x20 0x20 0x20 0xFF 0xFF 0xFF 0xFF 0xFF 0xFF 0xFF 0xFF 0xFF 0xFF<BR>
 On some units the response appears to be all spaces: https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2395086066
+
+### FU15 command
+
 
 ### FY00 command
 Protocol version (v3 and beyond)<br>
@@ -739,7 +744,7 @@ Bit-field as ASCII string. Represents the state of the unit with regards to the 
 
 Whenever the compressor stops for any reason (besides defrost) or if restarting after a power outage, it enters "[3 minutes standby][^3-min-standby]" and will not resume operation until a 3 minutes period has passed.
 
-#### Response payload examples
+**Response payload examples**
 
 | Wire order | Reverse order    | Meaning                                                  |
 | ---------- | ---------------- | -------------------------------------------------------- |
