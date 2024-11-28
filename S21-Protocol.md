@@ -574,7 +574,7 @@ Response code: GR, payload length: 4 bytes
   * '1' - '5' - Manual setting in order: Upper position, high middle position, middle position, low middle position, lower position
 * bytes 1 - 3 - always '0' ASCII, reserved.
 
-## Extension constant field reading commands (FU\*\*)
+## Extension field reading commands "U" (FU\*\*)
 
 ### FU00 command
 Special modes availability flags
@@ -623,6 +623,16 @@ On some units the response appears to be all spaces: https://github.com/revk/ESP
 
 ### FU15 command
 
+### FU25 command
+
+### FU35 command
+
+### FU45 command
+
+## Extension field reading commands "X" (FX\*\*)
+Returned as "gx\*\*" by [/aircon/get_monitordata](https://github.com/revk/ESP32-Faikin/wiki/Daikin-online-controller-reverse-engineering#airconget_monitordata), purpose unknown.
+
+## Extension field reading commands "Y" (FY\*\*)
 
 ### FY00 command
 Protocol version (v3 and beyond)<br>
@@ -645,21 +655,6 @@ Response code: GY20, payload length: 4 bytes
 The returned value is an 4-byte hexadecimal string of unknown purpose.<br>
 BRP069B41 controller only queries this command once in lifetime. Therefore it clearly has to do with A/C identification.
 Example payload from FTXF20D5V1B: {'E', '4', '0', '2'}
-
-### M command
-Response code: M, payload size: 4 bytes. 5 bytes total.<br>
-One of rare, perhaps very old, commands, whose code only consists of one byte.Unknown for sure, but looks like model code for protocol v0. According to https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2313256060<br>
-The command is supported in v2+ protocols, but the only seen reply is 'MFFFF' (ASCII). The controller doesn't seem to do anything about the payload.<br>
-
-### VS000M command
-Indoor unit firmware version<br>
-Response code: VS, payload size: 14 bytes<BR>
-
-* Bytes 0 - 7 - firmware version in text format in reversed ASCII as usual. Shown as "Indoor unit software" on "Indoor unit" page by Onecta app when using new cloud-only controller. Info provided by [@nikbyte](https://github.com/revk/ESP32-Faikin/issues/342) using FTXA35C2V1B's integrated controller.
-* Bytes 8 - 13 - Always read as '00000M' again in reversed ASCII.
-
-Example payload: 0x31 0x30 0x31 0x37 0x31 0x30 0x32 0x32 0x4D 0x30 0x30 0x30 0x30 0x30 ; firmware version "22017101"<br>
-This command is only polled once. BRP069B41 controller also polls this command, but no HTTP API endpoints are known to expose this information.
 
 ## Sensor reading commands (R*)
 
@@ -763,6 +758,24 @@ Queried by BRP069C, seemingly static, meaning unknown.
 ### Rz72 command
 
 Queried by BRP069C, seemingly static, meaning unknown.
+
+## Miscellaneous commands
+
+### M command
+Response code: M, payload size: 4 bytes. 5 bytes total.<br>
+One of rare, perhaps very old, commands, whose code only consists of one byte.Unknown for sure, but looks like model code for protocol v0. According to https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2313256060<br>
+The command is supported in v2+ protocols, but the only seen reply is 'MFFFF' (ASCII). The controller doesn't seem to do anything about the payload.<br>
+
+### VS000M command
+Indoor unit firmware version<br>
+Response code: VS, payload size: 14 bytes<BR>
+
+* Bytes 0 - 7 - firmware version in text format in reversed ASCII as usual. Shown as "Indoor unit software" on "Indoor unit" page by Onecta app when using new cloud-only controller. Info provided by [@nikbyte](https://github.com/revk/ESP32-Faikin/issues/342) using FTXA35C2V1B's integrated controller.
+* Bytes 8 - 13 - Always read as '00000M' again in reversed ASCII.
+
+Example payload: 0x31 0x30 0x31 0x37 0x31 0x30 0x32 0x32 0x4D 0x30 0x30 0x30 0x30 0x30 ; firmware version "22017101"<br>
+This command is only polled once. BRP069B41 controller also polls this command, but no HTTP API endpoints are known to expose this information.
+
 
 ## F/G Responses
 
