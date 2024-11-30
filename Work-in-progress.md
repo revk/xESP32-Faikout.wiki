@@ -8,7 +8,9 @@ New software is normally updated automatically. But there are three levels of re
 2. *Beta* release, more often, tested first, new features - you can set your unit to load *beta* releases.
 3. *Test* live builds, this is on `test.revk.uk` and may not be stable, only use if I ask you to by changing `otahost`.
 
-## 2024-11 Beta
+## 2024-12 Beta
+
+## 2024-11 Release
 
 - Configurable `homeassistant` prefix
 - Updated logic for HA config, was being sent before seeing all sensors
