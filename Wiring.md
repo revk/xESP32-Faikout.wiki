@@ -9,7 +9,7 @@ There are multiple ways to connect to the Faikin module to your Air-Con.
 * `S21` is the primary method of connecting to the Faikin. 
 * `X403` is similar to 'S21' but is not electrically isolated.
 * `X50A` requires another connector 'S35' for power.
-* `CN_WIRED` is the latest supported connector and may support all units.
+* `CN_WIRED` is the latest supported connector and is still under development.
 
 # `S21` Connector
 
@@ -67,7 +67,7 @@ Another approach is "jumper wires" using header pins or sockets, e.g
 
 <img src=https://github.com/revk/ESP32-Faikin/assets/996983/45a4cb59-da3f-47ab-9d0b-f99bdbcca763 width=50%><img src=https://github.com/revk/ESP32-Faikin/assets/996983/6e062178-7fac-4f75-885e-fb7f1060f89e width=50%>
 
-## `X403` Connector
+# `X403` Connector
 
 **!!WARNING!!** This connector is known to have high voltages present. Use at your own risk!
 
@@ -75,14 +75,36 @@ The proper way interface this connector to your Faikin is with a Daikin `S21` ad
 
 Some have found [success](https://github.com/revk/ESP32-Faikin/issues/208) and others have had [issues](https://github.com/revk/ESP32-Faikin/issues/134) using `S403`.
 
-## `X50A` Connector
+# `X50A` Connector
 
 For `X50A` you need power from `X35A` as well. More information can be found [here](https://github.com/revk/ESP32-Faikin/discussions/283).
 
 <img src=https://github.com/revk/ESP32-Faikin/assets/996983/ab18e1a4-45ad-4b61-9ce7-5dfeefffdfa1 width=55%>
 
-<img src=https://github.com/revk/ESP32-Faikin/assets/996983/992e6057-9ac9-4c6b-abab-93d5e45aa2b0 width=30% align=right>
+<img src=https://github.com/revk/ESP32-Faikin/assets/996983/992e6057-9ac9-4c6b-abab-93d5e45aa2b0 width=31% align=right>
 
-## `CN_WIRED` Connector
+# `CN_WIRED` Connector
 
-Coming soon!
+This is the newest supported protocol and there may be issues or unsupported features. This protocol may need a pull-up on the `Data - To Faikin` pin (Faikin pin-2) which is present on newer Faikins. There is an [issue](https://github.com/revk/ESP32-Faikin/issues/240) that has information about and the current state of Faikin's CN_WIRED protocol.
+
+<img src='https://github.com/user-attachments/assets/bd861772-f73b-4abd-b0ba-bf6e1127018e' width=49%>
+
+## Cabling
+
+<img src='https://github.com/user-attachments/assets/c595f0b7-2784-4ef2-92dd-6cf86397cc97' width=40% align=right>
+
+From a single sample the following is true... `CN_WIRED` is a [JST PH Series](https://www.mattmillman.com/info/crimpconnectors/common-jst-connector-types/#ph) connector and is wired to a Faikin as shown below. Don't worry that the `CN_WIRED` voltage is greater than 12V, Faikin supports 4-36V on it's 12V pin.
+
+|Faikin Pin|Meaning|CN_WIRED Pin|
+|----------|-------|------------|
+|1|5V - Used translate logic levels|1|
+|2|Data - To Faikin|4|
+|3|Data - From Faikin|2|
+|4|12V - Used to power Faikin|5|
+|5|GND|3|
+
+Once you have connected your Faikin be sure to disable **_Do not try CN_WIRED protocol (nocnwired)_** setting. This is required for the Faikin to detect your `CN_WIRED` connected Aircon.
+
+**_Note:_** The Pin-1 location differences.
+
+# Latest and greatest connector of your choice
