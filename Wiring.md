@@ -1,12 +1,19 @@
-**!!WARNING!!** Messing about in your air-con unit can be dangerous with live power, and could damage the unit. Take all precautions necessary and you mess with your air-con unit at your own risk! Note, `X403` is a non isolated version of `S21` so if you wire to that your Faikin will be live, so needs to be inside the case somewhere, and don't wire anything while the power is on... See [X403](https://github.com/revk/ESP32-Faikin/issues/208).
+**!!WARNING!!** Messing about in your air-con unit can be dangerous with live power, and could damage the unit. Take all precautions necessary and you mess with your air-con unit at your own risk! Note, `X403` is a non isolated version of `S21` so if you wire to that your Faikin will be live, so needs to be inside the case somewhere, and don't wire anything while the power is on... See [`X403`](https://github.com/revk/ESP32-Faikin/issues/208).
 
 This is somewhere to collect comments and advice on wiring, leads, plugs/sockets, etc.
 
-There are multiple ways to connect to the Faikin module with the primary being 'S21'. Similar to 'S21' is the **UN-ISOLATED** X403 connector. 'X50' is another way to connect your Faikin. Its uses a different protocol from 'S21'. The newest of the bunch is the 'CN_WIRED' connector which is yet another protocol.
+# Connecting 
 
-# S21 Connector
+There are multiple ways to connect to the Faikin module to your Air-Con.
 
-The main connection to the Faikin module is S21, which will usually have 4 or 5 wires, wired 1:1 from S21 to Faikin.
+* `S21` is the primary method of connecting to the Faikin. 
+* `X403` is similar to 'S21' but is not electrically isolated.
+* `X50A` requires another connector 'S35' for power.
+* `CN_WIRED` is the latest supported connector and may support all units.
+
+# `S21` Connector
+
+The main connection to the Faikin module is `S21`, which will usually have 4 or 5 wires, wired 1:1 from `S21` to Faikin.
 
 |Pin|Meaning|
 |---|-------|
@@ -24,11 +31,11 @@ A JST EH Male 5 Way Connector is present on the Faikin.
 
 If you have the existing Daikin wifi unit on a cable with 5 pin `S21` plug, it is simply a matter of changing it to the `Faikin` module. However, in other cases you may need to make/obtain a cable and connect to your air-con unit, and it is possible to use both the `Faikin` and the Daikin wifi unit at the same time.
 
-The S21 cable is *one to one* wired, i.e. Pin 1 to Pin 1. Note that Pin 5 is ⏚.
+The `S21` cable is *one to one* wired, i.e. Pin 1 to Pin 1. Note that Pin 5 is ⏚.
 
-On older models, the S21 plug that is therefore needed is a JST EH Female Connector, 2.5mm Pitch, 5 Way, 1 Row.
+On older models, the `S21` plug that is therefore needed is a JST EH Female Connector, 2.5mm Pitch, 5 Way, 1 Row.
 
-On newer models, the S21 plug is a smaller JST PAP Male Connector with 2mm Pitch.
+On newer models, the `S21` plug is a smaller JST PAP Male Connector with 2mm Pitch.
 
 It is also possible, in most cases, to use *jumper wire*, which is a quick and easy way to connect.
 
@@ -48,7 +55,7 @@ JST crimping tools are generally expensive, other alternatives, such as the ENGI
 | Female Crimp Terminal (EH) | SEH-001T-P0.6 or BEH-001T-P0.6 | [123-5946](https://uk.rs-online.com/web/p/crimp-contacts/1235946) (min qty 250) [311-6439](https://uk.rs-online.com/web/p/crimp-contacts/3116439) (min qty 100) | [455-1042-1-ND](https://www.digikey.co.uk/en/products/detail/jst-sales-america-inc/SEH-001T-P0-6/527267) | |
 | 12" EH Lead | ASEHSEH22K305 | | [455-3104-ND](https://www.digikey.co.uk/en/products/detail/jst-sales-america-inc/ASEHSEH22K305/6009480) | |
 | 6" EH Lead | ASEHSEH22K152 | | [455-3103-ND](https://www.digikey.co.uk/en/products/detail/jst-sales-america-inc/ASEHSEH22K152/6009479) | |
-| Female Connector (PH) | PAP-05V-S | | [455-1489-ND](https://www.digikey.co.uk/en/products/detail/jst-sales-america-inc/PAP-05V-S/759977) | Used on some newer S21 connectors |
+| Female Connector (PH) | PAP-05V-S | | [455-1489-ND](https://www.digikey.co.uk/en/products/detail/jst-sales-america-inc/PAP-05V-S/759977) | Used on some newer `S21` connectors |
 | Female Crimp Terminal (PH) | SPHD-001T-P0.5 | | [455-1325-1-ND](https://www.digikey.co.uk/en/products/detail/jst-sales-america-inc/SPHD-001T-P0-5/608766) | |
 | 12" PH Lead | APAPA22K305 | | [455-3086-ND](https://www.digikey.co.uk/en/products/detail/jst-sales-america-inc/APAPA22K305/6009462) | |
 | 6" PH Lead | APAPA22K152 | | [455-3085-ND](https://www.digikey.co.uk/en/products/detail/jst-sales-america-inc/APAPA22K152/6009461) | |
@@ -60,20 +67,22 @@ Another approach is "jumper wires" using header pins or sockets, e.g
 
 <img src=https://github.com/revk/ESP32-Faikin/assets/996983/45a4cb59-da3f-47ab-9d0b-f99bdbcca763 width=50%><img src=https://github.com/revk/ESP32-Faikin/assets/996983/6e062178-7fac-4f75-885e-fb7f1060f89e width=50%>
 
-## X403 Connector
+## `X403` Connector
 
 **WARNING** This connector is known to have high voltages present. Use at your own risk!
 
 The proper way interface this connector to your Faikin is with a Daikin `S21` adapter board, as the `S403` is not isolated. This [link](https://community.openenergymonitor.org/t/hack-my-heat-pump-and-publish-data-onto-emoncms/2551/99) has some more details of the `S403` connector.
 
-Some have found [success](https://github.com/revk/ESP32-Faikin/issues/208) and others have had [issues](https://github.com/revk/ESP32-Faikin/issues/134) using 'S403'.
+Some have found [success](https://github.com/revk/ESP32-Faikin/issues/208) and others have had [issues](https://github.com/revk/ESP32-Faikin/issues/134) using `S403`.
 
-## X50 Connector
+## `X50A` Connector
 
-For `X50A` you need power from `X35A` as well.
+For `X50A` you need power from `X35A` as well. 
 
 <img src=https://github.com/revk/ESP32-Faikin/assets/996983/ab18e1a4-45ad-4b61-9ce7-5dfeefffdfa1 width=55%>
 
 <img src=https://github.com/revk/ESP32-Faikin/assets/996983/992e6057-9ac9-4c6b-abab-93d5e45aa2b0 width=30% align=right>
 
-## CN_WIRED Connector
+## `CN_WIRED` Connector
+
+Coming soon!
