@@ -1,8 +1,12 @@
+**!!WARNING!!** Messing about in your air-con unit can be dangerous with live power, and could damage the unit. Take all precautions necessary and you mess with your air-con unit at your own risk! Note, `X403` is a non isolated version of `S21` so if you wire to that your Faikin will be live, so needs to be inside the case somewhere, and don't wire anything while the power is on... See [X403](https://github.com/revk/ESP32-Faikin/issues/208).
+
 This is somewhere to collect comments and advice on wiring, leads, plugs/sockets, etc.
 
-# Connector
+There are multiple ways to connect to the Faikin module with the primary being 'S21'. Similar to 'S21' is the **UN-ISOLATED** X403 connector. 'X50' is another way to connect your Faikin. Its uses a different protocol from 'S21'. The newest of the bunch is the 'CN_WIRED' connector which is yet another protocol.
 
-The connection to the Faikin module is S21, which will usually have 4 or 5 wires, wired 1:1 from S21 to Faikin.
+# S21 Connector
+
+The main connection to the Faikin module is S21, which will usually have 4 or 5 wires, wired 1:1 from S21 to Faikin.
 
 |Pin|Meaning|
 |---|-------|
@@ -12,7 +16,7 @@ The connection to the Faikin module is S21, which will usually have 4 or 5 wires
 |4|12V, or 14V, or some such - used to power Faikin|
 |5|GND|
 
-# Cabling
+## Cabling
 
 <img src='https://github.com/user-attachments/assets/7353363a-e435-4ccf-a333-1b3652969e84' align=right width=25%>
 
@@ -50,18 +54,26 @@ JST crimping tools are generally expensive, other alternatives, such as the ENGI
 | 6" PH Lead | APAPA22K152 | | [455-3085-ND](https://www.digikey.co.uk/en/products/detail/jst-sales-america-inc/APAPA22K152/6009461) | |
 | Jumper wire | | | | [Amazon](https://www.amazon.co.uk/dp/B01EV70C78) and many others |
 
-**WARNING** Messing about in your air-con unit can be dangerous with live power, and could damage the unit. Take all precautions necessary and you mess with your air-con unit at your own risk! Note, `X403` is a non isolated version of `S21` so if you wire to that your Faikin will be live, so needs to be inside the case somewhere, and don't wire anything while the power is on... See [X403](https://github.com/revk/ESP32-Faikin/issues/208).
-
 There have been various discussions on this - Daikin appear to have a *standard* connector that is `S21`. They seem to have this in models that even have build in WiFi modules (see image). You need a JST-EH 5 way connector for `S21`. However the module can also be wired to units that have an `X50A` connector, with slightly different cabling. The discussions have various comments on this, but please do ask.
 
 Another approach is "jumper wires" using header pins or sockets, e.g
 
 <img src=https://github.com/revk/ESP32-Faikin/assets/996983/45a4cb59-da3f-47ab-9d0b-f99bdbcca763 width=50%><img src=https://github.com/revk/ESP32-Faikin/assets/996983/6e062178-7fac-4f75-885e-fb7f1060f89e width=50%>
 
-It is also possible to connect to the `S403` connector. The proper way to do this is with a Daikin `S21` adapter board, as the `S403` is not isolated, and use directly could be dangerous. This [link](https://community.openenergymonitor.org/t/hack-my-heat-pump-and-publish-data-onto-emoncms/2551/99) has some more details of the `S403` connector, as well as [issue 134](https://github.com/revk/ESP32-Faikin/issues/134).
+## X403 Connector
 
-<img src=https://github.com/revk/ESP32-Faikin/assets/996983/992e6057-9ac9-4c6b-abab-93d5e45aa2b0 width=35% align=right>
+**WARNING** This connector is known to have high voltages present. Use at your own risk!
+
+The proper way interface this connector to your Faikin is with a Daikin `S21` adapter board, as the `S403` is not isolated. This [link](https://community.openenergymonitor.org/t/hack-my-heat-pump-and-publish-data-onto-emoncms/2551/99) has some more details of the `S403` connector.
+
+Some have found [success](https://github.com/revk/ESP32-Faikin/issues/208) and others have had [issues](https://github.com/revk/ESP32-Faikin/issues/134) using 'S403'.
+
+## X50 Connector
 
 For `X50A` you need power from `X35A` as well.
 
 <img src=https://github.com/revk/ESP32-Faikin/assets/996983/ab18e1a4-45ad-4b61-9ce7-5dfeefffdfa1 width=55%>
+
+<img src=https://github.com/revk/ESP32-Faikin/assets/996983/992e6057-9ac9-4c6b-abab-93d5e45aa2b0 width=30% align=right>
+
+## CN_WIRED Connector
