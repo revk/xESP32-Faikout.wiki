@@ -106,5 +106,3 @@ From a single sample the following is true... `CN_WIRED` is a [JST PH Series](ht
 Once you have connected your Faikin be sure to disable **_Do not try CN_WIRED protocol (nocnwired)_** setting. This is required for the Faikin to detect your `CN_WIRED` connected Aircon.
 
 **_Note:_** The Pin-1 location differences.
-
-# Latest and greatest connector of your choice
