@@ -69,7 +69,7 @@ Another approach is "jumper wires" using header pins or sockets, e.g
 
 ## `X403` Connector
 
-**WARNING** This connector is known to have high voltages present. Use at your own risk!
+**!!WARNING!!** This connector is known to have high voltages present. Use at your own risk!
 
 The proper way interface this connector to your Faikin is with a Daikin `S21` adapter board, as the `S403` is not isolated. This [link](https://community.openenergymonitor.org/t/hack-my-heat-pump-and-publish-data-onto-emoncms/2551/99) has some more details of the `S403` connector.
 
@@ -77,7 +77,7 @@ Some have found [success](https://github.com/revk/ESP32-Faikin/issues/208) and o
 
 ## `X50A` Connector
 
-For `X50A` you need power from `X35A` as well. 
+For `X50A` you need power from `X35A` as well. More information can be found [here](https://github.com/revk/ESP32-Faikin/discussions/283).
 
 <img src=https://github.com/revk/ESP32-Faikin/assets/996983/ab18e1a4-45ad-4b61-9ce7-5dfeefffdfa1 width=55%>
 
