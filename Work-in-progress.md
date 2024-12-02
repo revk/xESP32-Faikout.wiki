@@ -10,6 +10,9 @@ New software is normally updated automatically. But there are three levels of re
 
 ## 2024-12 Beta
 
+- Added extra info to settings (SSID, RSSI, etc)
+- Possible fix for C3 build GPIO checks
+
 ## 2024-11 Release
 
 - Configurable `homeassistant` prefix
