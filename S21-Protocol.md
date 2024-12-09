@@ -708,7 +708,7 @@ The Rz command family contains a number of extra queriable data fields (with a 2
 
 Bit-field as ASCII string. Represents the state of the unit.
 
-* 0x01: *Unknown, not observed yet*
+* 0x01: Powerful mode
 * 0x02: Defrost in progress
 * 0x04: Refrigerant valve to this unit open (meaning it is actively heating or cooling)
 * 0x08: Unit online, whether or not it uses the compressor
@@ -717,13 +717,14 @@ Bit-field as ASCII string. Represents the state of the unit.
 > [!NOTE]
 > It's not clear yet whether a unit that is offline will still register that the defrost sequence is in progress.
 
-| Wire order | Reverse order | Meaning                                          |
-| ---------- | ------------- | ------------------------------------------------ |
-| "SzB200"   | 00            | Unit is turned off                               |
-| "SzB280"   | 08            | Unit is turned on and idle                       |
-| "SzB2C0"   | 0C (08+04)    | Unit is turned on and actively heating/cooling   |
-| "SzB2A0"   | 0A (08+02)    | Unit is turned on and defrost is starting/ending |
-| "SzB2E0"   | 0E (08+04+02) | Unit is turned on and cooling for defrost        |
+| RzB3 response | Rectified | Bitfield      | Bitfield meaning               | Meaning                              |
+| ------------- | --------- | ------------- | ------------------------------ | ------------------------------------ |
+| SzB300        | 00        | `0b0000_0000` | (Not online)                   | Indoor unit is turned off            |
+| SzB380        | 08        | `0b0000_1000` | Online                         | Unit is idle (or in fan-only mode)   |
+| SzB2C0        | 0C        | `0b0000_1100` | Online + Active                | Unit is actively heating/cooling     |
+| SzB2D0        | 0D        | `0b0000_1101` | Online + Active + Powerful     | Unit is heating/cooling "at max capacity"|
+| SzB2A0        | 0A        | `0b0000_1010` | Online + Defrost               | Defrost sequence starting/ending     |
+| SzB2E0        | 0E        | `0b0000_1110` | Online + Active + Defrost      | Defrost sequence in progress (unit is cooling)|
 
 ### RzC3 command: System state
 
