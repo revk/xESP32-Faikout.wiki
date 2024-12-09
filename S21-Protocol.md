@@ -714,17 +714,15 @@ Bit-field as ASCII string. Represents the state of the unit.
 * 0x08: Unit online, whether or not it uses the compressor
 	* The unit reads as offline if it is turned off or if its current mode conflicts with the compressor (i.e: trying to use fan mode while the compressor is heating)
 
-> [!NOTE]
-> It's not clear yet whether a unit that is offline will still register that the defrost sequence is in progress.
-
-| RzB3 response | Rectified | Bitfield      | Bitfield meaning               | Meaning                              |
+| RzB2 response | Rectified | Bitfield      | Bitfield meaning               | Meaning                              |
 | ------------- | --------- | ------------- | ------------------------------ | ------------------------------------ |
-| SzB300        | 00        | `0b0000_0000` | (Not online)                   | Indoor unit is turned off            |
-| SzB380        | 08        | `0b0000_1000` | Online                         | Unit is idle (or in fan-only mode)   |
+| SzB200        | 00        | `0b0000_0000` | (Not online)                   | Indoor unit is turned off            |
+| SzB280        | 08        | `0b0000_1000` | Online                         | Unit is idle (or in fan-only mode)   |
 | SzB2C0        | 0C        | `0b0000_1100` | Online + Active                | Unit is actively heating/cooling     |
 | SzB2D0        | 0D        | `0b0000_1101` | Online + Active + Powerful     | Unit is heating/cooling "at max capacity"|
 | SzB2A0        | 0A        | `0b0000_1010` | Online + Defrost               | Defrost sequence starting/ending     |
 | SzB2E0        | 0E        | `0b0000_1110` | Online + Active + Defrost      | Defrost sequence in progress (unit is cooling)|
+| SzB220        | 02        | `0b0000_0010` | Defrost                        | Compressor is defrosting but unit is offline |
 
 ### RzC3 command: System state
 
@@ -745,7 +743,7 @@ Whenever the compressor stops for any reason (besides defrost) or if restarting 
 | Wire order | Reverse order    | Meaning                                                  |
 | ---------- | ---------------- | -------------------------------------------------------- |
 | "SzC340"   | 04               | This unit is actively heating/cooling                    |
-| "SzC380"   | 08               | Defrost sequence, unit is idle                           |
+| "SzC380"   | 08               | Defrost sequence, unit is idle (possibly offline)        |
 | "SzC3C0"   | 0C (0x04 + 0x08) | Defrost sequence, unit is cooling                        |
 | "SzC302"   | 20               | This unit is idle or offline, but other units are online |
 | "SzC310"   | 01               | Compressor just stopped and is unavailable               |
