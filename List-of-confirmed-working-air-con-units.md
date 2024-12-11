@@ -14,12 +14,12 @@ See [Wiring](https://github.com/revk/ESP32-Faikin/wiki/Wiring).
 
 |Model|Description|Notes|
 |-----|-----------|-----|
-|FTXJxxTVMAx|Zena splits|S21 Type B (smaller PAP S21 cable)|
+|FTXJxxTVMAx|Zena splits|S21 Type B cable (smaller PAP S21 socket)|
 |FDYA160AV19|premium inverter ducted|Uses X50A port, Type C cable|
 |FTKSxxLVMA|L-series cooling only|S21 Typa A cable|
 |FTXVxxWVMA|Cora|Standard S21 Typa A cable|
 |FTXMxxQVMA|Cora|Standard S21 Typa A cable|
-|FTXM50WVMA|5kW split system (Australia)|S21 Type B (smaller PAP S21 cable)|
+|FTXMxxWVMA|Alira X split system|S21 Type B cable (smaller PAP S21 socket)|
 |FTXB12BXVJU|Entra wall mount|S21, lead not pre-installed, fits inside the case|
 |FTXJ25MV1BS|Wall mount|Fits inside the case, lead seems to be pre-installed|
 |FTXM20A2V1B|Wall mount|Fits inside the case|
