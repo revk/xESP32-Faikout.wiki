@@ -113,6 +113,7 @@ See [Wiring](https://github.com/revk/ESP32-Faikin/wiki/Wiring).
 |ATXF35D5V1B| Wall-Mount | Model 2022, S21, used original Daikin-Cables from BRP069B41 (4 leads)|
 |FX60GV1B| Wall-Mounted | S21 connector - Tested with ESP8266 fork|
 |FTXB12AXVJU|Wall-Mount (US)|CN_WIRED connector|
+|ATXS25G| Wall-Mounted | S21 connector
 Any not working - please advise.
 |FBQ71C7VEB |Ducted|Has X50 port, but port is disabled - Tried with ESP8266 port - DOES NOT WORK|
 |FTXV35UVMA| Wall-Mount | Native S21. Econo, Powerful, Stream/filter, Sensor mode, Comfort mode, Quiet outdoor all toggle off.
