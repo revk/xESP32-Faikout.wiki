@@ -14,7 +14,7 @@ See [Wiring](https://github.com/revk/ESP32-Faikin/wiki/Wiring).
 
 |Model|Description|Notes|
 |-----|-----------|-----|
-|FDYA160AV19|Ducted system|Uses X50A port|
+|FDYA160AV19|premium inverter ducted|Uses X50A port|
 |FTKSxxLVMA|L-series cooling only|Standard S21 cable|
 |FTXVxxWVMA|Cora|Standard S21 cable|
 |FTXMxxQVMA|Cora|Standard S21 cable|
