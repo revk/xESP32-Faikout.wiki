@@ -119,4 +119,4 @@ Any not working - please advise.
 |FBQ71C7VEB |Ducted|Has X50 port, but port is disabled - Tried with ESP8266 port - DOES NOT WORK|
 |FTXV35UVMA| Wall-Mount | Native S21. Econo, Powerful, Stream/filter, Sensor mode, Comfort mode, Quiet outdoor all toggle off.
 |FTXV60WVMA| Wall-Mount | Native S21. Econo, Powerful, Stream/filter, Sensor mode, Comfort mode, Quiet outdoor all toggle off.
-|FTXS20D3VMW| Wall-Mount | Native S21 (cable not provided), Powerful mode does not work, all other modes ok.
+|FTXS20D3VMW| Wall-Mount 2008 model | Native S21 (cable not provided), Powerful mode does not work, all other modes ok.
