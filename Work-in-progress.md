@@ -13,6 +13,9 @@ New software is normally updated automatically. But there are three levels of re
 - Added extra info to settings (SSID, RSSI, etc)
 - Possible fix for C3 build GPIO checks
 - Hourly `DH1000` to allow outside temp to be reported even when power is off
+- Report changes in `env` as status changes
+- Correct `ble.bat` reporting
+- Add `env` to status if remote set
 
 ## 2024-11 Release
 
