@@ -88,14 +88,11 @@ See [Wiring](https://github.com/revk/ESP32-Faikin/wiki/Wiring).
 |FTXM50PVMA| Wall-Mount | S21 Connector present, used 5x F-F dupont jumper cables |
 |FTXM46RVMZ| Wall-Mount | S403 Connector present, requires 5V signals, used 5x F-F dupont jumper cables then connected to header |
 |CTXA15AW| Stylish Wall-Mount | New S21 PA Connector, needs JST EH to PA (PAP-05V-S) cable |
-|FTXA50C2V1Bx| Stylish Wall-Mount | S21, needs EKRS21, used 30cm 5xF-F Dupont, works with installed original wifi BRP069C4x | 
-|FTXA35C2V1Bx| Stylish Wall-Mount | S21 (new style JST PAP-05V-S connector so requires a cable with that or the EKRS21 to convert it back to JST EH-5; pinout is the same either way). Built-in wifi has its own connector, not S21, so I left that alone. I used EHR-5, BEH-001T-P0.6, PAP-05V-S, SPHD-001T-P0.5 and 24 AWG multicore to make a cable (crimp tool required). Ideal cable length is 35-37cm. There's space underneath the end wiring panel to tape the Faikin to. |
-|FTXA25C2V1Bx| Stylish Wall-Mount | S21 (new style JST PAP-05V-S connector so requires a cable with that or the EKRS21 to convert it back to JST EH-5; pinout is the same either way). Built-in wifi has its own connector, not S21, so I left that alone. I used EHR-5, BEH-001T-P0.6, PAP-05V-S, SPHD-001T-P0.5 and 24 AWG multicore to make a cable (crimp tool required). Ideal cable length is 35-37cm. There's space underneath the end wiring panel to tape the Faikin to. |
+|FTXAxxC2V1Bx| Stylish Wall-Mount | S21 (new style JST PAP-05V-S connector so requires a cable with that or the EKRS21 to convert it back to JST EH-5; pinout is the same either way). Built-in wifi has its own connector, not S21, so I left that alone. I used EHR-5, BEH-001T-P0.6, PAP-05V-S, SPHD-001T-P0.5 and 24 AWG multicore to make a cable (crimp tool required). Ideal cable length is 35-37cm. There's space underneath the end wiring panel to tape the Faikin to. Can alternatively use cable that comes with original wifi BRP069C4x|
 |FTXMxxA2V1B| Perfera 2024 | S21 Connector present |
 |FTXMxxA5V1B| Perfera 2024 | S21 with 2.0mm JST-PA Connector present, space on the right side near the thermistor. |
 |ATX35JV1B| Daikin 'Siesta' Wall-mount | No native S21, used a KRP980B1 wired remote interface board. |
 |FTXS35K3V1B| Wall-mount | Native S21, used an ESP C3 supermini with a transformer from 14Vcc to 5Vcc and a logic TTL converter for Rx and Tx. |
-|FTXA35C2V1B| Stylish Wall-Mount | S21 Connector present |
 |FTKU35BV1MF| Daikin Deluxe (Wall-Mount) | S21 Connector present, used 30cm 5pin JST EHR 2.5mm to Dupont cable. Powerful, Eco+ mode not support |
 |ATXD25A| Siesta Wall-Mount | Used S403 Connector [with a pin-to-pin custom cable](https://github.com/revk/ESP32-Faikin/issues/208#issuecomment-2173356231)|
 |ATXF25E| Siesta Wall-Mount | Used S403 Connector [with a pin-to-pin custom cable](https://github.com/revk/ESP32-Faikin/issues/208#issuecomment-2173356231)|
