@@ -16,6 +16,7 @@ New software is normally updated automatically. But there are three levels of re
 - Report changes in `env` as status changes
 - Correct `ble.bat` reporting
 - Add `env` to status if remote set
+- Work on HA swing modes
 
 ## 2024-11 Release
 
