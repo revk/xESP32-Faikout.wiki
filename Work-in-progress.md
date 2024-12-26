@@ -17,6 +17,7 @@ New software is normally updated automatically. But there are three levels of re
 - Correct `ble.bat` reporting
 - Add `env` to status if remote set
 - Work on HA swing modes
+- Adjusted TCP settings to try and address issues some people have accessing web pages
 
 ## 2024-11 Release
 
