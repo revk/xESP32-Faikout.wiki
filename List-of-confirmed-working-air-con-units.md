@@ -14,7 +14,8 @@ See [Wiring](https://github.com/revk/ESP32-Faikin/wiki/Wiring).
 
 |Model|Description|Notes|
 |-----|-----------|-----|
-|FDYQN140LAV1|Ducted|Uses X50A port, Type C cable. No demand setting available|
+|ATXN25NV1B9|Daikin 'Siesta' Wall-mount|CN_WIRED connector|
+|ATXN35NV1B9|Daikin 'Siesta' Wall-mount|CN_WIRED connector|
 |FTXJxxTVMAx|Zena splits|S21 Type B cable (smaller PAP S21 socket)|
 |FDYA160AV19|premium inverter ducted|Uses X50A port, Type C cable|
 |FTKSxxLVMA|L-series cooling only|S21 Typa A cable|
