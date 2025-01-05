@@ -28,6 +28,8 @@ New software is normally updated automatically. But there are three levels of re
 - Updated logic for HA config, was being sent before seeing all sensors
 - Factory reset on GPIO 21 (pressed 3 times without 3 second gap) - latest boards have GPIO 21 pads on back of board 
 - Added - and + buttons on sliders
+- Bodge `curr_year_heat` to have kWh as first parameter (not reset every year)
+- Add `cmpfreq` to `get_sensor_info`
 
 ## 2024-08/09 Release
 
