@@ -19,6 +19,8 @@ New software is normally updated automatically. But there are three levels of re
 - Add `env` to status if remote set
 - Work on HA swing modes - slight change if horizontal only (now just on/off)
 - GPIO validity check (mainly for C3 build)
+- Typo fix on legacy daikin http
+- Added `/control` as the main control pages which should work even in AP mode
 
 ## 2024-11 Release
 
