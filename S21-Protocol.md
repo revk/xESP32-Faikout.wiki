@@ -178,6 +178,10 @@ If model code, returned by [FC](#fc-command) is '0000' (the case on ATX20KV1B), 
 | [FU02](#fu02-command) | GU02 | 32             | Allowed temperature ranges                         | No  | No  | Yes     | >= v3.01
 | [FU04](#fu04-command) | GU04 | 32             | Unknown                                            | No  | No  | >=v3.20 | >= v3.20 |
 | [FU05](#fu05-command) | GU05 | 32             | Model name                                         | No  | No  | >=v3.40 |  
+| [FU15](#fu15-command) | GU05 | 32             | Production information                             | No  | No  | >=v3.40 |  
+| [FU25](#fu25-command) | GU05 | 32             | Production order                                   | No  | No  | >=v3.40 |  
+| [FU35](#fu35-command) | GU05 | 32             | Indoor unit production information                 | No  | No  | >=v3.40 |  
+| [FU45](#fu45-command) | GU05 | 32             | Outdoor unit production information                | No  | No  | >=v3.40 |  
 | FV                    | GV   |                | Unknown                                            | No ? | No ? | >= v3.01 ? | No  | Found by brute-forcing; tested on FTXF20D5V1B (v3.20), S22ZTES-W (v3.00) and ATX20K2V1B (v2)
 | FX00                  | GX00 | 2              | Unknown                                            | No  | No  | Optional | Yes
 | FX10                  | GX10 | 2              | Unknown                                            | No  | No  | Optional | Yes
@@ -608,26 +612,53 @@ Example payload from FTXF20D5V1B: 0xA0, 0xA0, 0x30 ,0x31, 0x30, 0xFF, 0xFF, 0xFF
 ### FU04 command
 Unknown<br>
 Response code: GU04, payload length: 32 bytes<br>
-Seems to contain very long hexadecimal value, which slowly increases over time. The A/C has been turned off.
+Seems to contain very long hexadecimal value, which slowly increases over time. The A/C has been turned off.<br>
 Example payloads from FTXF20D5V1B:<BR>
 0x36, 0x43, 0x37, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF - non-FF bytes read as 00000000000007C6 (assuming inversion)<BR>
 0x30, 0x44, 0x37, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF - 00000000000007D0
 
 ### FU05 command
-Model name
-Response code: GU05, payload length: 32 bytes
-Contains conditioner model name, spelled in ASCII, not backwards. The actual string length is 22 bytes; remaining 10 bytes are filled with 0xFF
+Model name<br>
+Response code: GU05, payload length: 32 bytes<br>
+Contains conditioner model name, spelled in ASCII, not backwards. The actual string length is 22 bytes; remaining 10 bytes are filled with 0xFF<br>
 Example payload from FTXA35C2V1B:<br>
 0x46 0x54 0x58 0x41 0x33 0x35 0x43 0x32 0x56 0x31 0x42 0x53 0x20 0x20 0x20 0x20 0x20 0x20 0x20 0x20 0x20 0x20 0xFF 0xFF 0xFF 0xFF 0xFF 0xFF 0xFF 0xFF 0xFF 0xFF<BR>
 On some units the response appears to be all spaces: https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2395086066
 
 ### FU15 command
+Production information<br>
+bytes 0..3 - Production site? Looks like some Daikin internal code. Reported as prod_site= by [/aircon/get_model_info](Daikin-online-controller-reverse-engineering#airconget_monitordata)<br>
+bytes 4..9 - Production line? Reported as prod_line= by [/aircon/get_model_info](Daikin-online-controller-reverse-engineering#airconget_monitordata)<br>
+byte 10 - Unknown<br>
+bytes 11..31 - Unused ROM space, contain 0xFF
 
 ### FU25 command
+Production order<br>
+bytes 0..14 - Production order? Reported as prod_order= by [/aircon/get_model_info](Daikin-online-controller-reverse-engineering#airconget_monitordata)<br>
+bytes 15..31 - Unused ROM space, contain 0xFF
 
 ### FU35 command
 
+Perhaps indoor unit production information. It is known that Onecta is capable of displaying indoor and outdoor unit data, but i (Sonic-Amiga) was unable to make BRP069C41 controller working with S21 protocol; so unable to verify Onecta's interpretation of the data.<br>
+
+bytes 0..1 - Reported as prod_inp_site= by [/aircon/get_model_info](Daikin-online-controller-reverse-engineering#airconget_monitordata)<br>
+byte 2 - Reported as prod_inp_base= by [/aircon/get_model_info](Daikin-online-controller-reverse-engineering#airconget_monitordata)<br>
+byte 3 - Reported as prod_inp_dev= by [/aircon/get_model_info](Daikin-online-controller-reverse-engineering#airconget_monitordata)<br>
+bytes 4..11 - Reported as prod_inp_mdate= by [/aircon/get_model_info](Daikin-online-controller-reverse-engineering#airconget_monitordata)<br>
+bytes 12..23 - Reported as prod_inp_serial= by [/aircon/get_model_info](Daikin-online-controller-reverse-engineering#airconget_monitordata)<br>
+bytes 24..31 - Unused ROM space, contain 0xFF
+
 ### FU45 command
+
+Perhaps outdoor unit production information. Similar to the above<br>
+
+bytes 0..1 - Reported as prod_outp_site= by [/aircon/get_model_info](Daikin-online-controller-reverse-engineering#airconget_monitordata)<br>
+byte 2 - Reported as prod_outp_base= by [/aircon/get_model_info](Daikin-online-controller-reverse-engineering#airconget_monitordata)<br>
+byte 3 - Reported as prod_outp_dev= by [/aircon/get_model_info](Daikin-online-controller-reverse-engineering#airconget_monitordata)<br>
+bytes 4..11 - Reported as prod_outp_mdate= by [/aircon/get_model_info](Daikin-online-controller-reverse-engineering#airconget_monitordata)<br>
+bytes 12..23 - Reported as prod_outp_serial= by [/aircon/get_model_info](Daikin-online-controller-reverse-engineering#airconget_monitordata)<br>
+bytes 24..31 - Unused ROM space, contain 0xFF
+
 
 ## Extension field reading commands "X" (FX\*\*)
 Returned as "gx\*\*" by [/aircon/get_monitordata](https://github.com/revk/ESP32-Faikin/wiki/Daikin-online-controller-reverse-engineering#airconget_monitordata), purpose unknown.
