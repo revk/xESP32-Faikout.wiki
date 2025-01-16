@@ -122,3 +122,4 @@ Any not working - please advise.
 |FTXG35EV1BW| Wall-Mount 2007 model | Native S21 (cable not provided), Powerful mode does not work, all other modes ok.
 |FDXM60F9| Slim Ducted | Uses X50 port, requires a cable. Used the one from the previous offical Wifi Unit.
 |GTHT50UV16VZ| Wall-Mounted (Kenya) | S403 connector |
+|FVXMxxFV1B9| Perfera Wall-Mount | (old) S21 Connector - note that it's a slightly bigger connector |
