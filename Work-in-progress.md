@@ -21,6 +21,7 @@ New software is normally updated automatically. But there are three levels of re
 - GPIO validity check (mainly for C3 build)
 - Typo fix on legacy daikin http
 - Added `/control` as the main control pages which should work even in AP mode
+- Added `ac-target` and `ac-home` in status and HA
 
 ## 2024-11 Release
 
