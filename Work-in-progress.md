@@ -10,10 +10,9 @@ New software is normally updated automatically. But there are three levels of re
 
 ## 2025-01 Beta
 
-- Please note, 2024-12-26 for a short period the beta did not work and would break your unit.
 - Added extra info to settings (SSID, RSSI, etc)
 - Possible fix for C3 build GPIO checks
-- Hourly `DH1000` to allow outside temp to be reported even when power is off
+- Hourly S21 `DH1000` poll to allow outside temp to be reported even when power is off
 - Report changes in `env` as status changes
 - Correct `ble.bat` reporting
 - Add `env` to status if remote set
