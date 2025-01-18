@@ -8,7 +8,7 @@ New software is normally updated automatically. But there are three levels of re
 2. *Beta* release, more often, tested first, new features - you can set your unit to load *beta* releases.
 3. *Test* live builds, this is on `test.revk.uk` and may not be stable, only use if I ask you to by changing `otahost`.
 
-## 2024-12 Beta
+## 2025-01 Beta
 
 - Please note, 2024-12-26 for a short period the beta did not work and would break your unit.
 - Added extra info to settings (SSID, RSSI, etc)
