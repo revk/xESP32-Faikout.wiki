@@ -89,7 +89,7 @@ See [Wiring](https://github.com/revk/ESP32-Faikin/wiki/Wiring).
 |FTXM50PVMA| Wall-Mount | S21 Connector present, used 5x F-F dupont jumper cables |
 |FTXM46RVMZ| Wall-Mount | S403 Connector present, requires 5V signals, used 5x F-F dupont jumper cables then connected to header |
 |CTXA15AW| Stylish Wall-Mount | New S21 PA Connector, needs JST EH to PA (PAP-05V-S) cable |
-|FTXAxxC2V1Bx| Stylish Wall-Mount | S21 (new style JST PAP-05V-S connector so requires a cable with that or the EKRS21 to convert it back to JST EH-5; pinout is the same either way). Built-in wifi has its own connector, not S21, so I left that alone. I used EHR-5, BEH-001T-P0.6, PAP-05V-S, SPHD-001T-P0.5 and 24 AWG multicore to make a cable (crimp tool required). Ideal cable length is 35-37cm. There's space underneath the end wiring panel to tape the Faikin to. Can alternatively use cable that comes with original wifi BRP069C4x|
+|FTXAxxC2V1Bx| Stylish Wall-Mount | S21 (new style JST PAP-05V-S connector so requires a cable with that or the EKRS21 to convert it back to JST EH-5; pinout is the same either way). Built-in wifi has its own connector, not S21, so I left that alone. I used EHR-5, BEH-001T-P0.6, PAP-05V-S, SPHD-001T-P0.5 and 22 AUD multicore to make a cable (crimp tool required). Ideal cable length is 35-37cm. There's space underneath the end wiring panel to tape the Faikin to. Can alternatively use cable that comes with original wifi BRP069C4x|
 |FTXMxxA2V1B| Perfera 2024 | S21 Connector present |
 |FTXMxxA5V1B| Perfera 2024 | S21 with 2.0mm JST-PA Connector present, space on the right side near the thermistor. |
 |ATX35JV1B| Daikin 'Siesta' Wall-mount | No native S21, used a KRP980B1 wired remote interface board. |
@@ -107,7 +107,7 @@ See [Wiring](https://github.com/revk/ESP32-Faikin/wiki/Wiring).
 |FTXF35E5V1B| Sensira Wall-Mounted | S403 connector |
 |CTXM25RVMA, CTXM35RVMA| Australian indoor wall mounted 2.5/3.5kW Cora unit for R32 multi split system|S403 connector with XAP-10V-1 connector. [Very likely will work on CT(X/K)M(20/25/35/42)RVMA](https://github.com/revk/ESP32-Faikin/issues/208#issuecomment-2277969191) |
 |CTXM85RVMA| NZ indoor wall mounted | S21 connector |
-|CTXM60RVMA| Australian indoor wall mounted 6kW Cora unit for R32 multi split system|S403 connector with [slightly misfitting](https://github.com/revk/ESP32-Faikin/issues/208#issuecomment-2277969191) JST PAP-10V-S connector. Very likely will work also on CT(X/K)M(50/60/71)RVMA|
+|CTXM20RVMA, CTXM60RVMA| Australian indoor wall mounted 6kW Cora unit for R32 multi split system|S403 connector with [slightly misfitting](https://github.com/revk/ESP32-Faikin/issues/208#issuecomment-2277969191) JST PAP-10V-S connector. Very likely will work also on CT(X/K)M(50/60/71)RVMA|
 |FTXS42JV1B| Wall-Mounted | S21 connector - Tested with ESP8266 fork|
 |FTXC35BV1B| Wall-Mount | Model 2019, S21, used original Daikin-Cables from BRP069B41 (4 leads)|
 |ATXF35D5V1B| Wall-Mount | Model 2022, S21, used original Daikin-Cables from BRP069B41 (4 leads)|
