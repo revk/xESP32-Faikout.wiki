@@ -22,7 +22,8 @@ New software is normally updated automatically. But there are three levels of re
 - Added `/control` as the main control pages which should work even in AP mode
 - Added `ac-target` and `ac-home` in status and HA
 - Better handling when settings password is set - i.e. main page no longer allowing settings changes.
-- Note the beta s/w option vanished for a few days in Jan 2025, fixed
+- Note the beta s/w config option vanished for a few days in Jan 2025, fixed
+- ESP IDF 5.4
 
 ## 2024-11 Release
 
