@@ -28,6 +28,7 @@ New software is normally updated automatically. But there are three levels of re
 - Tweak HTML source
 - Added Reboot button
 - Clarify `nofaikinauto` just hides settings
+- New icon, and added favicon
 
 ## 2024-11 Release
 
