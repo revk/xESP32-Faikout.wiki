@@ -29,6 +29,7 @@ New software is normally updated automatically. But there are three levels of re
 - Added Reboot button
 - Clarify `nofaikinauto` just hides settings
 - New icon, and added favicon
+- Reboot/save goes back to main page not settings
 
 ## 2024-11 Release
 
