@@ -24,7 +24,9 @@ New software is normally updated automatically. But there are three levels of re
 - Better handling when settings password is set - i.e. main page no longer allowing settings changes.
 - Note the beta s/w config option vanished for a few days in Jan 2025, fixed
 - ESP IDF 5.4
-- added `margin` to `control` command
+- Added `margin` to `control` command
+- Tweak HTML source
+- Added Reboot button
 
 ## 2024-11 Release
 
