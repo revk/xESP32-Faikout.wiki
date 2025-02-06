@@ -27,6 +27,7 @@ New software is normally updated automatically. But there are three levels of re
 - Added `margin` to `control` command
 - Tweak HTML source
 - Added Reboot button
+- Clarify `nofaikinauto` just hides settings
 
 ## 2024-11 Release
 
