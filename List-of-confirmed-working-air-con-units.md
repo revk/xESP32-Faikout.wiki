@@ -123,3 +123,6 @@ Any not working - please advise.
 |FDXM60F9| Slim Ducted | Uses X50 port, requires a cable. Used the one from the previous offical Wifi Unit.
 |GTHT50UV16VZ| Wall-Mounted (Kenya) | S403 connector |
 |FVXMxxFV1B9| Perfera Wall-Mount | (old) S21 Connector - note that it's a slightly bigger connector |
+|FTXS25K3V1B| Wall Mounted | Used S403 Connector [with a pin-to-pin custom cable](https://github.com/revk/ESP32-Faikin/issues/208#issuecomment-2173356231) |
+|FTXS60GV1B| Wall Mounted | S21, powerful not working [#329](https://github.com/revk/ESP32-Faikin/issues/329)|
+|FTXS20G2V1B| Wall Mounted | S21, powerful not working [#329](https://github.com/revk/ESP32-Faikin/issues/329)|
