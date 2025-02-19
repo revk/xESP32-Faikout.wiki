@@ -30,7 +30,7 @@ New software is normally updated automatically. But there are three levels of re
 - Clarify `nofaikinauto` just hides settings
 - New icon, and added favicon
 - Reboot/save goes back to main page not settings
-- Single press on contacts on the back will now reboot
+- Single press on contacts on the back will now reboot - updated so older boards don'y accidentally reboot
 - BLE Battery % shown on web
 
 ## 2024-11 Release
