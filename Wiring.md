@@ -1,4 +1,5 @@
-**!!WARNING!!** Messing about in your air-con unit can be dangerous with live power, and could damage the unit. Take all precautions necessary and you mess with your air-con unit at your own risk! Note, `X403` is a non isolated version of `S21` so if you wire to that your Faikin will be live, so needs to be inside the case somewhere, and don't wire anything while the power is on... See [`X403`](https://github.com/revk/ESP32-Faikin/issues/208).
+> [!Warning]
+> Messing about in your air-con unit can be dangerous with live power, and could damage the unit. Take all precautions necessary and you mess with your air-con unit at your own risk! Note, `X403` is a non isolated version of `S21` so if you wire to that your Faikin will be live, so needs to be inside the case somewhere, and don't wire anything while the power is on... See [`X403`](https://github.com/revk/ESP32-Faikin/issues/208).
 
 This is somewhere to collect comments and advice on wiring, leads, plugs/sockets, etc.
 
@@ -69,7 +70,8 @@ Another approach is "jumper wires" using header pins or sockets, e.g
 
 # `X403` Connector
 
-**!!WARNING!!** This connector is known to have high voltages present. Use at your own risk!
+> [!Warning]
+> This connector is known to have high voltages present. Use at your own risk!
 
 The proper way interface this connector to your Faikin is with a Daikin `S21` adapter board, as the `S403` is not isolated. This [link](https://community.openenergymonitor.org/t/hack-my-heat-pump-and-publish-data-onto-emoncms/2551/99) has some more details of the `S403` connector.
 
