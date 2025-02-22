@@ -81,10 +81,9 @@ See [Wiring](https://github.com/revk/ESP32-Faikin/wiki/Wiring).
 |FTXR42EV| Wall-Mount | S21 Connector. Everything working correctly except specific humidity modes and outside air renewal of Ururu Sarara models. |
 |FTXR12WVJUW9|Wall-Mount Emura Series| S21 connector. Cable was factory provided. Module easily fits in mounting location for OEM module. |
 |FTXS25LVMA| | S21 Connector present, used 5x F-F dupont jumper cables |
-|FTXA42C2V1BW| Wall Mount | S21 Connector present, used 5x F-F dupont jumper cables and one EKRS21 as the EKRS21 is male and faikin board is male. Took original wifi board out and put faikin in its little hole. Fits very nicely. Had to guess which way round the pinout was. Didn't blow it up the wrong way round, so all good! Probably works with all FTXA**C2V1BW range. All features work. | 
+|FTXA42C2V1BW| Wall Mount | S21 Connector present, used 5x F-F dupont jumper cables and one EKRS21 as the EKRS21 is male and faikin board is male. Took original wifi board out and put faikin in its little hole. Fits very nicely. Had to guess which way round the pinout was. Didnt blow it up the wrong way round, so all good! Probably works with all FTXA**C2V1BW range. All features work. | 
 |FTXNG09AXVJU| | S21 Connector present, joined two s21 (EH) male-to-male cables |
-|FVXMxxA2V1B| Perfera Floor Standing Unit | New S21 PA Connector with pitch 2.0mm. Needs JST-EH5 to PA (JST-PAP-05V-S) cable. Fits in place of the original WiFi module, but also works in parallel of it. |
-|FVXMxxAV1B| Perfera Floor Standing Unit | New S21 PA Connector, needs JST EH to PA (PAP-05V-S) cable (same as new Perfera Wall-Mount). Fits in place of the original WiFi module. Most things working. Not working: Heat+, Floor Warming mode. The Led/Eye brightness can be changed setting noled to false. |
+|FVXMxxA3V1B| Perfera Floor Standing Unit | New S21 PA Connector, needs JST EH to PA (PAP-05V-S) cable (same as new Perfera Wall-Mount). Fits in place of the original WiFi module. Most things working. Not working: Heat+, Floor Warming mode. The Led/Eye brightness can be changed setting noled to false. |
 |FTKS35CVMB8| Wall-Mount | Old Model(2004) S21 Connector 5 pin, reversed connector orientation. |
 |FTXS40JVLT| Wall-Mount | S21 |
 |FTXM50PVMA| Wall-Mount | S21 Connector present, used 5x F-F dupont jumper cables |
