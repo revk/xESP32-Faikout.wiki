@@ -10,6 +10,8 @@ New software is normally updated automatically. But there are three levels of re
 
 ## 2025-02 Beta
 
+- Show BLE values before BLE device is seen so no refresh needed
+
 ## 2025-02-22 Release
 
 - Added extra info to settings (SSID, RSSI, etc)
