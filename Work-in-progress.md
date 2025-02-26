@@ -10,7 +10,8 @@ New software is normally updated automatically. But there are three levels of re
 
 ## 2025-02 Beta
 
-- Show BLE values before BLE device is seen so no refresh needed
+- Show BLE values before BLE device is seen so no refresh needed.
+- Basic Faikin controls (not time or BLE select) even when password set - use `nofaikinauto` to hide totally.
 
 ## 2025-02-22 Release
 
