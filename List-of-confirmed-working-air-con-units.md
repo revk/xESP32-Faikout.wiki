@@ -127,3 +127,4 @@ Any not working - please advise.
 |FTXS25K3V1B| Wall Mounted | Used S403 Connector [with a pin-to-pin custom cable](https://github.com/revk/ESP32-Faikin/issues/208#issuecomment-2173356231) |
 |FTXS60GV1B| Wall Mounted | S21, powerful not working [#329](https://github.com/revk/ESP32-Faikin/issues/329)|
 |FTXS20G2V1B| Wall Mounted | S21, powerful not working [#329](https://github.com/revk/ESP32-Faikin/issues/329)|
+|FDXM25F9/FDXM35F9|Ducted|Needs cable, uses X50A port + X35A for powering the Faikin|
