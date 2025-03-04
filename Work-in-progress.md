@@ -12,6 +12,8 @@ New software is normally updated automatically. But there are three levels of re
 
 - Show BLE values before BLE device is seen so no refresh needed.
 - Basic Faikin controls (not time or BLE select) even when password set - use `nofaikinauto` to hide totally.
+- HA not `frequency` class unless `Hz`
+- More BT Home V2 BLE formats
 
 ## 2025-02-22 Release
 
