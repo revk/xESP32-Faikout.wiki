@@ -14,6 +14,7 @@ New software is normally updated automatically. But there are three levels of re
 - Basic Faikin controls (not time or BLE select) even when password set - use `nofaikinauto` to hide totally.
 - HA not `frequency` class unless `Hz`
 - More BT Home V2 BLE formats
+- HA config to track memory usage (mainly for debug) (`haram`)
 
 ## 2025-02-22 Release
 
