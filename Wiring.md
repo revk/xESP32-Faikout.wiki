@@ -3,6 +3,8 @@
 
 This is somewhere to collect comments and advice on wiring, leads, plugs/sockets, etc.
 
+There are some pre-made cables available through [eBay](https://www.ebay.com.au/itm/186860715796).
+
 # Connecting 
 
 There are multiple ways to connect to the Faikin module to your Air-Con.
@@ -27,6 +29,8 @@ The main connection to the Faikin module is `S21`, which will usually have 4 or 
 ## Cabling
 
 <img src='https://github.com/user-attachments/assets/7353363a-e435-4ccf-a333-1b3652969e84' align=right width=25%>
+
+There are some pre-made cables available through [eBay](https://www.ebay.com.au/itm/186860715796).
 
 A JST EH Male 5 Way Connector is present on the Faikin.
 
