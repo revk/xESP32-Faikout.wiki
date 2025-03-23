@@ -128,3 +128,4 @@ Any not working - please advise.
 |FTXS60GV1B| Wall Mounted | S21, powerful not working [#329](https://github.com/revk/ESP32-Faikin/issues/329)|
 |FTXS20G2V1B| Wall Mounted | S21, powerful not working [#329](https://github.com/revk/ESP32-Faikin/issues/329)|
 |FDXM25F9/FDXM35F9|Ducted|Needs cable, uses X50A port + X35A for powering the Faikin|
+|FTKG60TV| Wall-Mount (India) | S403 connector. Used a [JST-XH (10-pin) to Dupont](https://sharvielectronics.com/product/10pin-jst-xh-female-to-jumper-female-wire-2-54mm-pitch-with-20cm-length/) cable. Cable alterations - * Removed Pin 2,3,7,8,9,10 * Cut off protruding clips  |
