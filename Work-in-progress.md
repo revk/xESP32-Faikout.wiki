@@ -17,6 +17,7 @@ New software is normally updated automatically. But there are three levels of re
 - HA config to track memory usage (mainly for debug) (`haram`)
 - 80MHz PSRAM in ESP32-S3
 - Allow `hadomain` to be blank to make HA link by IP not hostname
+- Added `nohourly` to disable hourly S21 poll (apparently some units *beep*!)
 
 ## 2025-02-22 Release
 
