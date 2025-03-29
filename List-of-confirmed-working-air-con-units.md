@@ -19,7 +19,7 @@ See [Wiring](https://github.com/revk/ESP32-Faikin/wiki/Wiring).
 |FTXJxxTVMAx|Zena splits|S21 Type B cable (smaller PAP S21 socket)|
 |FDYA160AV19|premium inverter ducted|Uses X50A port, Type C cable|
 |FTKSxxLVMA|L-series cooling only|S21 Typa A cable|
-|FTXVxxWVMA|Cora|Standard S21 Typa A cable|
+|FTXVxxWVMA|Cora|Standard S21 Typa A cable. Also known to use Type E S403 cable|
 |FTXMxxQVMA|Cora|Standard S21 Typa A cable|
 |FTXMxxWVMA|Alira X split system|S21 Type B cable (smaller PAP S21 socket)|
 |FTXB12BXVJU|Entra wall mount|S21, lead not pre-installed, fits inside the case|
@@ -101,7 +101,7 @@ See [Wiring](https://github.com/revk/ESP32-Faikin/wiki/Wiring).
 |ATXF25E| Siesta Wall-Mount | Used S403 Connector [with a pin-to-pin custom cable](https://github.com/revk/ESP32-Faikin/issues/208#issuecomment-2173356231)|
 |FTXMxxR2V1B| Perfera Wall-Mount | S21 Connector on upper PCB at the upper side - isolated from mains - PAP connector - 5V supply voltage available and working fine with a ESP32 WROOM |
 |FTXM35R| Perfera Wall-Mount | Used the new S21 JST-PA Connector with 2.0mm pitch, [see pictures for details](https://imgur.com/a/8W8kXKi).
-|FTXV71WVMA| Daikin Cora Reverse Cycle Split System (Australian model) | Direct to S403 connector, no mods needed, 2mm JST Shaved down fits. High Voltage Caution required|
+|FTXV71WVMA| Daikin Cora Reverse Cycle Split System (Australian model) | Direct to S403 connector, no mods needed, 2mm JST Shaved down fits. High Voltage Caution required. Has been known to use Type E S403 cable|
 |ATXC25CV1B| Wall-mount | Native S21, used an ESP C6 with a bump converter from 14Vcc to 5Vcc and a logic TTL converter for Rx and Tx. Not all queries working - getting NAK from S21 for RH/RI/Ra/RL queries |
 |FTXF35C5V1B| Wall-mount 2021/06 | Native S21, the supplied connector did not work. But a set of female to female dupont cables did the job. 
 |FTXG26EV1BW| Wall-Mount | Native S21, the supplied connector did work but a female to female cables required.|
@@ -120,7 +120,7 @@ See [Wiring](https://github.com/revk/ESP32-Faikin/wiki/Wiring).
 Any not working - please advise.
 |FBQ71C7VEB |Ducted|Has X50 port, but port is disabled - Tried with ESP8266 port - DOES NOT WORK|
 |FTXV35UVMA| Wall-Mount | Native S21. Econo, Powerful, Stream/filter, Sensor mode, Comfort mode, Quiet outdoor all toggle off.
-|FTXV60WVMA| Wall-Mount | Native S21. Econo, Powerful, Stream/filter, Sensor mode, Comfort mode, Quiet outdoor all toggle off.
+|FTXV60WVMA| Wall-Mount | Native S21. Econo, Powerful, Stream/filter, Sensor mode, Comfort mode, Quiet outdoor all toggle off. May aslo use Type E S403 cable.
 |FTXS20D3VMW| Wall-Mount 2008 model | Native S21 (cable not provided), Powerful mode does not work, all other modes ok.
 |FTXG35EV1BW| Wall-Mount 2007 model | Native S21 (cable not provided), Powerful mode does not work, all other modes ok.
 |FDXM60F9| Slim Ducted | Uses X50 port, requires a cable. Used the one from the previous offical Wifi Unit.
