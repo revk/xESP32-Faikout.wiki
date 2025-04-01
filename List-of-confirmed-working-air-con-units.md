@@ -22,6 +22,7 @@ See [Wiring](https://github.com/revk/ESP32-Faikin/wiki/Wiring).
 |FTXVxxWVMA|Cora|Standard S21 Typa A cable. Also known to use Type D and Type E S403 cable|
 |FTXMxxQVMA|Cora|Standard S21 Typa A cable|
 |FTXMxxWVMA|Alira X split system|S21 Type B cable (smaller PAP S21 socket)|
+|FTXMxxW2VMA|Alira X split system|S21 Type B cable (smaller PAP S21 socket) [guide here](https://github.com/revk/ESP32-Faikin/wiki/FTXMxxW2VMA-Wiring)|
 |FTXB12BXVJU|Entra wall mount|S21, lead not pre-installed, fits inside the case|
 |FTXJ25MV1BS|Wall mount|Fits inside the case, lead seems to be pre-installed|
 |FTXM20A2V1B|Wall mount|Fits inside the case|
