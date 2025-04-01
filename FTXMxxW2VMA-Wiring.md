@@ -32,12 +32,12 @@ Once it starts to move, then pull it off directly away from the wall - taking ca
 
 There's a single screw here and then it comes off:
 
-![4](https://github.com/user-attachments/assets/91da8ef1-b595-46be-a6c2-d31fd3e3ce8b)
+![controller cover with screw highlighted](https://github.com/user-attachments/assets/91da8ef1-b595-46be-a6c2-d31fd3e3ce8b)
 
 ## Step 5: Locale the S21 port and connect the faikin
 
 This unit uses the **S21 Type B cable (smaller PAP S21 socket)**:
 
-![6](https://github.com/user-attachments/assets/3f6c49a7-a7c1-4ab6-8143-0d5caf1c0054)
-![5](https://github.com/user-attachments/assets/53bc2389-f459-496f-a77b-43d3e3c87c35)
+![unit controller with s21 port](https://github.com/user-attachments/assets/53bc2389-f459-496f-a77b-43d3e3c87c35)
+![unit controller with faikin connected](https://github.com/user-attachments/assets/3f6c49a7-a7c1-4ab6-8143-0d5caf1c0054)
 
