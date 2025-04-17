@@ -89,6 +89,14 @@ For `X50A` you need power from `X35A` as well. More information can be found [he
 
 <img src=https://github.com/revk/ESP32-Faikin/assets/996983/992e6057-9ac9-4c6b-abab-93d5e45aa2b0 width=31% align=right>
 
+**Note that there are two types of X50A sockets out in the wild**
+One type uses a Molex micro-lock connector (these have been seen in ceiling cassette type systems) - these are being called [Type F](https://www.ebay.com.au/itm/186860715796?var=695104515212)
+![IMG_3923](https://github.com/user-attachments/assets/3de9b489-1122-4e19-9d28-059184620aed)
+The other uses a JST EH connector (mostly in ducted systems) - these are being called [Type C](https://www.ebay.com.au/itm/186860715796?var=694922067702)
+![Type C X50A socket](https://github.com/user-attachments/assets/0c6b4ead-5811-4c27-9abf-91460b291b18)
+The X35A sockets are the same on both variations. Both cables are available from [eBay Australia](https://www.ebay.com.au/itm/186860715796)
+
+
 # `CN_WIRED` Connector
 
 This is the newest supported protocol and there may be issues or unsupported features. This protocol may need a pull-up on the `Data - To Faikin` pin (Faikin pin-2) which is present on newer Faikins. There is an [issue](https://github.com/revk/ESP32-Faikin/issues/240) that has information about and the current state of Faikin's CN_WIRED protocol.
