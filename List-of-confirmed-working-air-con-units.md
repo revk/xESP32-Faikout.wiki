@@ -18,6 +18,7 @@ See [Wiring](https://github.com/revk/ESP32-Faikin/wiki/Wiring).
 |ATXN35NV1B9|Daikin 'Siesta' Wall-mount|CN_WIRED connector|
 |FTXJxxTVMAx|Zena splits|S21 Type B cable (smaller PAP S21 socket)|
 |FDYA160AV19|premium inverter ducted|Uses X50A port, Type C cable|
+|FDYAN160AV1|inverter ducted (Australian)|Uses X50A port, Type F cable|
 |FTKSxxLVMA|L-series cooling only|S21 Typa A cable|
 |FTXVxxWVMA|Cora|Standard S21 Typa A cable. Also known to use Type D and Type E S403 cable|
 |FTXMxxQVMA|Cora|Standard S21 Typa A cable|
