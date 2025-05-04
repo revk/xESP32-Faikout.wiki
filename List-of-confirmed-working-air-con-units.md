@@ -22,6 +22,7 @@ See [Wiring](https://github.com/revk/ESP32-Faikin/wiki/Wiring).
 |FTKSxxLVMA|L-series cooling only|S21 Typa A cable|
 |FTXVxxWVMA|Cora|Standard S21 Typa A cable. Also known to use Type D and Type E S403 cable|
 |FTXMxxQVMA|Cora|Standard S21 Typa A cable|
+|FTXMxxUVMA|Alira|S21 Type A cable, may also use Type D
 |FTXMxxWVMA|Alira X split system|S21 Type B cable (smaller PAP S21 socket)|
 |FTXMxxW2VMA|Alira X split system|S21 Type B cable (smaller PAP S21 socket) [guide here](https://github.com/revk/ESP32-Faikin/wiki/FTXMxxW2VMA-Wiring)|
 |FTXB12BXVJU|Entra wall mount|S21, lead not pre-installed, fits inside the case|
