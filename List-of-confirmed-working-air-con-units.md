@@ -15,12 +15,14 @@ See [Wiring](https://github.com/revk/ESP32-Faikin/wiki/Wiring).
 |Model|Description|Notes|
 |-----|-----------|-----|
 |FCAxxxCVMA|Ceiling cassette type|X50A Type F cable (Molex micro-lock socket)|
+|FCAxxCAVMA|Ceiling cassette type|X50A Type F cable (Molex micro-lock socket)|
 |ATXN25NV1B9|Daikin 'Siesta' Wall-mount|CN_WIRED connector|
 |ATXN35NV1B9|Daikin 'Siesta' Wall-mount|CN_WIRED connector|
 |FTXJxxTVMAx|Zena splits|S21 Type B cable (smaller PAP S21 socket)|
 |FDYA160AV19|premium inverter ducted|Uses X50A port, Type C cable|
 |FDYAN160AV1|inverter ducted (Australian)|Uses X50A port, Type F cable|
 |FTKSxxLVMA|L-series cooling only|S21 Typa A cable|
+|FTKSxxKVMA|L-series|S21 Typa A cable|
 |FTXVxxWVMA|Cora|Standard S21 Typa A cable. Also known to use Type D and Type E S403 cable|
 |FTXMxxQVMA|Cora|Standard S21 Typa A cable|
 |FTXMxxUVMA|Alira|S21 Type A cable, may also use Type D
