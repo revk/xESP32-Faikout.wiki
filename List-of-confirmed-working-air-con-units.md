@@ -14,6 +14,11 @@ See [Wiring](https://github.com/revk/ESP32-Faikin/wiki/Wiring).
 
 |Model|Description|Notes|
 |-----|-----------|-----|
+|FTXSxxLVMA| |S1 Type A cable|
+|FTXVxxLVMA|XL series|S21 Type A cable|
+|FTKFxxTVMA|Lite cooling only|S403 Type D cable|
+|FDYQxxxL(A/B)1|Ducted|X50A Type C cable|
+|FDYQNxxxLAV1|Ducted|X50A Type C cable|
 |FTX(N)xxNMVJU|Aurora (Canada)|S403 Type E cable|
 |FTXxxAXVJU|19 Series (Canada)|S21 Type A cable|
 |FCAxxxCVMA|Ceiling cassette type|X50A Type F cable (Molex micro-lock socket)|
