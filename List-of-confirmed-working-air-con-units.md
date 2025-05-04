@@ -14,6 +14,8 @@ See [Wiring](https://github.com/revk/ESP32-Faikin/wiki/Wiring).
 
 |Model|Description|Notes|
 |-----|-----------|-----|
+|FTX(N)xxNMVJU|Aurora (Canada)|S403 Type E cable|
+|FTXxxAXVJU|19 Series (Canada)|S21 Type A cable|
 |FCAxxxCVMA|Ceiling cassette type|X50A Type F cable (Molex micro-lock socket)|
 |FCAxxCAVMA|Ceiling cassette type|X50A Type F cable (Molex micro-lock socket)|
 |ATXN25NV1B9|Daikin 'Siesta' Wall-mount|CN_WIRED connector|
