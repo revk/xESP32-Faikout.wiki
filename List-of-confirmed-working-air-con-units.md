@@ -14,6 +14,7 @@ See [Wiring](https://github.com/revk/ESP32-Faikin/wiki/Wiring).
 
 |Model|Description|Notes|
 |-----|-----------|-----|
+|FCAxxxCVMA|Ceiling cassette type|X50A Type F cable (Molex micro-lock socket)|
 |ATXN25NV1B9|Daikin 'Siesta' Wall-mount|CN_WIRED connector|
 |ATXN35NV1B9|Daikin 'Siesta' Wall-mount|CN_WIRED connector|
 |FTXJxxTVMAx|Zena splits|S21 Type B cable (smaller PAP S21 socket)|
