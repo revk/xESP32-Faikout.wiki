@@ -129,6 +129,7 @@ See [Wiring](https://github.com/revk/ESP32-Faikin/wiki/Wiring).
 |ATXF35D5V1B| Wall-Mount | Model 2022, S21, used original Daikin-Cables from BRP069B41 (4 leads)|
 |FX60GV1B| Wall-Mounted | S21 connector - Tested with ESP8266 fork|
 |FTXB12AXVJU|Wall-Mount (US)|CN_WIRED connector|
+|FTX12AXVJU|Wall-Mount|S21 (Type A - Fits Jumper Cables)|
 |ATXS25G| Wall-Mounted | S21 connector
 |FTM50JV14| Wall-Mounted | S21 socket present, used JST XH2.54MM, Length 20CM, 5P cable, Powerful mode does not work, all other modes ok.
 |FTM35JV14| Wall-Mounted | S21 socket present, used JST XH2.54MM, Length 20CM, 5P cable, Powerful mode not working, all other modes ok.
