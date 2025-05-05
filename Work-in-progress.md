@@ -8,7 +8,7 @@ New software is normally updated automatically. But there are three levels of re
 2. *Beta* release, more often, tested first, new features - you can set your unit to load *beta* releases.
 3. *Test* live builds, this is on `test.revk.uk` and may not be stable, only use if I ask you to by changing `otahost`.
 
-## 2025-02 Beta
+## 2025-05-05 Issue
 
 - Show BLE values before BLE device is seen so no refresh needed.
 - Basic Faikin controls (not time or BLE select) even when password set - use `nofaikinauto` to hide totally.
@@ -19,7 +19,7 @@ New software is normally updated automatically. But there are three levels of re
 - Allow `hadomain` to be blank to make HA link by IP not hostname
 - Added `nohourly` to disable hourly S21 poll (apparently some units *beep*!)
 - `autoe` overall control for auto mode, which also appears as HA switch
-- Faikin Remote operation
+- [Faikin Remote](https://remote.revk.uk/) operation
 
 ## 2025-02-22 Release
 
