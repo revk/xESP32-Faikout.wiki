@@ -150,5 +150,6 @@ Any not working - please advise.
 |FTKG60TV| Wall-Mount (India) | S403 connector. Used a [JST-XH (10-pin) to Dupont](https://sharvielectronics.com/product/10pin-jst-xh-female-to-jumper-female-wire-2-54mm-pitch-with-20cm-length/) cable. Cable alterations - (1) Removed Pin 2,3,7,8,9,10 (2) Cut off protruding clips  |
 |FTYN60GV1A| Wall-Mount | S21 Type A 2.5mm JST-EH |
 |FWT04GATNMV1|Daikin Fan Coil|CN_WIRED connector|
+|FWT04CATNMV1|Fan Coil (wall mounted)|CN_WIRED connector, see [this comment](https://github.com/revk/ESP32-Faikin/issues/240#issuecomment-2854850882) for pinout
 |ADEQ100C2VEB|Ducted|[X50A + X35A](https://github.com/revk/ESP32-Faikin/wiki/Wiring#x50a-connector)|
 |ZFAG60A|Cassette|NOT TESTED. This unit is compatible with BRP069C81, which uses X50A + X35A headers. Any feedback would be appreciated|
