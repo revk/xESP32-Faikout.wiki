@@ -8,6 +8,10 @@ New software is normally updated automatically. But there are three levels of re
 2. *Beta* release, more often, tested first, new features - you can set your unit to load *beta* releases.
 3. *Test* live builds, this is on `test.revk.uk` and may not be stable, only use if I ask you to by changing `otahost`.
 
+## 2025-05 Beta
+
+- Handle swing V with no swing H, and change name from `noswingw` to `noswingv`, what was it `w`?!
+
 ## 2025-05-05 Issue
 
 - Show BLE values before BLE device is seen so no refresh needed.
