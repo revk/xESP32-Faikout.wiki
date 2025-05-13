@@ -12,7 +12,7 @@ New software is normally updated automatically. But there are three levels of re
 
 - Handle swing V with no swing H, and change name from `noswingw` to `noswingv`, what was it `w`?!
 - Added `noecono` option
-- Active scan for name for BLE, may mean some devices change name, sorry.
+- Active scan for name for BLE devices
 
 ## 2025-05-05 Issue
 
