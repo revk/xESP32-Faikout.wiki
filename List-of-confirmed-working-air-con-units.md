@@ -151,5 +151,6 @@ Any not working - please advise.
 |FTYN60GV1A| Wall-Mount | S21 Type A 2.5mm JST-EH |
 |FWT04GATNMV1|Daikin Fan Coil|CN_WIRED connector|
 |FWT04CATNMV1|Fan Coil (wall mounted)|CN_WIRED connector, see [this comment](https://github.com/revk/ESP32-Faikin/issues/240#issuecomment-2854850882) for pinout (the connector on the board is a `JST 2.0 PH 5-pin male` connector)
+|FWT02GT| Daikin Fan Coil | CN_WIR connector interface (slightly different to CN_WIRED)
 |ADEQ100C2VEB|Ducted|[X50A + X35A](https://github.com/revk/ESP32-Faikin/wiki/Wiring#x50a-connector)|
 |ZFAG60A|Cassette|NOT TESTED. This unit is compatible with BRP069C81, which uses X50A + X35A headers. Any feedback would be appreciated|
