@@ -14,6 +14,7 @@ See [Wiring](https://github.com/revk/ESP32-Faikin/wiki/Wiring).
 
 |Model|Description|Notes|
 |-----|-----------|-----|
+|FTXS12WVJU9| Wall mount, Canada | S21 [Type A cable](https://www.ebay.com.au/itm/186860715796?var=694922067700)|
 |FDMA71AV1A| Ducted, New Zealand | X50A port, uses [Type C cable](https://www.ebay.com.au/itm/186860715796?var=694922067702)|
 |FTXSxxLVMA| |S21 [Type A cable](https://www.ebay.com.au/itm/186860715796?var=694922067700)|
 |FTXVxxLVMA|XL series|S21 [Type A cable](https://www.ebay.com.au/itm/186860715796?var=694922067700)|
