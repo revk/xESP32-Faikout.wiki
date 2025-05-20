@@ -16,7 +16,7 @@ See [Wiring](https://github.com/revk/ESP32-Faikin/wiki/Wiring).
 |-----|-----------|-----|
 |FTXSxxLVMA| |S21 Type A cable|
 |FTXVxxLVMA|XL series|S21 Type A cable|
-|FTKFxxTVMA|Lite cooling only|S403 Type D cable|
+|FTKFxxTVMA|Lite cooling only|S403 [Type D](https://www.ebay.com.au/itm/186860715796?var=694922067703)|
 |FDYQxxxL(A/B)1|Ducted|X50A Type C cable|
 |FDYQNxxxLAV1|Ducted|X50A Type C cable|
 |FTX(N)xxNMVJU|Aurora (Canada)|S403 Type E cable|
@@ -30,9 +30,9 @@ See [Wiring](https://github.com/revk/ESP32-Faikin/wiki/Wiring).
 |FDYAN160AV1|inverter ducted (Australian)|Uses X50A port, Type F cable|
 |FTKSxxLVMA|L-series cooling only|S21 Typa A cable|
 |FTKSxxKVMA|L-series|S21 Typa A cable|
-|FTXVxxWVMA|Cora|Standard S21 Typa A cable. Also known to use Type D and Type E S403 cable|
+|FTXVxxWVMA|Cora|Standard S21 Typa A cable. Also known to use [Type D](https://www.ebay.com.au/itm/186860715796?var=694922067703) and Type E S403 cable|
 |FTXMxxQVMA|Cora|Standard S21 Typa A cable|
-|FTXMxxUVMA|Alira|S21 Type A cable, may also use Type D
+|FTXMxxUVMA|Alira|S21 Type A cable, may also use [Type D](https://www.ebay.com.au/itm/186860715796?var=694922067703)
 |FTXMxxWVMA|Alira X split system|S21 Type B cable (smaller PAP S21 socket)|
 |FTXMxxW2VMA|Alira X split system|S21 Type B cable (smaller PAP S21 socket) [guide here](https://github.com/revk/ESP32-Faikin/wiki/FTXMxxW2VMA-Wiring)|
 |FTXB12BXVJU|Entra wall mount|S21, lead not pre-installed, fits inside the case|
@@ -115,12 +115,12 @@ See [Wiring](https://github.com/revk/ESP32-Faikin/wiki/Wiring).
 |ATXF25E| Siesta Wall-Mount | Used S403 Connector [with a pin-to-pin custom cable](https://github.com/revk/ESP32-Faikin/issues/208#issuecomment-2173356231)|
 |FTXMxxR2V1B| Perfera Wall-Mount | S21 Connector on upper PCB at the upper side - isolated from mains - PAP connector - 5V supply voltage available and working fine with a ESP32 WROOM |
 |FTXM35R| Perfera Wall-Mount | Used the new S21 JST-PA Connector with 2.0mm pitch, [see pictures for details](https://imgur.com/a/8W8kXKi).
-|FTXV71WVMA| Daikin Cora Reverse Cycle Split System (Australian model) | Direct to S403 connector, no mods needed, 2mm JST Shaved down fits. High Voltage Caution required. May also use Type A S21. Also known to use Type D and Type E S403 cable|
+|FTXV71WVMA| Daikin Cora Reverse Cycle Split System (Australian model) | Direct to S403 connector, no mods needed, 2mm JST Shaved down fits. High Voltage Caution required. May also use Type A S21. Also known to use [Type D](https://www.ebay.com.au/itm/186860715796?var=694922067703) and Type E S403 cable|
 |ATXC25CV1B| Wall-mount | Native S21, used an ESP C6 with a bump converter from 14Vcc to 5Vcc and a logic TTL converter for Rx and Tx. Not all queries working - getting NAK from S21 for RH/RI/Ra/RL queries |
 |FTXF35C5V1B| Wall-mount 2021/06 | Native S21, the supplied connector did not work. But a set of female to female dupont cables did the job. 
 |FTXG26EV1BW| Wall-Mount | Native S21, the supplied connector did work but a female to female cables required.|
 |FTXG35LV1BW| Wall-Mount | Native S21, cable included and fits inside dedicated compartment| 
-|FTXF35E5V1B| Sensira Wall-Mounted | S403 connector |
+|FTXF35E5V1B| Sensira Wall-Mounted | S403 connector [Outback digital type D cable](https://www.ebay.com.au/itm/186860715796?var=694922067703)
 |CTXM20RVMA, CTXM25RVMA, CTXM35RVMA, CTXM46RVMA,|Australian indoor wall mounted 2.5/3.5kW Cora unit for R32 multi split system| Type D cable (S403 XAP-10 type),  S403 connector with XAP-10V-1 connector. [Very likely will work on CT(X/K)M(20/25/35/42)RVMA](https://github.com/revk/ESP32-Faikin/issues/208#issuecomment-2277969191) |
 |CTXM85RVMA| NZ indoor wall mounted | S21 connector |
 |CTXM20RVMA, CTXM60RVMA, CTXM50RVMA| Australian indoor wall mounted 6kW Cora unit for R32 multi split system|S403 connector with [slightly misfitting](https://github.com/revk/ESP32-Faikin/issues/208#issuecomment-2277969191) JST PAP-10V-S connector. Very likely will work also on CT(X/K)M(60/71)RVMA. CTXM50RVMA basic controls only work not econo, powerful, quiet etc..|
@@ -137,7 +137,7 @@ See [Wiring](https://github.com/revk/ESP32-Faikin/wiki/Wiring).
 Any not working - please advise.
 |FBQ71C7VEB |Ducted|Has X50 port, but port is disabled - Tried with ESP8266 port - DOES NOT WORK|
 |FTXV35UVMA| Wall-Mount | Native S21. Econo, Powerful, Stream/filter, Sensor mode, Comfort mode, Quiet outdoor all toggle off.
-|FTXV60WVMA| Wall-Mount | Native S21. Econo, Powerful, Stream/filter, Sensor mode, Comfort mode, Quiet outdoor all toggle off. Also known to use Type D and Type E S403 cable.
+|FTXV60WVMA| Wall-Mount | Native S21. Econo, Powerful, Stream/filter, Sensor mode, Comfort mode, Quiet outdoor all toggle off. Also known to use [Type D](https://www.ebay.com.au/itm/186860715796?var=694922067703) and Type E S403 cable.
 |FTXS20D3VMW| Wall-Mount 2008 model | Native S21 (cable not provided), Powerful mode does not work, all other modes ok.
 |FTXG35EV1BW| Wall-Mount 2007 model | Native S21 (cable not provided), Powerful mode does not work, all other modes ok.
 |FDXM60F9| Slim Ducted | Uses X50 port, requires a cable. Used the one from the previous offical Wifi Unit.
