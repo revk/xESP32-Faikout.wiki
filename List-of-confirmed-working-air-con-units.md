@@ -41,12 +41,13 @@ See [Wiring](https://github.com/revk/ESP32-Faikin/wiki/Wiring).
 |FTXJ25MV1BS|Wall mount|Fits inside the case, lead seems to be pre-installed|
 |FTXM20A2V1B|Wall mount|Fits inside the case|
 |FTXM25F3V1B9|Ducted|Needs cable, uses X50 port|
-|FTXS12LVJU|Wall-Mount||
-|FTXS09LVJU|Wall-Mount||
-|FTXS24LVJU|Wall-Mount||
-|FTXS25BVMA|Wall-Mount|S21, powerful not working|
-|FTXS25DAVMW|Wall-Mount|S21, powerful not working [#329](https://github.com/revk/ESP32-Faikin/issues/329)|
-|FTXS35D2VMW|Wall-Mount|S21, powerful not working [#329](https://github.com/revk/ESP32-Faikin/issues/329)|
+|ATKSxxE2V1B, ATXSxxE2V1B, FTKSxxD3VML, FTKSxxD3VMW, FTXSxxD3VML, FTXSxxD3VMW, FTKSxxDVMW9, FTXSxxDVMW9|Wall-Mount| S21 [Type A cable](https://www.ebay.com.au/itm/186860715796?var=694922067700) |
+|FTXS12LVJU|Wall-Mount| S21 [Type A cable](https://www.ebay.com.au/itm/186860715796?var=694922067700) |
+|FTXS09LVJU|Wall-Mount| S21 [Type A cable](https://www.ebay.com.au/itm/186860715796?var=694922067700) |
+|FTXS24LVJU|Wall-Mount| S21 [Type A cable](https://www.ebay.com.au/itm/186860715796?var=694922067700) |
+|FTXS25BVMA|Wall-Mount| S21 [Type A cable](https://www.ebay.com.au/itm/186860715796?var=694922067700), powerful not working|
+|FTXSxxDAVMW|Wall-Mount|S21 [Type A cable](https://www.ebay.com.au/itm/186860715796?var=694922067700), powerful not working [#329](https://github.com/revk/ESP32-Faikin/issues/329)|
+|FTXSxxD2VMW, FTXSxxD2VMW, |Wall-Mount|S21 [Type A cable](https://www.ebay.com.au/itm/186860715796?var=694922067700), powerful not working [#329](https://github.com/revk/ESP32-Faikin/issues/329)|
 |FTXS35DAVMW|Wall-Mount|S21, powerful not working [#329](https://github.com/revk/ESP32-Faikin/issues/329)|
 |FTXSxxKVMA|Wall-Mount|Standard S21 [Type A cable](https://www.ebay.com.au/itm/186860715796?var=694922067700), fits inside the case|
 |FTXS35K2V1B|Wall-Mount|S21 [Type A cable](https://www.ebay.com.au/itm/186860715796?var=694922067700), fits inside the case|
