@@ -14,6 +14,7 @@ New software is normally updated automatically. But there are three levels of re
 - Added `noecono` option
 - Active scan for name for BLE devices
 - Bodging a Gove BLE device (still using silly manufacturer ID)
+- WPA2/WPA3 PSK mode now, not just WPA2 PSK
 
 ## 2025-05-05 Issue
 
