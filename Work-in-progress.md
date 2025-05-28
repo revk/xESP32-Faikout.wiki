@@ -15,6 +15,7 @@ New software is normally updated automatically. But there are three levels of re
 - Active scan for name for BLE devices
 - Bodging a Gove BLE device (still using silly manufacturer ID)
 - WPA2/WPA3 PSK mode now, not just WPA2 PSK
+- Retry waiting for S21 reply in case of unexpected resends
 
 ## 2025-05-05 Issue
 
