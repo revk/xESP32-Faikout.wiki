@@ -16,6 +16,7 @@ New software is normally updated automatically. But there are three levels of re
 - Bodging a Gove BLE device (still using silly manufacturer ID)
 - WPA2/WPA3 PSK mode now, not just WPA2 PSK
 - Retry waiting for S21 reply in case of unexpected resends
+- Handle fan settings properly when `RG` cool is supported.
 
 ## 2025-05-05 Issue
 
