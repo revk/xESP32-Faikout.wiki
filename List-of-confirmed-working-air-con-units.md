@@ -126,7 +126,7 @@ See [Wiring](https://github.com/revk/ESP32-Faikin/wiki/Wiring).
 |FTXF35E5V1B| Sensira Wall-Mounted | S403 connector [Outback digital type D cable](https://www.ebay.com.au/itm/186860715796?var=694922067703)
 |CTXM20RVMA, CTXM25RVMA, CTXM35RVMA, CTXM46RVMA,|Australian indoor wall mounted 2.5/3.5kW Cora unit for R32 multi split system| Type D cable (S403 XAP-10 type),  S403 connector with XAP-10V-1 connector. [Very likely will work on CT(X/K)M(20/25/35/42)RVMA](https://github.com/revk/ESP32-Faikin/issues/208#issuecomment-2277969191) |
 |CTXM85RVMA| NZ indoor wall mounted | S21 connector |
-|CTXM20RVMA, CTXM60RVMA, CTXM50RVMA| Australian indoor wall mounted 6kW Cora unit for R32 multi split system|S403 connector with [slightly misfitting](https://github.com/revk/ESP32-Faikin/issues/208#issuecomment-2277969191) JST PAP-10V-S connector. Very likely will work also on CT(X/K)M(60/71)RVMA. CTXM50RVMA basic controls only work not econo, powerful, quiet etc..|
+|CTXM20RVMA, CTXM60RVMA, CTXM50RVMA| Australian indoor wall mounted 6kW Cora unit for R32 multi split system|S403 connector with [slightly misfitting](https://github.com/revk/ESP32-Faikin/issues/208#issuecomment-2277969191) JST PAP-10V-S connector. Very likely will work also on CT(X/K)M(60/71)RVMA. CTXM50RVMA basic controls only work not econo, powerful, quiet etc.. CTXM50RVMA uses [Type E cable](https://www.ebay.com.au/itm/186860715796?var=695092032792)|
 |FTXS42JV1B| Wall-Mounted | S21 connector - Tested with ESP8266 fork|
 |FTXC35BV1B| Wall-Mount | Model 2019, S21, used original Daikin-Cables from BRP069B41 (4 leads)|
 |ATXF35D5V1B| Wall-Mount | Model 2022, S21, used original Daikin-Cables from BRP069B41 (4 leads)|
