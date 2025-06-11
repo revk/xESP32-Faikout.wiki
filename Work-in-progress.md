@@ -8,7 +8,9 @@ New software is normally updated automatically. But there are three levels of re
 2. *Beta* release, more often, tested first, new features - you can set your unit to load *beta* releases.
 3. *Test* live builds, this is on `test.revk.uk` and may not be stable, only use if I ask you to by changing `otahost`.
 
-## 2025-05 Beta
+## 2025-06 Beta
+
+## 2025-06-11 Issue
 
 - Handle swing V with no swing H, and change name from `noswingw` to `noswingv`, what was it `w`?!
 - Added `noecono` option
@@ -16,7 +18,7 @@ New software is normally updated automatically. But there are three levels of re
 - Bodging a Gove BLE device (still using silly manufacturer ID)
 - WPA2/WPA3 PSK mode now, not just WPA2 PSK
 - Retry waiting for S21 reply in case of unexpected resends
-- Handle fan settings properly when `RG` cool is supported.
+- Handle fan settings properly when `RG` code is supported.
 - Added `autotopic` and `autopayload` to allow subscribe to reference temperature from external sensor over MQTT
 
 ## 2025-05-05 Issue
