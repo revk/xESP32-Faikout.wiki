@@ -14,6 +14,7 @@ See [Wiring](https://github.com/revk/ESP32-Faikin/wiki/Wiring).
 
 |Model|Description|Notes|
 |-----|-----------|-----|
+| FTKS50KAVMA FTKS50KVMA FTXS50KAVMA FTXS50KAVMN FTXS50KVMA | All use control board model 4007240 | S21 present [Type A cable](https://www.ebay.com.au/itm/186860715796?var=694922067700)|
 |FTXS60FVMA FTXS71FVMA8| Wall mount, Australia | Type A S21 present [Type A cable](https://www.ebay.com.au/itm/186860715796?var=694922067700)|
 | CTXS71HVLD FTKS28GV2S FTKS71FVMA FTKS71FVMV FTKS71GVMA FTKS71KVM FTXS71FVMA FTXS71FVMA8 FTXS71FVMV FTXS71GVMA FTXS71GVMV FTXS71KVM | All use control board model 1731965 | S21 present [Type A cable](https://www.ebay.com.au/itm/186860715796?var=694922067700)|
 | CTXS25HVLD FTKS25EVMA FTKS25GVMA FTKS25KVM FTXS25EVMA FTXS25EVMA8 FTXS25GVMA FTXS25KVM | All use control board model 16167J | S21 present [Type A cable](https://www.ebay.com.au/itm/186860715796?var=694922067700)|
