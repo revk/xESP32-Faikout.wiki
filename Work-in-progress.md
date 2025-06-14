@@ -10,6 +10,8 @@ New software is normally updated automatically. But there are three levels of re
 
 ## 2025-06 Beta
 
+- Clarify `fanstep`, now `fanmode`
+
 ## 2025-06-11 Issue
 
 - Handle swing V with no swing H, and change name from `noswingw` to `noswingv`, what was it `w`?!
