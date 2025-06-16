@@ -168,3 +168,4 @@ Any not working - please advise.
 |FWT02GT| Daikin Fan Coil | CN_WIR connector interface (slightly different to CN_WIRED)
 |ADEQ100C2VEB|Ducted|[X50A + X35A](https://github.com/revk/ESP32-Faikin/wiki/Wiring#x50a-connector)|
 |FFA60A2VEB9|Cassette|[X50A + X35A](https://github.com/revk/ESP32-Faikin/wiki/Wiring#x50a-connector) no swing controls|
+|FTXV12AVJU9 FTKF09BVJU9 FTXF09BVJU9 FTXV09AVJU9 | All use control board models 2561935 or 2561936 | S403 [Type D cable](https://www.ebay.com.au/itm/186860715796?var=694922067703)|
