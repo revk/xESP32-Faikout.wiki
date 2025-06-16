@@ -259,12 +259,13 @@ ASCII character representing what an indoor or outdoor unit is doing or should b
 
 |Value|Mode|
 |-----|----|
-|"0"  |Idle/Off?|
+|"0"  |Auto, Cooling|
 |"1"  |Auto |
 |"2"  |Dry  |
 |"3"  |Cool |
 |"4"  |Heat |
 |"6"  |Fan  |
+|"7"  |Auto, Heating|
 
 ### Fan speed setting
 ASCII character representing one of the fan speed modes that the remote control can set.
@@ -301,7 +302,7 @@ Payload length: 4 characters
 | Pos | Description        | Values               |
 | --- | ------------------ | -------------------- |
 | 1   | Power | 0: 0ff <br> 1: On    |
-| 2   | Mode  | 0: ?<br/>1: Auto<br/>2: Dry<br/>3: Cool<br/>4: Heat<br/>6: Fan<br/>7: Auto (reported in status)?    |
+| 2   | Mode  | 1: Auto<br/>2: Dry<br/>3: Cool<br/>4: Heat<br/>6: Fan<br/>    |
 | 3   | Temp  | @: 18.0C<br/>A: 18.5C<br/>…<br/>W: 29.5C<br/>X: 30.0C<br/>0x80: N/A (for dry mode)    |
 | 4   | Fan   | 3: Low<br/>…<br/>7: High<br/>A: Auto<br/>B: Quiet or Q for Night?    |
 
