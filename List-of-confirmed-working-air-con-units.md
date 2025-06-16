@@ -41,7 +41,14 @@ See [Wiring](https://github.com/revk/ESP32-Faikin/wiki/Wiring).
 |FTKSxxKVMA|L-series|S21 [Type A cable](https://www.ebay.com.au/itm/186860715796?var=694922067700)|
 |FTXVxxWVMA|Cora|Standard S21 [Type A cable](https://www.ebay.com.au/itm/186860715796?var=694922067700). Also known to use [Type D](https://www.ebay.com.au/itm/186860715796?var=694922067703) and S403 [Type E cable](https://www.ebay.com.au/itm/186860715796?var=695092032792)|
 |FTXMxxQVMA|Cora|Standard S21 [Type A cable](https://www.ebay.com.au/itm/186860715796?var=694922067700)|
-|FTXMxxUVMA|Alira|S21 [Type A cable](https://www.ebay.com.au/itm/186860715796?var=694922067700), may also use [Type D](https://www.ebay.com.au/itm/186860715796?var=694922067703)
+|FTXMxxUVMA|Alira|S21 [Type A cable](https://www.ebay.com.au/itm/186860715796?var=694922067700), may also use [Type D](https://www.ebay.com.au/itm/186860715796?var=694922067703)| 
+| FTXM20UVMA FTXM20UVMZ FTXV20W1VMA FTXV20WVMA FTXV35W2VMA | Control board part number 4025223 | S403 - [Type D](https://www.ebay.com.au/itm/186860715796?var=694922067703)|
+| FTXM25UVMA FTXM25UVMZ FTXV20W2VMA FTXV25W1VMA FTXV25WVMA | Control board part number 4025224 | S403 - [Type D](https://www.ebay.com.au/itm/186860715796?var=694922067703)|
+| FTXM35UVMA FTXM35UVMZ FTXV25W2VMA FTXV35W1VMA FTXV35WVMA | Control board part number 4025225 | S403 - [Type D](https://www.ebay.com.au/itm/186860715796?var=694922067703)|
+| FTXM46UVMA FTXM46UVMZ FTXV46W1VMA FTXV46W2VMA FTXV46WVMA | Control board part number 4025226 | S403 - [Type D](https://www.ebay.com.au/itm/186860715796?var=694922067703)|
+| FTXM50UVMA FTXM50UVMZ FTXV50WVMA | Control board part number 4025227 | S403 - [Type E](https://www.ebay.com.au/itm/186860715796?var=695092032792)|
+| FTXM60UVMA FTXM60UVMZ FTXV60WVMA | Control board part number 4025228 | S403 - [Type E](https://www.ebay.com.au/itm/186860715796?var=695092032792)|
+| FTXM71UVMA FTXM71UVMZ FTXV71WVMA | Control board part number 4025229 | S403 - [Type E](https://www.ebay.com.au/itm/186860715796?var=695092032792)|
 |FTXMxxWVMA|Alira X split system|S21 [Type B cable](https://www.ebay.com.au/itm/186860715796?var=694922067701) (smaller PAP S21 socket)|
 |FTXMxxW2VMA|Alira X split system|S21 [Type B cable](https://www.ebay.com.au/itm/186860715796?var=694922067701) (smaller PAP S21 socket) [guide here](https://github.com/revk/ESP32-Faikin/wiki/FTXMxxW2VMA-Wiring)|
 |FTXB12BXVJU|Entra wall mount|S21, lead not pre-installed, fits inside the case|
@@ -97,7 +104,7 @@ See [Wiring](https://github.com/revk/ESP32-Faikin/wiki/Wiring).
 |FTHF40VVLT| Wall-Mount(TW) | S403 Connector (JST PAP-10V-S) |
 |FTHF20RVLT| Wall-Mount(TW) | S403 Connector (JST PAP-10V-S) |
 |FTKS35DVMT| Wall-Mount | Old Model(2005)|
-|FBQ50C7VEB	FBQ100C8VEB | Concealed Ceiling Unit | Uses X50 port |
+|FBQ50C7VEB| Concealed Ceiling Unit | Uses X50 port |
 |FTXS71LVMA| |S21 Connector present, I used 4 F-F jumper leads between main board and faikin. |
 |FTXA42A2V1| Stylish 2022 | S21 Connector present, used 1x 5016537, 1x EKRS21. fits perfectly in place of the original WiFi module |
 |FTXTA30C2V1BW| Stylish 2025 | New S21 PA Connector with pitch 2.0mm. Needs JST-EH5 to PA (JST-PAP-05V-S) cable |
@@ -168,4 +175,3 @@ Any not working - please advise.
 |FWT02GT| Daikin Fan Coil | CN_WIR connector interface (slightly different to CN_WIRED)
 |ADEQ100C2VEB|Ducted|[X50A + X35A](https://github.com/revk/ESP32-Faikin/wiki/Wiring#x50a-connector)|
 |FFA60A2VEB9|Cassette|[X50A + X35A](https://github.com/revk/ESP32-Faikin/wiki/Wiring#x50a-connector) no swing controls|
-|FTXV12AVJU9 FTKF09BVJU9 FTXF09BVJU9 FTXV09AVJU9 | All use control board models 2561935 or 2561936 | S403 [Type D cable](https://www.ebay.com.au/itm/186860715796?var=694922067703)|
