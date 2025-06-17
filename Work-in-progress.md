@@ -11,6 +11,7 @@ New software is normally updated automatically. But there are three levels of re
 ## 2025-06 Beta
 
 - Clarify `fanstep`, now `fanmode`
+- (library) fixed `maxlength` on hex/base32/base64 input boxes (e.g. `bssid`)
 
 ## 2025-06-11 Issue
 
