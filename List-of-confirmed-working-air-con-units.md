@@ -28,6 +28,7 @@ See [Wiring](https://github.com/revk/ESP32-Faikin/wiki/Wiring).
 |FDYQxxxL(A/B)1|Ducted|X50A [Type C cable](https://www.ebay.com.au/itm/186860715796?var=694922067702)|
 |FDYQNxxxLAV1|Ducted|X50A [Type C cable](https://www.ebay.com.au/itm/186860715796?var=694922067702)|
 |FDYQN200LBV1|Ducted|X50A [Type C cable](https://www.ebay.com.au/itm/186860715796?var=694922067702)|
+|FDYQ60DV1|Ducted|X50A [Type C cable](https://www.ebay.com.au/itm/186860715796?var=694922067702)|
 |FTX(N)xxNMVJU|Aurora (Canada)|S403 [Type E cable](https://www.ebay.com.au/itm/186860715796?var=695092032792)|
 |FTXxxAXVJU|19 Series (Canada)|S21 [Type A cable](https://www.ebay.com.au/itm/186860715796?var=694922067700)|
 |FCAxxxCVMA|Ceiling cassette type|X50A [Type F cable](https://www.ebay.com.au/itm/186860715796?var=695104515212) (Molex micro-lock socket)|
