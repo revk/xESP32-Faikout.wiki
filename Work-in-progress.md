@@ -13,6 +13,7 @@ New software is normally updated automatically. But there are three levels of re
 - Clarify `fanstep`, now `fanmode`
 - (library) fixed `maxlength` on hex/base32/base64 input boxes (e.g. `bssid`)
 - (library) reboot in AP mode settings
+- I have updated the logic for flashing with TC2030 - a special cable to loop back tx/rx on latest design boards so we have more testing for shipped boards.
 
 ## 2025-06-11 Issue
 
