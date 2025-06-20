@@ -6,14 +6,14 @@ New software is normally updated automatically. But there are three levels of re
 
 1. *Factory* release, this is on `ota.revk.uk` for normal automatic updates.
 2. *Beta* release, more often, tested first, new features - you can set your unit to load *beta* releases.
-3. *Test* live builds, this is on `test.revk.uk` and may not be stable, only use if I ask you to by changing `otahost`. Looppback test on startup impacts initial LED colour - normal (non USB non loopback) remains GREEN.
+3. *Test* live builds, this is on `test.revk.uk` and may not be stable, only use if I ask you to by changing `otahost`.
 
 ## 2025-06 Beta
 
 - Clarify `fanstep`, now `fanmode`
 - (library) fixed `maxlength` on hex/base32/base64 input boxes (e.g. `bssid`)
 - (library) reboot in AP mode settings
-- I have updated the logic for flashing with TC2030 - a special cable to loop back tx/rx on latest design boards so we have more testing for shipped boards.
+- I have updated the logic for flashing with TC2030 - a special cable to loop back tx/rx on latest design boards so we have more testing for shipped boards. Looppback test on startup impacts initial LED colour - normal (non USB non loopback) remains GREEN.
 
 ## 2025-06-11 Issue
 
