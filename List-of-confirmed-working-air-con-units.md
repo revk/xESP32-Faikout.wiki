@@ -152,7 +152,7 @@ See [Wiring](https://github.com/revk/ESP32-Faikin/wiki/Wiring).
 |FTM50JV14| Wall-Mounted | S21 socket present, used [THIS](https://www.ebay.com.au/itm/186860715796?var=694922067700) cable (Type A), Powerful mode does not work, all other modes ok.
 |FTM35JV14| Wall-Mounted | S21 socket present, used [THIS](https://www.ebay.com.au/itm/186860715796?var=694922067700) cable (Type A), Powerful mode not working, all other modes ok.
 |FTC35NV14| Wall-Mounted | S403 socket present, used [THIS](https://www.ebay.com.au/itm/186860715796?var=695092032792) cable (Type E), all modes working.
-|FTV20AXV14	FTV15AXV14	3WM05J-AILFA-R56	3WM07J-AILFA-R56 | Wall-Mounted, Control board model 4017046 | CN_WIRED socket present, used [THIS](https://www.ebay.com.au/itm/186860715796) cable (Type G), all modes working.
+|FTV20AXV14,	FTV15AXV14,	3WM05J-AILFA-R56,	3WM07J-AILFA-R56 | Wall-Mounted, Control board model 4017046 | CN_WIRED socket present, used [THIS](https://www.ebay.com.au/itm/186860715796) cable (Type G), all modes working.
 Any not working - please advise.
 |FBQ71C7VEB |Ducted|Has X50 port, but port is disabled - Tried with ESP8266 port - DOES NOT WORK|
 |FTXV35UVMA| Wall-Mount | Native S21. Econo, Powerful, Stream/filter, Sensor mode, Comfort mode, Quiet outdoor all toggle off.
