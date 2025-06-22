@@ -33,6 +33,7 @@ See [Wiring](https://github.com/revk/ESP32-Faikin/wiki/Wiring).
 |FTXxxAXVJU|19 Series (Canada)|S21 [Type A cable](https://www.ebay.com.au/itm/186860715796?var=694922067700)|
 |FCAxxxCVMA|Ceiling cassette type|X50A [Type F cable](https://www.ebay.com.au/itm/186860715796?var=695104515212) (Molex micro-lock socket)|
 |FCAxxCAVMA|Ceiling cassette type|X50A [Type F cable](https://www.ebay.com.au/itm/186860715796?var=695104515212) (Molex micro-lock socket)|
+|ATXM25A5V1B|Daikin 'Siesta' Wall-mount (2025)|S21 [Type B cable](https://www.ebay.com.au/itm/186860715796?var=694922067701) (smaller PAP S21 socket)|
 |ATXN25NV1B9|Daikin 'Siesta' Wall-mount|CN_WIRED connector|
 |ATXN35NV1B9|Daikin 'Siesta' Wall-mount|CN_WIRED connector|
 |FTXJxxTVMAx|Zena splits|S21 [Type B cable](https://www.ebay.com.au/itm/186860715796?var=694922067701) (smaller PAP S21 socket)|
