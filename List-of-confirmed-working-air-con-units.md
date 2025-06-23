@@ -154,7 +154,7 @@ See [Wiring](https://github.com/revk/ESP32-Faikin/wiki/Wiring).
 |FTC35NV14| Wall-Mounted | S403 socket present, used [THIS](https://www.ebay.com.au/itm/186860715796?var=695092032792) cable (Type E), all modes working.
 |FTV15AXV14,	FTV20AXV14 | Wall-Mounted | CN_WIRED socket present, used [THIS](https://www.ebay.com.au/itm/186860715796) cable (Type G), all modes working.
 |3WM05J-AILFA-R56,	3WM07J-AILFA-R56 | Wall-Mounted, Control board model 4017046 | CN_WIRED socket present, used [THIS](https://www.ebay.com.au/itm/186860715796) cable (Type G), all modes working.
-Any not working - please advise.
+**Any not working - please advise.**
 |FBQ71C7VEB |Ducted|Has X50 port, but port is disabled - Tried with ESP8266 port - DOES NOT WORK|
 |FTXV35UVMA| Wall-Mount | Native S21. Econo, Powerful, Stream/filter, Sensor mode, Comfort mode, Quiet outdoor all toggle off.
 |FTXV60WVMA| Wall-Mount | Native S21. Econo, Powerful, Stream/filter, Sensor mode, Comfort mode, Quiet outdoor all toggle off. Also known to use [Type D](https://www.ebay.com.au/itm/186860715796?var=694922067703) and S403 [Type E cable](https://www.ebay.com.au/itm/186860715796?var=695092032792).
