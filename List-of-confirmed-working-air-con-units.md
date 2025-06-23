@@ -45,12 +45,12 @@ See [Wiring](https://github.com/revk/ESP32-Faikin/wiki/Wiring).
 |FTXMxxQVMA|Cora|Standard S21 [Type A cable](https://www.ebay.com.au/itm/186860715796?var=694922067700)|
 |FTXMxxUVMA|Alira|S21 [Type A cable](https://www.ebay.com.au/itm/186860715796?var=694922067700), may also use [Type D](https://www.ebay.com.au/itm/186860715796?var=694922067703)| 
 | FTXM20UVMA FTXM20UVMZ FTXV20W1VMA FTXV20WVMA FTXV35W2VMA | Control board part number 4025223 | S403 - [Type D](https://www.ebay.com.au/itm/186860715796?var=694922067703)|
-| FTXM25UVMA FTXM25UVMZ FTXV20W2VMA FTXV25W1VMA FTXV25WVMA | Control board part number 4025224 | S403 - [Type D](https://www.ebay.com.au/itm/186860715796?var=694922067703)|
-| FTXM35UVMA FTXM35UVMZ FTXV25W2VMA FTXV35W1VMA FTXV35WVMA | Control board part number 4025225 | S403 - [Type D](https://www.ebay.com.au/itm/186860715796?var=694922067703)|
-| FTXM46UVMA FTXM46UVMZ FTXV46W1VMA FTXV46W2VMA FTXV46WVMA | Control board part number 4025226 | S403 - [Type D](https://www.ebay.com.au/itm/186860715796?var=694922067703)|
-| FTXM50UVMA FTXM50UVMZ FTXV50WVMA | Control board part number 4025227 | S403 - [Type E](https://www.ebay.com.au/itm/186860715796?var=695092032792)|
-| FTXM60UVMA FTXM60UVMZ FTXV60WVMA | Control board part number 4025228 | S403 - [Type E](https://www.ebay.com.au/itm/186860715796?var=695092032792)|
-| FTXM71UVMA FTXM71UVMZ FTXV71WVMA | Control board part number 4025229 | S403 - [Type E](https://www.ebay.com.au/itm/186860715796?var=695092032792)|
+| FTXM25UVMA<br>FTXM25UVMZ<br>FTXV20W2VMA<br>FTXV25W1VMA<br>FTXV25WVMA | Control board part number 4025224 | S403 - [Type D](https://www.ebay.com.au/itm/186860715796?var=694922067703)|
+| FTXM35UVMA<br>FTXM35UVMZ<br>FTXV25W2VMA<br>FTXV35W1VMA<br>FTXV35WVMA | Control board part number 4025225 | S403 - [Type D](https://www.ebay.com.au/itm/186860715796?var=694922067703)|
+| FTXM46UVMA<br>FTXM46UVMZ<br>FTXV46W1VMA<br>FTXV46W2VMA<br>FTXV46WVMA | Control board part number 4025226 | S403 - [Type D](https://www.ebay.com.au/itm/186860715796?var=694922067703)|
+| FTXM50UVMA<br>FTXM50UVMZ<br>FTXV50WVMA | Control board part number 4025227 | S403 - [Type E](https://www.ebay.com.au/itm/186860715796?var=695092032792)|
+| FTXM60UVMA<br>FTXM60UVMZ<br>FTXV60WVMA | Control board part number 4025228 | S403 - [Type E](https://www.ebay.com.au/itm/186860715796?var=695092032792)|
+| FTXM71UVMA<br>FTXM71UVMZ<br>FTXV71WVMA | Control board part number 4025229 | S403 - [Type E](https://www.ebay.com.au/itm/186860715796?var=695092032792)|
 |FTXMxxWVMA|Alira X split system|S21 [Type B cable](https://www.ebay.com.au/itm/186860715796?var=694922067701) (smaller PAP S21 socket)|
 |FTXMxxW2VMA|Alira X split system|S21 [Type B cable](https://www.ebay.com.au/itm/186860715796?var=694922067701) (smaller PAP S21 socket) [guide here](https://github.com/revk/ESP32-Faikin/wiki/FTXMxxW2VMA-Wiring)|
 |FTXB12BXVJU|Entra wall mount|S21, lead not pre-installed, fits inside the case|
@@ -140,7 +140,7 @@ See [Wiring](https://github.com/revk/ESP32-Faikin/wiki/Wiring).
 |FTXG26EV1BW| Wall-Mount | Native S21, the supplied connector did work but a female to female cables required.|
 |FTXG35LV1BW| Wall-Mount | Native S21, cable included and fits inside dedicated compartment| 
 |FTXF35E5V1B| Sensira Wall-Mounted | S403 connector [Outback digital type D cable](https://www.ebay.com.au/itm/186860715796?var=694922067703)
-|CTXM20RVMA, CTXM25RVMA, CTXM35RVMA, CTXM46RVMA,|Australian indoor wall mounted 2.5/3.5kW Cora unit for R32 multi split system| Type D cable (S403 XAP-10 type),  S403 connector with XAP-10V-1 connector. [Very likely will work on CT(X/K)M(20/25/35/42)RVMA](https://github.com/revk/ESP32-Faikin/issues/208#issuecomment-2277969191) |
+|CTXM20RVMA<br>CTXM25RVMA<br>CTXM35RVMA<br>CTXM46RVMA |Australian indoor wall mounted 2.5/3.5kW Cora unit for R32 multi split system| Type D cable (S403 XAP-10 type),  S403 connector with XAP-10V-1 connector. [Very likely will work on CT(X/K)M(20/25/35/42)RVMA](https://github.com/revk/ESP32-Faikin/issues/208#issuecomment-2277969191) |
 |CTXM85RVMA| NZ indoor wall mounted | S21 connector |
 |CTXM20RVMA<br>CTXM60RVMA<br>CTXM50RVMA| Australian indoor wall mounted 6kW Cora unit for R32 multi split system|S403 connector with [slightly misfitting](https://github.com/revk/ESP32-Faikin/issues/208#issuecomment-2277969191) JST PAP-10V-S connector. Very likely will work also on CT(X/K)M(60/71)RVMA. CTXM50RVMA basic controls only work not econo, powerful, quiet etc.. CTXM50RVMA uses [Type E cable](https://www.ebay.com.au/itm/186860715796?var=695092032792)|
 |FTXS42JV1B| Wall-Mounted | S21 connector - Tested with ESP8266 fork|
