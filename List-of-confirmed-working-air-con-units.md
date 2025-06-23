@@ -57,13 +57,13 @@ See [Wiring](https://github.com/revk/ESP32-Faikin/wiki/Wiring).
 |FTXJ25MV1BS|Wall mount|Fits inside the case, lead seems to be pre-installed|
 |FTXM20A2V1B|Wall mount|Fits inside the case|
 |FTXM25F3V1B9|Ducted|Needs cable, uses X50 port|
-|ATKSxxE2V1B, ATXSxxE2V1B, FTKSxxD3VML, FTKSxxD3VMW, FTXSxxD3VML, FTXSxxD3VMW, FTKSxxDVMW9, FTXSxxDVMW9|Wall-Mount| S21 [Type A cable](https://www.ebay.com.au/itm/186860715796?var=694922067700) |
+|ATKSxxE2V1B<br>ATXSxxE2V1B<br>FTKSxxD3VML<br>FTKSxxD3VMW<br>FTXSxxD3VML<br>FTXSxxD3VMW<br>FTKSxxDVMW9<br>FTXSxxDVMW9|Wall-Mount| S21 [Type A cable](https://www.ebay.com.au/itm/186860715796?var=694922067700) |
 |FTXS12LVJU|Wall-Mount| S21 [Type A cable](https://www.ebay.com.au/itm/186860715796?var=694922067700) |
 |FTXS09LVJU|Wall-Mount| S21 [Type A cable](https://www.ebay.com.au/itm/186860715796?var=694922067700) |
 |FTXS24LVJU|Wall-Mount| S21 [Type A cable](https://www.ebay.com.au/itm/186860715796?var=694922067700) |
 |FTXS25BVMA|Wall-Mount| S21 [Type A cable](https://www.ebay.com.au/itm/186860715796?var=694922067700), powerful not working|
 |FTXSxxDAVMW|Wall-Mount|S21 [Type A cable](https://www.ebay.com.au/itm/186860715796?var=694922067700), powerful not working [#329](https://github.com/revk/ESP32-Faikin/issues/329)|
-|FTXSxxD2VMW, FTXSxxD2VMW, |Wall-Mount|S21 [Type A cable](https://www.ebay.com.au/itm/186860715796?var=694922067700), powerful not working [#329](https://github.com/revk/ESP32-Faikin/issues/329)|
+|FTXSxxD2VMW<br>FTXSxxD2VMW |Wall-Mount|S21 [Type A cable](https://www.ebay.com.au/itm/186860715796?var=694922067700), powerful not working [#329](https://github.com/revk/ESP32-Faikin/issues/329)|
 |FTXS35DAVMW|Wall-Mount|S21, powerful not working [#329](https://github.com/revk/ESP32-Faikin/issues/329)|
 |FTXSxxKVMA|Wall-Mount|Standard S21 [Type A cable](https://www.ebay.com.au/itm/186860715796?var=694922067700), fits inside the case|
 |FTXS35K2V1B|Wall-Mount|S21 [Type A cable](https://www.ebay.com.au/itm/186860715796?var=694922067700), fits inside the case|
@@ -86,7 +86,7 @@ See [Wiring](https://github.com/revk/ESP32-Faikin/wiki/Wiring).
 |FDXS25EAVMB| Concealed ceiling unit | S21, Older unit (2006) |
 |FDXS50CVMB| Slim Concealed Ceiling Unit | S21, Older unit (2008) |
 |FTXJ20A2V1BW | Daikin Emura 3 | [Photos](https://github.com/revk/ESP32-Faikin/issues/54) - bought an EKRS21 cable, had to join s21 male-to-male - [More photos to open the device](https://github.com/revk/ESP32-Faikin/discussions/525) |
-|FTXJ35A2V1BB, FTXJ25A2V1BB | Daikin Emura 3 | See this [Topic](https://github.com/revk/ESP32-Faikin/issues/434#issuecomment-2317745441) Take care with PIN assignment |
+|FTXJ35A2V1BB<br>FTXJ25A2V1BB | Daikin Emura 3 | See this [Topic](https://github.com/revk/ESP32-Faikin/issues/434#issuecomment-2317745441) Take care with PIN assignment |
 |FTXSxxG2V1B| Daikin Perfera | S21 socket with no 5V power (only 14.5). TTL 3.3V compatible. Does not allow: Powerful and Eco modes control and reporting, Power consumption, FAN quiet mode, presence sensor. Fan, Mode, Power, H and V swing, Ext-Int-Coil temp, compressor idle state working|
 |FTXPxxMxxxxx| Daikin Comfora| S21 (no lead installed), does not work with 3.3V signals. Works with 5V signal or open drain signal. See [#62](https://github.com/revk/ESP32-Faikin/issues/62)|
 |FTXS50JVMA| 2010 wall-mount | S21 [Type A cable](https://www.ebay.com.au/itm/186860715796?var=694922067700)|
@@ -142,7 +142,7 @@ See [Wiring](https://github.com/revk/ESP32-Faikin/wiki/Wiring).
 |FTXF35E5V1B| Sensira Wall-Mounted | S403 connector [Outback digital type D cable](https://www.ebay.com.au/itm/186860715796?var=694922067703)
 |CTXM20RVMA, CTXM25RVMA, CTXM35RVMA, CTXM46RVMA,|Australian indoor wall mounted 2.5/3.5kW Cora unit for R32 multi split system| Type D cable (S403 XAP-10 type),  S403 connector with XAP-10V-1 connector. [Very likely will work on CT(X/K)M(20/25/35/42)RVMA](https://github.com/revk/ESP32-Faikin/issues/208#issuecomment-2277969191) |
 |CTXM85RVMA| NZ indoor wall mounted | S21 connector |
-|CTXM20RVMA, CTXM60RVMA, CTXM50RVMA| Australian indoor wall mounted 6kW Cora unit for R32 multi split system|S403 connector with [slightly misfitting](https://github.com/revk/ESP32-Faikin/issues/208#issuecomment-2277969191) JST PAP-10V-S connector. Very likely will work also on CT(X/K)M(60/71)RVMA. CTXM50RVMA basic controls only work not econo, powerful, quiet etc.. CTXM50RVMA uses [Type E cable](https://www.ebay.com.au/itm/186860715796?var=695092032792)|
+|CTXM20RVMA<br>CTXM60RVMA<br>CTXM50RVMA| Australian indoor wall mounted 6kW Cora unit for R32 multi split system|S403 connector with [slightly misfitting](https://github.com/revk/ESP32-Faikin/issues/208#issuecomment-2277969191) JST PAP-10V-S connector. Very likely will work also on CT(X/K)M(60/71)RVMA. CTXM50RVMA basic controls only work not econo, powerful, quiet etc.. CTXM50RVMA uses [Type E cable](https://www.ebay.com.au/itm/186860715796?var=695092032792)|
 |FTXS42JV1B| Wall-Mounted | S21 connector - Tested with ESP8266 fork|
 |FTXC35BV1B| Wall-Mount | Model 2019, S21, used original Daikin-Cables from BRP069B41 (4 leads)|
 |ATXF35D5V1B| Wall-Mount | Model 2022, S21, used original Daikin-Cables from BRP069B41 (4 leads)|
