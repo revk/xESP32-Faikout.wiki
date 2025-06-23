@@ -18,8 +18,8 @@ See [Wiring](https://github.com/revk/ESP32-Faikin/wiki/Wiring).
 | FTKS50KAVMA<br>FTKS50KVMA<br>FTXS50KAVMA<br>FTXS50KAVMN<br>FTXS50KVMA | All use control board model 4007240 | S21 present [Type A cable](https://www.ebay.com.au/itm/186860715796?var=694922067700)|
 | CTXS60HVLD<br>FTKS24FVMS<br>FTKS60FVM<br>FTKS60FVM4<br>FTKS60FVMA<br>FTKS60FVMV<br>FTKS60GVMA<br>FTKS60KVM<br>FTXS60FVMA<br>FTXS60FVMA8<br>FTXS60FVMV<br> FTXS60GVMA<br>FTXS60GVMV<br>FTXS60KVM | All use control board model 1731958 | Type A S21 present [Type A cable](https://www.ebay.com.au/itm/186860715796?var=694922067700)|
 | CTXS71HVLD<br>FTKS28GV2S<br>FTKS71FVMA<br>FTKS71FVMV<br>FTKS71GVMA<br>FTKS71KVM<br>FTXS71FVMA<br>FTXS71FVMA8<br>FTXS71FVMV<br>FTXS71GVMA<br>FTXS71GVMV<br>FTXS71KVM | All use control board model 1731965 | S21 present [Type A cable](https://www.ebay.com.au/itm/186860715796?var=694922067700)|
-| CTXS25HVLD FTKS25EVMA FTKS25GVMA FTKS25KVM FTXS25EVMA FTXS25EVMA8 FTXS25GVMA FTXS25KVM | All use control board model 16167J | S21 present [Type A cable](https://www.ebay.com.au/itm/186860715796?var=694922067700)|
-| FTKS25DVMA	FTKS25EVMA4	FTKS25EVMV	FTKS25GVM4	FTKS25GVMV	FTKS25JVMG	FTKS25JVMG9	FTXS25DVMA	FTXS25EVMV	FTXS25GVMV | All use control board model 1616679 | S21 present [Type A cable](https://www.ebay.com.au/itm/186860715796?var=694922067700)|
+| CTXS25HVLD<br>FTKS25EVMA<br>FTKS25GVMA<br>FTKS25KVM<br>FTXS25EVMA<br>FTXS25EVMA8<br>FTXS25GVMA<br>FTXS25KVM | All use control board model 16167J | S21 present [Type A cable](https://www.ebay.com.au/itm/186860715796?var=694922067700)|
+| FTKS25DVMA<br>FTKS25EVMA4<br>FTKS25EVMV<br>FTKS25GVM4<br>FTKS25GVMV<br>FTKS25JVMG<br>FTKS25JVMG9<br>FTXS25DVMA<br>FTXS25EVMV<br>FTXS25GVMV | All use control board model 1616679 | S21 present [Type A cable](https://www.ebay.com.au/itm/186860715796?var=694922067700)|
 |FTXS12WVJU9| Wall mount, Canada | S21 [Type A cable](https://www.ebay.com.au/itm/186860715796?var=694922067700)|
 |FDMA71AV1A| Ducted, New Zealand | X50A port, uses [Type C cable](https://www.ebay.com.au/itm/186860715796?var=694922067702)|
 |FTXSxxLVMA| |S21 [Type A cable](https://www.ebay.com.au/itm/186860715796?var=694922067700)|
@@ -44,7 +44,7 @@ See [Wiring](https://github.com/revk/ESP32-Faikin/wiki/Wiring).
 |FTXVxxWVMA|Cora|Standard S21 [Type A cable](https://www.ebay.com.au/itm/186860715796?var=694922067700). Also known to use [Type D](https://www.ebay.com.au/itm/186860715796?var=694922067703) and S403 [Type E cable](https://www.ebay.com.au/itm/186860715796?var=695092032792)|
 |FTXMxxQVMA|Cora|Standard S21 [Type A cable](https://www.ebay.com.au/itm/186860715796?var=694922067700)|
 |FTXMxxUVMA|Alira|S21 [Type A cable](https://www.ebay.com.au/itm/186860715796?var=694922067700), may also use [Type D](https://www.ebay.com.au/itm/186860715796?var=694922067703)| 
-| FTXM20UVMA FTXM20UVMZ FTXV20W1VMA FTXV20WVMA FTXV35W2VMA | Control board part number 4025223 | S403 - [Type D](https://www.ebay.com.au/itm/186860715796?var=694922067703)|
+| FTXM20UVMA<br>FTXM20UVMZ<br>FTXV20W1VMA<br>FTXV20WVMA<br>FTXV35W2VMA | Control board part number 4025223 | S403 - [Type D](https://www.ebay.com.au/itm/186860715796?var=694922067703)|
 | FTXM25UVMA<br>FTXM25UVMZ<br>FTXV20W2VMA<br>FTXV25W1VMA<br>FTXV25WVMA | Control board part number 4025224 | S403 - [Type D](https://www.ebay.com.au/itm/186860715796?var=694922067703)|
 | FTXM35UVMA<br>FTXM35UVMZ<br>FTXV25W2VMA<br>FTXV35W1VMA<br>FTXV35WVMA | Control board part number 4025225 | S403 - [Type D](https://www.ebay.com.au/itm/186860715796?var=694922067703)|
 | FTXM46UVMA<br>FTXM46UVMZ<br>FTXV46W1VMA<br>FTXV46W2VMA<br>FTXV46WVMA | Control board part number 4025226 | S403 - [Type D](https://www.ebay.com.au/itm/186860715796?var=694922067703)|
@@ -171,8 +171,8 @@ See [Wiring](https://github.com/revk/ESP32-Faikin/wiki/Wiring).
 |FTYN60GV1A| Wall-Mount | S21 [Type A cable](https://www.ebay.com.au/itm/186860715796?var=694922067700) 2.5mm JST-EH |
 |FTYN25DV1A FTYN25GV1A | Wall mount, Australia Control board model 1710564 | Type A S21 present [Type A cable](https://www.ebay.com.au/itm/186860715796?var=694922067700)|
 |FTYN35DV1A FTYN35GV1A | Wall mount, Australia Control board model 1710610 | Type A S21 present [Type A cable](https://www.ebay.com.au/itm/186860715796?var=694922067700)|
-| FTY25CVMA FTY25CVMA8 | use control board model 1527351 | S21 present [Type A cable](https://www.ebay.com.au/itm/186860715796?var=694922067700)|
-| FTY35CVMA FTY35CVMA8 | use control board model 1527368 | S21 present [Type A cable](https://www.ebay.com.au/itm/186860715796?var=694922067700)|
+| FTY25CVMA<br>FTY25CVMA8 | use control board model 1527351 | S21 present [Type A cable](https://www.ebay.com.au/itm/186860715796?var=694922067700)|
+| FTY35CVMA<br>FTY35CVMA8 | use control board model 1527368 | S21 present [Type A cable](https://www.ebay.com.au/itm/186860715796?var=694922067700)|
 |FWT04GATNMV1|Daikin Fan Coil|CN_WIRED connector|
 |FWT04CATNMV1|Fan Coil (wall mounted)|CN_WIRED connector, see [this comment](https://github.com/revk/ESP32-Faikin/issues/240#issuecomment-2854850882) for pinout (the connector on the board is a `JST 2.0 PH 5-pin male` connector)
 |FWT02GT| Daikin Fan Coil | CN_WIR connector interface (slightly different to CN_WIRED)
