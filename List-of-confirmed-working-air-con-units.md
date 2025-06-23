@@ -150,10 +150,10 @@ See [Wiring](https://github.com/revk/ESP32-Faikin/wiki/Wiring).
 |FTXB12AXVJU|Wall-Mount (US)|CN_WIRED connector|
 |FTX12AXVJU|Wall-Mount|S21 (Type A - Fits Jumper Cables)|
 |ATXS25G| Wall-Mounted | S21 connector
-|FTM35JV14, FTM50JV14 | Wall-Mounted | S21 socket present, used [THIS](https://www.ebay.com.au/itm/186860715796?var=694922067700) cable (Type A), Powerful mode not working, all other modes ok.
 |FTC35NV14| Wall-Mounted | S403 socket present, used [THIS](https://www.ebay.com.au/itm/186860715796?var=695092032792) cable (Type E), all modes working.
+|FTM35JV14<br>FTM50JV14 | Wall-Mounted | S21 socket present, used [THIS](https://www.ebay.com.au/itm/186860715796?var=694922067700) cable (Type A), Powerful mode not working, all other modes ok.
 |FTV15AXV14<br>FTV20AXV14 | Wall-Mounted | CN_WIRED socket present, used [THIS](https://www.ebay.com.au/itm/186860715796) cable (Type G), all modes working.
-|3WM05J-AILFA-R56,	3WM07J-AILFA-R56 | Wall-Mounted, Control board model 4017046 | CN_WIRED socket present, used [THIS](https://www.ebay.com.au/itm/186860715796) cable (Type G), all modes working.
+|3WM05J-AILFA-R56<br>3WM07J-AILFA-R56 | Wall-Mounted, Control board model 4017046 | CN_WIRED socket present, used [THIS](https://www.ebay.com.au/itm/186860715796) cable (Type G), all modes working.
 **Any not working - please advise.**
 |FBQ71C7VEB |Ducted|Has X50 port, but port is disabled - Tried with ESP8266 port - DOES NOT WORK|
 |FTXV35UVMA| Wall-Mount | Native S21. Econo, Powerful, Stream/filter, Sensor mode, Comfort mode, Quiet outdoor all toggle off.
