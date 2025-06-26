@@ -37,7 +37,7 @@ See [Wiring](https://github.com/revk/ESP32-Faikin/wiki/Wiring).
 |ATXN25NV1B9|Daikin 'Siesta' Wall-mount|CN_WIRED connector|
 |ATXN35NV1B9|Daikin 'Siesta' Wall-mount|CN_WIRED connector|
 |FTXJxxTVMAx|Zena splits|S21 [Type B cable](https://www.ebay.com.au/itm/186860715796?var=694922067701) (smaller PAP S21 socket)|
-|FDYA100AV1	FDYA100AV19	FDYA125AV1	FDYA125AV19	FDYA140AV1	FDYA140AV19	FDYA160AV1	FDYA160AV19	FDYA71AV1	FDYA71AV19	FDYA85AV1	FDYA85AV19|premium inverter ducted|Uses X50A port, [Type C cable](https://www.ebay.com.au/itm/186860715796?var=694922067702)|
+|FDYA100AV1	FDYA100AV19	FDYA125AV1	FDYA125AV19	FDYA140AV1	FDYA140AV19	FDYA160AV1	FDYA160AV19	FDYA71AV1	FDYA71AV19	FDYA85AV1	FDYA85AV19|Inverter ducted (FDYAxxAV**1** models) <br> Premium inverter ducted (FDYAxxAV**19** models)|Uses X50A port, [Type C cable](https://www.ebay.com.au/itm/186860715796?var=694922067702)|
 |FDYAN160AV1 FDYAN100AV1 FDYAN125AV1 FDYAN140AV1 FDYAN160AV1 FDYAN71AV1  FDYAN85AV1|inverter ducted (Australian)|Uses X50A port, [Type F cable](https://www.ebay.com.au/itm/186860715796?var=695104515212)|
 |FTKSxxLVMA|L-series cooling only|S21 [Type A cable](https://www.ebay.com.au/itm/186860715796?var=694922067700)|
 |FTKSxxKVMA|L-series|S21 [Type A cable](https://www.ebay.com.au/itm/186860715796?var=694922067700)|
