@@ -119,6 +119,7 @@ See [Wiring](https://github.com/revk/ESP32-Faikin/wiki/Wiring).
 |FTXNG09AXVJU| | S21 Connector present, joined two s21 (EH) male-to-male cables |
 |FVXMxxA2V1B| Perfera Floor Standing Unit | New S21 PA Connector with pitch 2.0mm. Needs JST-EH5 to PA (JST-PAP-05V-S) cable. Fits in place of the original WiFi module, but also works in parallel of it. |
 |FVXMxxA3V1B| Perfera Floor Standing Unit | New S21 PA Connector, needs JST EH to PA (PAP-05V-S) cable (same as new Perfera Wall-Mount). Fits in place of the original WiFi module. Most things working. Not working: Heat+, Floor Warming mode. The Led/Eye brightness can be changed setting noled to false. |
+|FVXMxxB2V1B| Perfera Wall-Mount | New S21 PA Connector, needs JST EH to PA (PAP-05V-S) cable. I used a JST EH 2 JST EH cable and took the housing off one end and hooked the pins up straight (isolate with tape to prevent shorts!) Pin 4 on the airco had 14v to ground, but seemed to be lacking current and Faikin wouldnt boot. Hooked up pin 1 (5V) on the airco to pin 4 on the Faikin and then it worked. Fits in place of the original WiFi module. |
 |FTKS35CVMB8| Wall-Mount | Old Model(2004) S21 Connector 5 pin, reversed connector orientation. |
 |FTXS40JVLT| Wall-Mount | S21 |
 |FTXM50PVMA| Wall-Mount | S21 Connector present, used 5x F-F dupont jumper cables |
