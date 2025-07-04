@@ -28,11 +28,9 @@ The main connection to the Faikin module is `S21`, which will usually have 4 or 
 
 ## Cabling
 
-<img src='https://github.com/user-attachments/assets/7353363a-e435-4ccf-a333-1b3652969e84' align=right width=25%>
+The issue with cabling is that different Daikin models have difference connectors. The Faikin is the S21 JST EH male connector. A generic cable is available on Tindie - JST EH female to 5 pin header sockets. This can work with a variety of Daikin models.
 
-There are some pre-made cables available through [eBay](https://www.ebay.com.au/itm/186860715796).
-
-A JST EH Male 5 Way Connector is present on the Faikin.
+<img src="https://github.com/user-attachments/assets/cd300a72-bc44-444b-a3bd-a09fccbfe1ba" align=right width=25%>
 
 If you have the existing Daikin wifi unit on a cable with 5 pin `S21` plug, it is simply a matter of changing it to the `Faikin` module. However, in other cases you may need to make/obtain a cable and connect to your air-con unit, and it is possible to use both the `Faikin` and the Daikin wifi unit at the same time.
 
@@ -43,6 +41,8 @@ On older models, the `S21` plug that is therefore needed is a JST EH Female Conn
 On newer models, the `S21` plug is a smaller JST PAP Male Connector with 2mm Pitch.
 
 It is also possible, in most cases, to use *jumper wire*, which is a quick and easy way to connect.
+
+<img src='https://github.com/user-attachments/assets/7353363a-e435-4ccf-a333-1b3652969e84' align=right width=25%>
 
 If using an X10A connector, it seems pin 4 (12V) is not present, but pin 1 (5V) has enough power to run the Faikin. In that case run pin 1 (5V) from the X10A to pin 4 on the Faikin (12V). The Faikin can power from 4V to 36V on pin 4;
 
