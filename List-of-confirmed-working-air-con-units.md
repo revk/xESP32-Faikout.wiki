@@ -53,6 +53,7 @@ See [Wiring](https://github.com/revk/ESP32-Faikin/wiki/Wiring).
 | FTXM71UVMA<br>FTXM71UVMZ<br>FTXV71WVMA | Control board part number 4025229 | S403 - [Type E](https://www.ebay.com.au/itm/186860715796?var=695092032792)|
 |FTXMxxWVMA|Alira X split system|S21 [Type B cable](https://www.ebay.com.au/itm/186860715796?var=694922067701) (smaller PAP S21 socket)|
 |FTXMxxW2VMA|Alira X split system|S21 [Type B cable](https://www.ebay.com.au/itm/186860715796?var=694922067701) (smaller PAP S21 socket) [guide here](https://github.com/revk/ESP32-Faikin/wiki/FTXMxxW2VMA-Wiring)|
+|FTXM35YVMA|Alira X split system|This is a newer version of the FTXMxxWVMA and does **not** have an onboard connector suitable for the Faikin - it requires the purchase and installation of the `BRP067A42` *Remote Control PC-Board Set*. This provides the required connector (smaller PAP S21 socket) allowing the Faikin to connect using a S21 [Type B cable](https://www.ebay.com.au/itm/186860715796?var=694922067701). Tested only with the FTXM35YVMA but *probably* will also work for any in the FTXMxxYVMA series.|
 |FTXB12BXVJU|Entra wall mount|S21, lead not pre-installed, fits inside the case|
 |FTXJ25MV1BS|Wall mount|Fits inside the case, lead seems to be pre-installed|
 |FTXM20A2V1B|Wall mount|Fits inside the case|
