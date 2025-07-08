@@ -180,3 +180,4 @@ See [Wiring](https://github.com/revk/ESP32-Faikin/wiki/Wiring).
 |FWT02GT| Daikin Fan Coil | CN_WIR connector interface (slightly different to CN_WIRED)
 |ADEQ100C2VEB|Ducted|[X50A + X35A](https://github.com/revk/ESP32-Faikin/wiki/Wiring#x50a-connector)|
 |FFA60A2VEB9|Cassette|[X50A + X35A](https://github.com/revk/ESP32-Faikin/wiki/Wiring#x50a-connector) no swing controls|
+|FTXD50JVEA<br>FTKD50/60/71J Series<br>FTXD50/60/71J Series| All use control board model 2P058884 (EX468) | S21 present [Type A cable](https://www.ebay.com.au/itm/186860715796?var=694922067700), fits inside the case. <br> Only confirmed on FTXD50JVEA, but based on [service manual](https://www.nodevice.com/service-manuals/conditioners/daikin/ftkd50jve/874292) the other listed series use the same board so should also work.
