@@ -14,6 +14,8 @@ See [Wiring](https://github.com/revk/ESP32-Faikin/wiki/Wiring).
 
 |Model|Description|Notes|
 |-----|-----------|-----|
+| FTXF20WVMA<br>FTXF25WVMA<br>FTXF35WVMA<br>FTXF46WVMA<br>FTXF50WVMA | Daikin Lite series | S403 [Type D cable](https://www.ebay.com.au/itm/186860715796?var=694922067703)|
+| FTXF60WVMA<br>FTXF71WVMA | Daikin Lite series | S403 [Type E cable](https://www.ebay.com.au/itm/186860715796?var=695092032792)
 | CTXS50HVLD<br>FTKS18FVMS<br>FTKS18GV2S<br>FTKS50FVM<br>FTKS50FVM4<br>FTKS50FVMA<br>FTKS50FVMV<br>FTKS50GVMA<br>FTKS50GVMG<br>FTKS50GVMG4<br>	FTKS50KVM<br>FTXS50FVMA<br>FTXS50FVMA8<br>FTXS50FVMV<br>FTXS50GVMA<br>FTXS50GVMV<br>FTXS50KVM | All use control board model 1731941 | S21 present [Type A cable](https://www.ebay.com.au/itm/186860715796?var=694922067700)|
 | FTKS50KAVMA<br>FTKS50KVMA<br>FTXS50KAVMA<br>FTXS50KAVMN<br>FTXS50KVMA | All use control board model 4007240 | S21 present [Type A cable](https://www.ebay.com.au/itm/186860715796?var=694922067700)|
 | CTXS60HVLD<br>FTKS24FVMS<br>FTKS60FVM<br>FTKS60FVM4<br>FTKS60FVMA<br>FTKS60FVMV<br>FTKS60GVMA<br>FTKS60KVM<br>FTXS60FVMA<br>FTXS60FVMA8<br>FTXS60FVMV<br> FTXS60GVMA<br>FTXS60GVMV<br>FTXS60KVM | All use control board model 1731958 | Type A S21 present [Type A cable](https://www.ebay.com.au/itm/186860715796?var=694922067700)|
