@@ -55,7 +55,8 @@ See [Wiring](https://github.com/revk/ESP32-Faikin/wiki/Wiring).
 | FTXM71UVMA<br>FTXM71UVMZ<br>FTXV71WVMA | Control board part number 4025229 | S403 - [Type E](https://www.ebay.com.au/itm/186860715796?var=695092032792)|
 |FTXMxxWVMA|Alira X split system|S21 [Type B cable](https://www.ebay.com.au/itm/186860715796?var=694922067701) (smaller PAP S21 socket)|
 |FTXMxxW2VMA|Alira X split system|S21 [Type B cable](https://www.ebay.com.au/itm/186860715796?var=694922067701) (smaller PAP S21 socket) [guide here](https://github.com/revk/ESP32-Faikin/wiki/FTXMxxW2VMA-Wiring)|
-|FTXM35YVMA|Alira X split system|S403 [Type D cable](https://www.ebay.com.au/itm/186860715796?var=694922067703). Advice to check control board for pre-installed BRP067A42 which will require [Type B cable](https://www.ebay.com.au/itm/186860715796?var=694922067701) |
+|FTXM20YVMA<br>FTXM25YVMA<br>FTXM35YVMA|Alira X split system|S403 [Type D cable](https://www.ebay.com.au/itm/186860715796?var=694922067703). Advice: check control board for pre-installed BRP067A42 (Daikin OEM MOBILE
+CONTROLLER) which will instead require [Type B cable](https://www.ebay.com.au/itm/186860715796?var=694922067701) |
 |FTXB12BXVJU|Entra wall mount|S21, lead not pre-installed, fits inside the case|
 |FTXJ25MV1BS|Wall mount|Fits inside the case, lead seems to be pre-installed|
 |FTXM20A2V1B|Wall mount|Fits inside the case|
