@@ -126,6 +126,7 @@ See [Wiring](https://github.com/revk/ESP32-Faikin/wiki/Wiring).
 |FTKS35CVMB8| Wall-Mount | Old Model(2004) S21 Connector 5 pin, reversed connector orientation. |
 |FTXS40JVLT| Wall-Mount | S21 |
 |FTXM50PVMA| Wall-Mount | S21 Connector present, used 5x F-F dupont jumper cables |
+|FTXM85PVMA| Cora | S21, [Type A cable](https://www.ebay.com.au/itm/186860715796?var=694922067700) |
 |FTXM46RVMZ| Wall-Mount | S403 Connector present, requires 5V signals, used 5x F-F dupont jumper cables then connected to header |
 |CTXA15AW| Stylish Wall-Mount | New S21 PA Connector, needs JST EH to PA (PAP-05V-S) cable |
 |FTXAxxC2V1Bx| Stylish Wall-Mount | S21 (new style JST PAP-05V-S connector so requires a cable with that or the EKRS21 to convert it back to JST EH-5; pinout is the same either way). Built-in wifi has its own connector, not S21, so I left that alone. I used EHR-5, BEH-001T-P0.6, PAP-05V-S, SPHD-001T-P0.5 and 22 AUD multicore to make a cable (crimp tool required). Ideal cable length is 35-37cm. There's space underneath the end wiring panel to tape the Faikin to. Can alternatively use cable that comes with original wifi BRP069C4x|
