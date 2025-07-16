@@ -24,7 +24,6 @@ See [Wiring](https://github.com/revk/ESP32-Faikin/wiki/Wiring).
 | FTKS25DVMA<br>FTKS25EVMA4<br>FTKS25EVMV<br>FTKS25GVM4<br>FTKS25GVMV<br>FTKS25JVMG<br>FTKS25JVMG9<br>FTXS25DVMA<br>FTXS25EVMV<br>FTXS25GVMV | All use control board model 1616679 | S21 present [Type A cable](https://www.ebay.com.au/itm/186860715796?var=694922067700)|
 |FTXS12WVJU9| Wall mount, Canada | S21 [Type A cable](https://www.ebay.com.au/itm/186860715796?var=694922067700)|
 |FDMA71AV1A| Ducted, New Zealand | X50A port, uses [Type C cable](https://www.ebay.com.au/itm/186860715796?var=694922067702)|
-|FTXSxxLVMA| |S21 [Type A cable](https://www.ebay.com.au/itm/186860715796?var=694922067700)|
 |FTXVxxLVMA|XL series|S21 [Type A cable](https://www.ebay.com.au/itm/186860715796?var=694922067700)|
 |FTKFxxTVMA|Lite cooling only|S403 [Type D cable](https://www.ebay.com.au/itm/186860715796?var=694922067703)|
 |FDYQxxxL(A/B)1|Ducted|X50A [Type C cable](https://www.ebay.com.au/itm/186860715796?var=694922067702)|
@@ -41,7 +40,6 @@ See [Wiring](https://github.com/revk/ESP32-Faikin/wiki/Wiring).
 |FTXJxxTVMAx|Zena splits|S21 [Type B cable](https://www.ebay.com.au/itm/186860715796?var=694922067701) (smaller PAP S21 socket)|
 |FDYA100AV1	FDYA100AV19	FDYA125AV1	FDYA125AV19	FDYA140AV1	FDYA140AV19	FDYA160AV1	FDYA160AV19	FDYA71AV1	FDYA71AV19	FDYA85AV1	FDYA85AV19|Inverter ducted (FDYAxxAV**1** models) <br> Premium inverter ducted (FDYAxxAV**19** models)|Uses X50A port, [Type C cable](https://www.ebay.com.au/itm/186860715796?var=694922067702) <br> <br> Mainboard (EC117029-24[A]) contained in FDYA160AV19 made in Australia from at least April 2025 uses X50A port, [Type F cable](https://www.ebay.com.au/itm/186860715796?var=695104515212)|
 |FDYAN160AV1 FDYAN100AV1 FDYAN125AV1 FDYAN140AV1 FDYAN160AV1 FDYAN71AV1  FDYAN85AV1|inverter ducted (Australian)|Uses X50A port, [Type F cable](https://www.ebay.com.au/itm/186860715796?var=695104515212)|
-|FTKSxxLVMA|L-series cooling only|S21 [Type A cable](https://www.ebay.com.au/itm/186860715796?var=694922067700)|
 |FTKSxxKVMA|L-series|S21 [Type A cable](https://www.ebay.com.au/itm/186860715796?var=694922067700)|
 |FTXVxxWVMA|Cora|Standard S21 [Type A cable](https://www.ebay.com.au/itm/186860715796?var=694922067700). Also known to use [Type D](https://www.ebay.com.au/itm/186860715796?var=694922067703) and S403 [Type E cable](https://www.ebay.com.au/itm/186860715796?var=695092032792)|
 |FTXMxxQVMA|Cora|Standard S21 [Type A cable](https://www.ebay.com.au/itm/186860715796?var=694922067700)|
