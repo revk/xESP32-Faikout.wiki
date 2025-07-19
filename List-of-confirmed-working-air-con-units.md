@@ -14,6 +14,7 @@ See [Wiring](https://github.com/revk/ESP32-Faikin/wiki/Wiring).
 
 |Model|Description|Notes|
 |-----|-----------|-----|
+| FTXZ25NV1B<br>FTXZ35NV1B<br>FTXZ50NV1B<br> | US7 Ururu Sahara | S21 present [Type A cable](https://www.ebay.com.au/itm/186860715796?var=694922067700) <br> Control of features unique to the to the US7 (humiditiy control etc.) currently not supported. Everything that is shared with a regular Daikin split system works.
 | FTXF20WVMA<br>FTXF25WVMA<br>FTXF35WVMA<br>FTXF46WVMA<br>FTXF50WVMA | Daikin Lite series | S403 [Type D cable](https://www.ebay.com.au/itm/186860715796?var=694922067703)|
 | FTXF60WVMA<br>FTXF71WVMA | Daikin Lite series | S403 [Type E cable](https://www.ebay.com.au/itm/186860715796?var=695092032792)
 | CTXS50HVLD<br>FTKS18FVMS<br>FTKS18GV2S<br>FTKS50FVM<br>FTKS50FVM4<br>FTKS50FVMA<br>FTKS50FVMV<br>FTKS50GVMA<br>FTKS50GVMG<br>FTKS50GVMG4<br>	FTKS50KVM<br>FTXS50FVMA<br>FTXS50FVMA8<br>FTXS50FVMV<br>FTXS50GVMA<br>FTXS50GVMV<br>FTXS50KVM | All use control board model 1731941 | S21 present [Type A cable](https://www.ebay.com.au/itm/186860715796?var=694922067700)|
