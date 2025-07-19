@@ -101,6 +101,7 @@ See [Wiring](https://github.com/revk/ESP32-Faikin/wiki/Wiring).
 |FTXS35GVMA| 2010 Wall-Mount | S21 port. Fits perfectly inside the case.
 |FNA35A2VEB9| FAN-A9 Concealed floor standing unit | S21 port, ducted outside of unit |
 |FBA71BVLT| Ceiling(TW) | X50A with X35 |
+|CDXS35EAVMA | Ceiling casette | S21 [Type A cable](https://www.ebay.com.au/itm/186860715796?var=694922067700) |
 |CDXS50DVMT| Ceiling(TW) | Original S21 adapter (JST EKR-5) |
 |FTXS25DVMT| Wall-Mount(TW) | Original S21 adapter (JST EKR-5) |
 |FTXV**SVLT| Wall-Mount(TW) | Original S21 adapter (JST EKR-5) |
