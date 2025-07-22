@@ -10,6 +10,9 @@ New software is normally updated automatically. But there are three levels of re
 
 ## 2025-07 Beta
 
+- ESP IDF 5.4.2
+- Issued for PICO and S3 - plan is only to issue these two from now on
+
 ## 2025-07-15 Issue
 
 - Clarify `fanstep`, now `fanmode`
