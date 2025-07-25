@@ -234,32 +234,6 @@ ASCII number string with the sign always present. Used for things like temperatu
 
 Hexadecimal number as an ASCII string, more compact than the decimal one. Used for things like lifetime power consumption.
 
-### Operating mode
-ASCII character representing what an indoor or outdoor unit is doing or should be doing.
-
-|Value|Mode|
-|-----|----|
-|"0"  |Auto, Cooling|
-|"1"  |Auto |
-|"2"  |Dry  |
-|"3"  |Cool |
-|"4"  |Heat |
-|"6"  |Fan  |
-|"7"  |Auto, Heating|
-
-### Fan speed setting
-ASCII character representing one of the fan speed modes that the remote control can set.
-
-|Value|Mode|
-|-----|----|
-|"3"  |Low|
-|"4"  |Mid-low |
-|"5"  |Medium|
-|"6"  |Mid-high |
-|"7"  |High |
-|"A"  |Auto  |
-|"B"  |Night/Quiet  |
-
 ### Compact temperature setting
 ASCII character representing a setpoint temperature that a remote can send to the unit.
 
@@ -272,11 +246,42 @@ ASCII character representing a setpoint temperature that a remote can send to th
 |"X" | 30.0C |
 |0x80| N/A (for dry mode) |
 
-## State setting commands (D*)
-Commands, starting with D, change control values of the conditioner. They are sent together with the payload; the reply is simple ACK or NAK (if not supported).
+## State setting (D\*) and state reading (F\*) commands
+Commands that start with F are mostly used for reading the settings of the indoor unit. They respond with a message starting with G and the field "name", followed by the current configured value. Commands starting with D are usually for writing those same configuration values, with the same format. These do not get a reply, and are only acknowledged.
 
-### D1 command
-Set the power, mode, temp, and fan rates.<br>
+| Write  | Read | Resp. | Semantics                                | Note                                                                                                                            | Protocol support   |
+| ------ | ---- | ----- | ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- | ------------------ |
+| D1     | F1   | G1    | Mode and temperature control             |                                                                                                                                 | v0, v2, v3.0, v3.2 |
+| ~~D2~~ | F2   | G2    | Optionnal features support               | D2 is sent with a 1 character payload of "0", even though G2 has a 4 character payload.                                         | v0, v2, v3.0, v3.2 |
+| D3     | F3   | G3    | On/Off timer                             | F3 reads 4 bytes. D3 will accept 3 or 4 bytes, but the 4th value does not seem to get written. Purpose of the 4th byte unclear. | v0, v2, v3.0, v3.2 |
+|        | F4   | G4    | *Unknown*                                |                                                                                                                                 | v0, v2, v3.0, v3.2 |
+| D5     | F5   | G5    | Swing, humidity setting                  | Supported values depend on optional features, see [F2](https://github.com/revk/ESP32-Faikin/wiki/S21-Protocol/_edit#f2-command) | v0, v2, v3.0, v3.2 |
+| D6     | F6   | G6    | Special modes (Powerful, Streamer, etc.) |                                                                                                                                 | v2, v3.0, v3.2     |
+| D7     | F7   | G7    | Demand control, econo mode               | BRP069B41 initializes D7 on startup to known value "0000"                                                                       | v2, v3.0, v3.2     |
+|        | F8   | G8    | Protocol version (legacy)                | Units with protocol v3+ still report as v2 here. V3 compatible controllers also use "FY00".                                     | v0, v2, v3.0, v3.2 |
+|        | F9   | G9    | Coarse temperatures, humidity (%)        |                                                                                                                                 | v2, v3.0, v3.2     |
+
+| Write | Read | Resp. | Semantics                        | Note                                                                  | Protocol support |
+| ----- | ---- | ----- | -------------------------------- | --------------------------------------------------------------------- | ---------------- |
+|       | FA   | GA    | *Unknown*                        | Unused by BRP069B41, but units reply to it.                           | v2, v3.0, v3.2   |
+|       | FB   | GB    | *Unknown*                        |                                                                       | v2, v3.0, v3.2   |
+|       | FC   | GC    | Model code?                      | Only polled once. First byte appears to indicate unit size/capacity   | v2, v3.0, v3.2   |
+|       | FG   | GG    | IR remote counter                | Increments on each IR command                                         | v2, v3.0, v3.2   |
+| DH    |      |       | *Unknown*                        |                                                                       |                  |
+| DJ    |      |       | *Unknown*                        | Sent by BRP069B41 controller on startup, may be clock-related.        | v2, v3.0, v3.2   |
+|       | FK   | GK    | Optionnal features support (v2+) |                                                                       | v2, v3.0, v3.2   |
+| DL    | FL   | GL    | *Unknown*                        |                                                                       | v2, v3.0, v3.2   |
+|       | FM   | GM    | Lifetime energy consumption      | 4 digit ASCII encoded hex number in reverse- indicates total Wh/10    | v2, v3.0, v3.2   |
+|       | FN   | GN    | *Unknown*                        | Reported as "itelc" by get_monitordata, might be internal model code. | v2, v3.0, v3.2   |
+|       | FP   | GP    | *Unknown*                        |                                                                       | v2, v3.0, v3.2   |
+|       | FQ   | GQ    | *Unknown*                        |                                                                       | v2, v3.0, v3.2   |
+| DR    | FR   | GR    | Louver angle setting             |                                                                       | v2, v3.0, v3.2   |
+|       | FS   | GS    | *Unknown*                        |                                                                       | v2, v3.0, v3.2   |
+|       | FT   | GT    | *Unknown*                        | Potentially related to outdoor unit capacity                          | v2, v3.0, v3.2   |
+|       | FV   | GV    | *Unknown*                        | Found by brute-forcing, unused by BRP069B41                           | v2, v3.0, v3.2   |
+
+### D1/F1 command
+Set/Read the power, mode, temp, and fan rates.<br>
 Payload length: 4 characters
 
 | Pos | Description        | Values               |
@@ -286,90 +291,40 @@ Payload length: 4 characters
 | 3   | Temp  | @: 18.0C<br/>A: 18.5C<br/>…<br/>W: 29.5C<br/>X: 30.0C<br/>0x80: N/A (for dry mode)    |
 | 4   | Fan   | 3: Low<br/>…<br/>7: High<br/>A: Auto<br/>B: Quiet or Q for Night?    |
 
+#### Operating mode
+
+|Value|Mode|
+|-----|----|
+|"0"  |Auto, Cooling|
+|"1"  |Auto |
+|"2"  |Dry  |
+|"3"  |Cool |
+|"4"  |Heat |
+|"6"  |Fan  |
+|"7"  |Auto, Heating|
+
+Values "0", "1" and "7" are treated as identical by D1, and all apply auto mode. When reading back with F1 (also RB), the unit will return "0" if auto mode is cooling or "7" if auto mode is heating (or was last cooling/heating if idle or off).
+
+#### Fan speed setting
+
+|Value|Mode|
+|-----|----|
+|"3"  |Low|
+|"4"  |Mid-low |
+|"5"  |Medium|
+|"6"  |Mid-high |
+|"7"  |High |
+|"A"  |Auto  |
+|"B"  |Night/Quiet  |
+
+Command D1 will acknowledge and apply the quiet ("B") fan setting, but command F1 will read it back as if the fan was set to "Auto" mode. Command RG, however, which uses the same mode values as D1 and F1, will correctly return "B" if the fan is in quiet mode.
+
 ### D2 command
 The D2 command is unknown. It has a 1 character payload.
 
 | Pos | Description        | Values               |
 | --- | ------------------ | -------------------- |
 | 1   | Unknown            | 0                    |
-
-### D3 command
-Set on/off timer<br>
-Payload size: 3 bytes<br>
-
-Sets on/off timer value. Payload is exactly the same as first 3 bytes, reported by [F3](#f3-command):<br>
-
-* byte 0:
-  * Bit 0 - On timer is set
-  * Bit 1 - Off timer is set
-  * Bits 4, 5 - shield bits, making up 0x30 (ASCII '0')
-* byte 1 - On timer setting
-* byte 2 - Off timer setting
-
-Timer settings range from 1 to 12 hours, and corresponding values are: 0x36, 0x3C, 0x42, 0x48, 0x4E, 0x54, 0x5A, 0x60, 0x66, 0x6C, 0x72, 0x78. In other words, time value starts from 0x30 (which would be 0), then one hour equals to an increment of 6. This gives an idea that perhaps timer granularity is 10 minutes (1/6 of hour), but it's unclear if the unit would accept them properly.
-
-### D5 command
-The D5 command controls the louver swing. It has a 4 character payload.
-
-| Pos | Description        | Values               |
-| --- | ------------------ | -------------------- |
-| 1   | Swing   | 0: Off<br/>1: Vertical swing<br/>2: Horizontal swing<br/>7: Both swing    |
-| 1   | Swing?  | 0: Off<br/>?: On    |
-| 1   | Unknown | 0    |
-| 1   | Unknown | 0    |
-
-### D6 command
-The D6 command controls the “powerful” setting. It has a 4 character payload.
-
-| Pos | Description        | Values               |
-| --- | ------------------ | -------------------- |
-| 1   | Powerful | 0: Off<br/>2: On<br/>p: Comfort    |
-| 2   | Unknown  | 0       |
-| 3   | Unknown  | 0       |
-| 4   | Unknown  | 0? 4?   |
-
-This command is optional for v2 conditioners. ATX20K2V1B does not support it, returning NAK.
-
-### D7 command
-The D7 command controls the “econo” settings. It has a 4 character payload.
-
-| Pos | Description        | Values               |
-| --- | ------------------ | -------------------- |
-| 1   | Unknown  | 0       |
-| 2   | Econo    | 0: Off<br/>2: On  |
-| 3   | Unknown  | 0       |
-| 4   | Unknown  | 0       |
-
-### DH command
-The DH command is unknown.
-
-| Pos | Description        | Values               |
-| --- | ------------------ | -------------------- |
-| 1   | Unknown            | 1       |
-| 2   | Unknown            | 1       |
-| 3   | Unknown            | 0       |
-| 4   | Unknown            | 0       |
-
-### DJ command
-Purpose unknown<br>
-Payload length: 4 bytes<br>
-
-This command is send by BRP069B41 controller on startup. The payload is sometimes '2010' and sometimes '2030' ASCII. The effect is the following:
-1. Byte 2 bit 7 in [F2](#f2-command) is set to 1
-2. Byte 3 in [F3](#f3-command) is changed from 0x00 to 0x30
-
-## Query commands
-The following commands have no payload, when sent to the conditioner. They are used to query various values, and produce a response, whose body contains values requested
-
-### DR command
-Set louver angle
-Payload length: 4 bytes<br>
-
-* byte 0
-  ASCII character. Louver position to set. Values are the same as per [FR](#fr-command) byte 0. Writing '?' turns on vertical swing (at least on my ATX20K2V1B, equivalent to sending [D5](#d5-command) with respective value); and writing '0' stops the swing (it it was on), leaving the louver where it was (equivalent to disabling swing via `D5`).
-* byte 1 - 3 - have only seen '0's, look like reserved.
-
-## State reading commands (F*)
 
 ### F2 command
 Query optional features<BR>
@@ -441,22 +396,26 @@ bit 4 = 1, bit 1 = 1; s_humd=183 (0xB7)
 |Dry      |      y  | -   | y        | y    | y
 |Humidify |      y  | -   | y        | y    | y
 
-### F3 command
-On-off timer<br>
-Response format: G3, payload size: 4 bytes<br>
+
+### D3/F3 commands
+Set/Read on/off timers<br>
+Payload size: 3 bytes<br>
+
+Sets on/off timer value. Payload is exactly the same as first 3 bytes, reported by [F3](#f3-command):<br>
+
 * byte 0:
   * Bit 0 - On timer is set
   * Bit 1 - Off timer is set
   * Bits 4, 5 - shield bits, making up 0x30 (ASCII '0')
 * byte 1 - On timer setting
 * byte 2 - Off timer setting
-* byte 3 - Reports 0x00 after bootup, changed to 0x30 by [DJ](#dj-command). Meaning unknown.
+* byte 3 - Reports 0x00 after bootup, changed to 0x30 by [DJ](#dj-command) on v2+ units. Meaning unknown. Value seems unchanged when writing.
 
 Timer settings range from 1 to 12 hours, and corresponding values are: 0x36, 0x3C, 0x42, 0x48, 0x4E, 0x54, 0x5A, 0x60, 0x66, 0x6C, 0x72, 0x78. In other words, time value starts from 0x30 (which would be 0), then one hour equals to an increment of 6. This gives an idea that perhaps timer granularity is 10 minutes (1/6 of hour), but it's unclear if the unit would accept them properly.
 
 On majority of units if the timer is disabled, the respective setting bytes are set to 0xFE. However, on ATX20K2V1B and S22ZTES-W they read as 0x30 in this case. Experiments with BRP069B41 controller on simulator show that it doesn't accept response of 0x30 0x30 0x30 0x00; it sends NAK and keeps retrying, falling into "SERIAL IF FALURE" state. It's also known that this controller actually works with ATX20K2V1B. I tried snooping boot process on my ATX20K2V1B; that yielded no clue. The response on bootup is 0x30 0x30 0x30 0x00; and everything works just fine.
 
-According to commit [0c5f769894365d344012b36846f0b91023840d94](https://github.com/revk/ESP32-Faikin/commit/0c5f769894365d344012b36846f0b91023840d94) on some models bit 1 of byte 3 is used as "Powerful" mode flag. Those models apparently do not support [F6](#f6-command) command, but unfortunately there's no information on which exact model that is. Given the above, that could be a mistake.
+According to commit [0c5f769894365d344012b36846f0b91023840d94](https://github.com/revk/ESP32-Faikin/commit/0c5f769894365d344012b36846f0b91023840d94) on some models bit 1 of byte 3 is used as "Powerful" mode flag. Those models apparently do not support [F6](#f6-command) command, but unfortunately there's no information on which exact model that is, and the v0 units tested so far exhibit no such behaviour. Given the above, that could be a mistake.
 
 ### F4 command
 Response code: G4, payload length: 4 bytes
@@ -467,6 +426,28 @@ Response code: G4, payload length: 4 bytes
 ret=SERIAL IF FAILURE,err=252<br>
 Experiments show, that once read, the bit resets to 0. It's not known which actions cause it to raise.
 * byte3: 0x30 ('0')
+
+### D5/F5 commands
+The D5 command controls the louver swing. It has a 4 character payload.
+
+| Pos | Description        | Values               |
+| --- | ------------------ | -------------------- |
+| 1   | Swing   | 0: Off<br/>1: Vertical swing<br/>2: Horizontal swing<br/>7: Both swing    |
+| 1   | Swing?  | 0: Off<br/>?: On    |
+| 1   | Unknown | 0    |
+| 1   | Unknown | 0    |
+
+### D6 command
+The D6 command controls the “powerful” setting. It has a 4 character payload.
+
+| Pos | Description        | Values               |
+| --- | ------------------ | -------------------- |
+| 1   | Powerful | 0: Off<br/>2: On<br/>p: Comfort    |
+| 2   | Unknown  | 0       |
+| 3   | Unknown  | 0       |
+| 4   | Unknown  | 0? 4?   |
+
+This command is optional for v2 conditioners. ATX20K2V1B does not support it, returning NAK.
 
 ### F6 command
 Special modes status<br>
@@ -487,6 +468,16 @@ Set of available special modes is determined by [FU00](#fu00-command), which is 
 
 Commit [0c5f769894365d344012b36846f0b91023840d94](https://github.com/revk/ESP32-Faikin/commit/0c5f769894365d344012b36846f0b91023840d94) suggests that some models don't support this command at all. If such a case "Powerful" mode flag would come from [F3](#command_f3). Unfortunately information on which A/C model exhibits this behavior has been lost.
 
+### D7 command
+The D7 command controls the “econo” settings. It has a 4 character payload.
+
+| Pos | Description        | Values               |
+| --- | ------------------ | -------------------- |
+| 1   | Unknown  | 0       |
+| 2   | Econo    | 0: Off<br/>2: On  |
+| 3   | Unknown  | 0       |
+| 4   | Unknown  | 0       |
+
 ### F8 command
 Protocol version (old, prior to v3)
 Response code: G8, payload length: 4 bytes
@@ -503,6 +494,42 @@ Below is a table of known responses for `F8`:
 | `0x30` **`0x32`** `0x00` `0x00` | **2**       | [1](https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2286458473), [2](https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2280398582) |
 | `0x30` **`0x32`** `0x30` `0x30` | **2**       | [1](https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2282645474) |
 | `0x30` **`0x00`** `0x00` `0x00` | **0**       | [1](https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2302695309), [2](https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2313071951) |
+
+### DH command
+The DH command is unknown.
+
+| Pos | Description        | Values               |
+| --- | ------------------ | -------------------- |
+| 1   | Unknown            | 1       |
+| 2   | Unknown            | 1       |
+| 3   | Unknown            | 0       |
+| 4   | Unknown            | 0       |
+
+### DJ command
+Purpose unknown<br>
+Payload length: 4 bytes<br>
+
+This command is send by BRP069B41 controller on startup. The payload is sometimes '2010' and sometimes '2030' ASCII. The effect is the following:
+1. Byte 2 bit 7 in [F2](#f2-command) is set to 1
+2. Byte 3 in [F3](#f3-command) is changed from 0x00 to 0x30
+
+## Query commands
+The following commands have no payload, when sent to the conditioner. They are used to query various values, and produce a response, whose body contains values requested
+
+### DR command
+Set louver angle
+Payload length: 4 bytes<br>
+
+* byte 0
+  ASCII character. Louver position to set. Values are the same as per [FR](#fr-command) byte 0. Writing '?' turns on vertical swing (at least on my ATX20K2V1B, equivalent to sending [D5](#d5-command) with respective value); and writing '0' stops the swing (it it was on), leaving the louver where it was (equivalent to disabling swing via `D5`).
+* byte 1 - 3 - have only seen '0's, look like reserved.
+
+## State reading commands (F*)
+
+
+
+
+
 
 ### FC command
 [Model code](Model-codes)<BR>
