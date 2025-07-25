@@ -211,27 +211,7 @@ If model code, returned by [FC](#fc-command) is '0000' (the case on ATX20KV1B), 
 | [FY00](#fy00-command) | GY00 | 4              | Protocol version (v3+)                             | No  | No  | Yes | Yes | Only polled once
 | [FY10](#fy10-command) | GY10 | 8              | Unknown                                            | No  | No  | Yes | Yes | Only polled once
 | [FY20](#fy20-command) | GY20 | 4              | Unknown                                            | No  | No  | Yes | Yes | Only polled once
-| RA                | SA       | 1              | Power on/off                                       | Yes | Yes | Yes | No
-| RB                | SB       | 1              | Current indoor unit mode?                          | Yes | Yes | Yes | No  | One ASCII digit, using the same mapping as F1. Seems to always reflect the setting from F1, even if the mode is changed while the unit is off.
-| RC                | SC       | 4              | Temperature set point                              | Yes | Yes | Yes | No  | 4 digit ASCII encoded signed decimal in reverse e.g. "542+" for 24.5C
-| RD                | SD       | 3              | On timer setting                                   | Yes | Yes | Yes | No
-| RE                | SE       | 3              | Off timer setting                                  | Yes | Yes | Yes | No
-| RF
-| RG                | SG       | 1              | Fan mode                                           | Yes | Yes | Yes | No  | "A" = auto (or night on some models), "B" = night mode (on other models), "1" through "7" for fixed speeds
-| [RH](#rh-command) | SH       | 4              | Indoor temperature                                 | Yes | Yes | Yes | Yes |
-| [RI](#ri-command) | SI       | 4              | Liquid temperature                                 | Yes | Yes | Yes | Yes |
-| RK                | SK       | 3              | Fan set point                                      | Yes | Yes | Yes | No
-| [RL](#rl-command) | SL       |                | Fan speed                                          | Yes | Yes | Yes | Yes
-| RM                | SM       | 4              | Louvre angle set point                             | Yes | Yes | Yes | No
-| [RN](#rn-command) | SN       | 4              | Vertical swing angle                               | Yes | Yes | Yes | Yes
-| RW                | SW       | 2              |                                                    | Yes | Yes | Yes | No
-| [RX](#rx-command) | SX       |                | Target temperature (not set point, see details)    | Yes | Yes | Yes | Yes | 
-| [Ra](#ra-command) | Sa       | 4              | Outside temperature (0.5C granularity)             | Yes | Yes | Yes | Yes |
-| [Rb](#rb-command) | Sb       | 3              | Indoor frequency command signal                    | Yes | Yes | Yes | No  |
-| [Rd](#rd-command) | Sd       | 3              | Compressor frequency                               | Yes | Yes | Yes | Yes
-| [Re](#re-command) | Se       | 3              | Indoor humidity (1% granularity)                   | Yes | Yes | Yes | No  | 
-| Rg                | Sg       | 1              | Compressor on/off                                  | Yes | Yes | Yes | No
-| [Rz](#rz-command) | Sz       | 4              | System state/System query?                         | Yes | Yes | ?   | No  | Empty reply on my FTXF20 (v3), but was turned off
+
 
 ## Data formats
 
@@ -691,6 +671,31 @@ Example payload from FTXF20D5V1B: {'E', '4', '0', '2'}
 ## Sensor reading commands (R*)
 
 Commands whose return values are mostly neatly formatted, ready to display strings representing volatile sensor data.
+
+These don't seem to change across protocol versions, so version support is omitted in the table.
+
+| Cmd               | Resp | Semantics                         | Note                                                                                                                                                              | Example value | Meaning |
+| ----------------- | ---- | --------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------- | ------- |
+| RA                | SA   | Power on/off                      | Either "SA0" or "SA1".                                                                                                                                            | "SA1"         | Online  |
+| RB                | SB   | Current indoor unit setting       | Seems to always follow "F1", except for "Auto mode" which switches between "RB0" and "RB7" depending on whether the unit is trying to cool or heat, respectively. | "RB4"         | Heat    |
+| RC                | SC   | Temperature set point             | Signed decimal number, **no decimals**, in Celcius                                                                                                                | "SC120+"      | 21°C    |
+| RD                | SD   | On timer setting                  |                                                                                                                                                                   |               |         |
+| RE                | SE   | Off timer setting                 |                                                                                                                                                                   |               |         |
+| RF                | SF   | *Unknown*                         | Only "SF00" so far                                                                                                                                                | "SF00"        |         |
+| RG                | SG   | Fan setting                       | Seems to always follow "F1", except for "Quiet fan" mode, which F1 reports the same as "Auto fan" mode.                                                           | "SGB"         | Quiet   |
+| [RH](#rh-command) | SH   | Indoor temperature                | Signed decimal number, one decimal, in Celcius                                                                                                                    | "SH562+"      | 26.5°C  |
+| [RI](#ri-command) | SI   | Indoor heat exchanger temperature | Signed decimal number, one decimal, in Celcius                                                                                                                    | "SI572+"      | 27.5°C  |
+| RK                | SK   | Fan speed tap                     | Plain decimal number, divided by 10, "tap" means one of the finite fan speed targets                                                                              | "SK670"       | 760 rpm |
+| [RL](#rl-command) | SL   | Fan speed (measured)              | Plain decimal number, divided by 10.                                                                                                                              | "SL570"       | 750 rpm |
+| RM                | SM   | Louvre angle set point            | Signed decimal number, one decimal, in degrees. Snaps to target values, then SN slowly follows.                                                                   | "SM780+"      | 87.0°   |
+| [RN](#rn-command) | SN   | Louvre angle (measured)           | Signed decimal number, one decimal, in degrees.                                                                                                                   | "SN510+"      | 15.0°   |
+| RW                | SW   | *Unknown*                         | "SW00" and "SW09" observed on offline units                                                                                                                       | "SW09"        |         |
+| [RX](#rx-command) | SX   | Real target temperature           | Signed decimal number, one decimal, in Celcius. Motion sensors and powerful mode mainly affect this value.                                                        | "SX522+"      | 22.5°C  |
+| [Ra](#ra-command) | Sa   | Outside temperature               | Signed decimal number, one decimal, in Celcius.                                                                                                                   | "Sa520+"      | 2.5°C   |
+| [Rb](#rb-command) | Sb   | Indoor unit "pull"                | Ressembles "Indoor frequency command signal", but always switches to "Sb900" during defrost.                                                                      | "Sb700"       | 7/15    |
+| [Rd](#rd-command) | Sd   | Compressor frequency (measured)   | Plain decimal number, divided by 10. Rotation speed of the outdoors unit compressor.                                                                              | "Sd450"       | 540 rpm |
+| [Re](#re-command) | Se   | Indoor humidity                   | Plain decimal number. Units with no sensor seem to always report "Se050" (50%).                                                                                   | "Se970"       | 79% RH  |
+| Rg                | Sg   | Compressor on/off                 | Either "Sg0" or "Sg1". Unknown if it registers when the compressor switches off before defrosting.                                                                | "Sg1"         | Online  |
 
 ### RH command
 Home temperature<br>
