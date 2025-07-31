@@ -58,6 +58,7 @@ See [Wiring](https://github.com/revk/ESP32-Faikin/wiki/Wiring).
 |FTXB12BXVJU|Entra wall mount|S21, lead not pre-installed, fits inside the case|
 |FTXJ25MV1BS|Wall mount|Fits inside the case, lead seems to be pre-installed|
 |FTXM20A2V1B|Wall mount|Fits inside the case|
+|FTXM25A2V1B|Wall mount|Fits inside the case.  S21 [Type B cable](https://www.ebay.com.au/itm/186860715796?var=694922067700) |
 |FTXM25F3V1B9|Ducted|Needs cable, uses X50 port|
 |ATKSxxE2V1B<br>ATXSxxE2V1B<br>FTKSxxD3VML<br>FTKSxxD3VMW<br>FTXSxxD3VML<br>FTXSxxD3VMW<br>FTKSxxDVMW9<br>FTXSxxDVMW9|Wall-Mount| S21 [Type A cable](https://www.ebay.com.au/itm/186860715796?var=694922067700) |
 |FTXS12LVJU|Wall-Mount| S21 [Type A cable](https://www.ebay.com.au/itm/186860715796?var=694922067700) |
