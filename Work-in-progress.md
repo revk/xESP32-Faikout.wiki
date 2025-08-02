@@ -10,6 +10,8 @@ New software is normally updated automatically. But there are three levels of re
 
 ## 2025-07 Beta
 
+- ESP IDF 5.5
+
 ## 2025-07-24 Issue
 
 - ESP IDF 5.4.2
