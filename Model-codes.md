@@ -13,6 +13,8 @@ This page contains known information about model codes, reported by [FC](S21-Pro
 | FVXM25       | 0EC3 | 3.20
 | FTHF35VAVMB  | 1353 | 2
 | ATXM25A5V1B  | 1770 | 3.20 (pv=2, cpv=3, cpv_minor=20)
+| FTHF35VAVMB  | 1353 | 2
+| FTXZ25N      | A2A0 | 1? ("F8" `30 31 00 00`)
 
 ## The following information is reverse engineered from "Daikin online controller" app
 
