@@ -425,17 +425,23 @@ Response code: G4, payload length: 4 bytes
   * Bit 5: Conditioner internal error flag. If reported as 1, BRP069B41 only polls 4 commands F1-F3-F4-F2 and reports in /aircon/model_info:<br>
 ret=SERIAL IF FAILURE,err=252<br>
 Experiments show, that once read, the bit resets to 0. It's not known which actions cause it to raise.
-* byte3: 0x30 ('0')
+* byte3: 0x30 ('0') or 0x00, probably depending on the protocol version
+
+Values observed (FTXS**L, protocol v0):
+* `G4 0\x00\x80\x00` (usual, both on and off)
+* `G4 0\x00\xA0\x00` (after resuming from power outage; reading immediately resets the value from `\xA0` to `\x80`)
 
 ### D5/F5 commands
 The D5 command controls the louver swing. It has a 4 character payload.
 
 | Pos | Description        | Values               |
 | --- | ------------------ | -------------------- |
-| 1   | Swing   | 0: Off<br/>1: Vertical swing<br/>2: Horizontal swing<br/>7: Both swing    |
-| 1   | Swing?  | 0: Off<br/>?: On    |
+| 1   | Swing              | 0: Off<br/>1: Vertical swing<br/>2: Horizontal swing<br/>7: Both swing    |
+| 1   | Swing?             | 0: Off<br/>?: On    |
+| 1   | Humidity setting   | 0: Off<br/>`0x3A`: Low<br/>`0x3B`: Standard<br/>`0x3C`: High<br/>`0xFF`: Continuous |
 | 1   | Unknown | 0    |
-| 1   | Unknown | 0    |
+
+There's [a sixth "Moisturising" humidity setting](https://planetaklimata.com.ua/instr/Daikin/Daikin_FTXZ-N_RXZ-N_Service_Manual_Eng.pdf#page=101) that is reported as [identical to the Off setting](https://github.com/revk/ESP32-Faikin/issues/700#issuecomment-3148597372) on units that have it. Also, the service manual states that the humidity setting corresponds to "Humidifies __or dehumidifies__ with high/moderate/low power", the meaning of that byte changes based on operation mode.
 
 ### D6 command
 The D6 command controls the “powerful” setting. It has a 4 character payload.
