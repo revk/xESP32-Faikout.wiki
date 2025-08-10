@@ -39,7 +39,7 @@ The packet format uses ASCII a lot, and each packet starts with STX (`0x02`), en
 
 Since certain bytes have special meaning, they cannot be present in data payload. These bytes include: `02`(STX), `03`(ETX), `06`(ACK), `0A`, `15`(NAK). In order to prevent these values from appearing in data stream, Daikin adds some bits, which we call "shield bits" below. Most often these constitute a value of 0x30, which is ASCII for '0'. Therefore in many cases (but not all) data bytes can also be interpreted as valid ASCII.
 
-## Testing S21 commands with Failin
+## Testing S21 commands with Faikin
 
 The easiest way to probe the S21 pins is to use Faikin's `command/myFaikinUnit/send` MQTT command (which will require that you have your units connected to an MQTT broker already, like people usually do with Home Assistant). That command takes a payload of either a single plain text ASCII command (such as `D113BA`) or a JSON array of commands to run in order (such as `["D113BA", "F1", "RC", "RG"]`). In response, Faikin will send the debug output of each command over the `info/faikin-salon/tx` and `info/faikin-salon/rx` topics (which can be subscribed together as `info/myFaikinUnit/#`).
 
@@ -56,7 +56,7 @@ Topic: info/myFaikinUnit/rx
 
 In the case of JSON, both for the payload and the replies, non-ASCII values can be sent as Unicode escape sequences for code points between `\u0000` and `\u00FF`, where the hexadecimal codepoint value is converted to a byte with that exact value. For instance, the command "D1" with payload "1 2 `0x80` A" can be sent as `["D112\u0080A"]`.
 
-Commands that are rejected by the Faikin unit, whether because they don't exist, because the checksum is incorrect or because the payload isn't valid will have their rx MQTT response message contain the `"nak": true` key. Similarly, commands that do not issue replies will still be acknowledged by the indoor unit, and contain a `"ack": true` key to reflect that.
+Commands that are rejected by the Daikin unit, whether because they don't exist, because the checksum is incorrect or because the payload isn't valid will have their rx MQTT response message contain the `"nak": true` key. Similarly, commands that do not issue replies will still be acknowledged by the indoor unit, and contain a `"ack": true` key to reflect that.
 
 ```
 Topic: info/myFaikinUnit/tx
