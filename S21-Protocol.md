@@ -39,6 +39,24 @@ The packet format uses ASCII a lot, and each packet starts with STX (`0x02`), en
 
 Since certain bytes have special meaning, they cannot be present in data payload. These bytes include: `02`(STX), `03`(ETX), `06`(ACK), `0A`, `15`(NAK). In order to prevent these values from appearing in data stream, Daikin adds some bits, which we call "shield bits" below. Most often these constitute a value of 0x30, which is ASCII for '0'. Therefore in many cases (but not all) data bytes can also be interpreted as valid ASCII.
 
+## Testing S21 commands with Failin
+
+The easiest way to probe the S21 pins is to use Faikin's `command/myFaikinUnit/send` MQTT command (which will require that you have your units connected to an MQTT broker already, like people usually do with Home Assistant). That command takes a payload of either a single plain text ASCII command (such as `D113BA`) or a JSON array of commands to run in order (such as `["D113BA", "F1", "RC", "RG"]`). In response, Faikin will send the debug output of each command over the `info/faikin-salon/tx` and `info/faikin-salon/rx` topics.
+
+```
+Topic: info/faikin-salon/tx
+{"protocol":"S21","dump":"0246317703","F1":""}
+
+Topic: info/faikin-salon/rx
+{"protocol":"S21","dump":"02473130334C416803","G1":"03LA"}
+```
+
+> [!WARNING]
+> Faikin's S21 command queue can get overloaded if the MQTT `command/myFaikinUnit/send` command is sent repeatedly without waiting, causing timing issues and garbage data to be sent and/or recieved. Make sure to wait for the replies to come back before sending another MQTT command, especially in automated scripts, or batch your commands into a JSON array. Avoid making the array too long as well, some dropped commands issues have been known to occur past 20-30 elements.
+
+In the case of JSON, both for the payload and the replies, non-ASCII values can be sent as Unicode escape sequences for code points between `\u0000` and `\u00FF`, where the hexadecimal codepoint value is converted to a byte with that exact value. For instance, the command "D1" with payload "1 2 `0x80` A" can be sent as `["D112\u0080A"]`.
+
+
 ## Commands
 
 > [!WARNING]
