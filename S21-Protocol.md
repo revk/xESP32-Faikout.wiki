@@ -41,13 +41,13 @@ Since certain bytes have special meaning, they cannot be present in data payload
 
 ## Testing S21 commands with Failin
 
-The easiest way to probe the S21 pins is to use Faikin's `command/myFaikinUnit/send` MQTT command (which will require that you have your units connected to an MQTT broker already, like people usually do with Home Assistant). That command takes a payload of either a single plain text ASCII command (such as `D113BA`) or a JSON array of commands to run in order (such as `["D113BA", "F1", "RC", "RG"]`). In response, Faikin will send the debug output of each command over the `info/faikin-salon/tx` and `info/faikin-salon/rx` topics.
+The easiest way to probe the S21 pins is to use Faikin's `command/myFaikinUnit/send` MQTT command (which will require that you have your units connected to an MQTT broker already, like people usually do with Home Assistant). That command takes a payload of either a single plain text ASCII command (such as `D113BA`) or a JSON array of commands to run in order (such as `["D113BA", "F1", "RC", "RG"]`). In response, Faikin will send the debug output of each command over the `info/faikin-salon/tx` and `info/faikin-salon/rx` topics (which can be subscribed together as `info/myFaikinUnit/#`).
 
 ```
-Topic: info/faikin-salon/tx
+Topic: info/myFaikinUnit/tx
 {"protocol":"S21","dump":"0246317703","F1":""}
 
-Topic: info/faikin-salon/rx
+Topic: info/myFaikinUnit/rx
 {"protocol":"S21","dump":"02473130334C416803","G1":"03LA"}
 ```
 
@@ -56,6 +56,22 @@ Topic: info/faikin-salon/rx
 
 In the case of JSON, both for the payload and the replies, non-ASCII values can be sent as Unicode escape sequences for code points between `\u0000` and `\u00FF`, where the hexadecimal codepoint value is converted to a byte with that exact value. For instance, the command "D1" with payload "1 2 `0x80` A" can be sent as `["D112\u0080A"]`.
 
+Commands that are rejected by the Faikin unit, whether because they don't exist, because the checksum is incorrect or because the payload isn't valid will have their rx MQTT response message contain the `"nak": true` key. Similarly, commands that do not issue replies will still be acknowledged by the indoor unit, and contain a `"ack": true` key to reflect that.
+
+```
+Topic: info/myFaikinUnit/tx
+{"protocol":"S21","dump":"02494E56414C7A03","IN":"VAL"}
+
+Topic: info/myFaikinUnit/rx
+{"protocol":"S21","cmd":"IN","payload":"56414C","text":"VAL","nak":true}
+
+Topic: info/myFaikinUnit/tx
+{"protocol":"S21","dump":"02443431A903","D4":"1"}
+2025-08-07 19:15:51:690
+
+Topic: info/myFaikinUnit/rx
+{"protocol":"S21","cmd":"D4","payload":"31","text":"1","ack":true}
+``` 
 
 ## Commands
 
