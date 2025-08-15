@@ -119,7 +119,7 @@ See [Wiring](https://github.com/revk/ESP32-Faikin/wiki/Wiring).
 |CTXM15R| Perfera 2021 | S21 Connector present, used 1x 5016537, 1x EKRS21. fits perfectly in place of the original WiFi module |
 |FTXM20R| Perfera 2021 | S21 Connector present, used 1x 5016537, 1x EKRS21. fits perfectly in place of the original WiFi module |
 |FTXR42EV| Wall-Mount | S21 Connector. Everything working correctly except specific humidity modes and outside air renewal of Ururu Sarara models. |
-|FTXR12WVJUW9<br>FTXR12WVJUS9<br>FTXR12WVJUS9|Wall-Mount Emura Series| S21 connector, [Type A cable](https://www.ebay.com.au/itm/186860715796?var=694922067700). Cable was factory provided. Module easily fits in mounting location for OEM module. |
+|FTXR12WVJUW9<br>FTXR09WVJUS9<br>FTXR12WVJUS9|Wall-Mount Emura Series| S21 connector, [Type A cable](https://www.ebay.com.au/itm/186860715796?var=694922067700). Cable was factory provided. Module easily fits in mounting location for OEM module. |
 |FTXS20LVMA<br>FTXS20LVMA<br>FTXS25LVMA<br>FTXS35LVMA<br>FTXS46LVMA<br>FTXS50LVMA<br>FTXS60LVMA<br>FTXS71LVMA<br>FTXS85LVMA<br>FTXS90LVMA| L-series reverse cycle | S21 [Type A cable](https://www.ebay.com.au/itm/186860715796?var=694922067700)|
 |FTXA42C2V1BW| Wall Mount | S21 Connector present, used 5x F-F dupont jumper cables and one EKRS21 as the EKRS21 is male and faikin board is male. Took original wifi board out and put faikin in its little hole. Fits very nicely. Had to guess which way round the pinout was. Didn't blow it up the wrong way round, so all good! Probably works with all FTXA**C2V1BW range. All features work. | 
 |FTXNG09AXVJU| | S21 Connector present, joined two s21 (EH) male-to-male cables |
