@@ -17,14 +17,18 @@ There are multiple ways to connect to the Faikin module to your Air-Con.
 # `S21` Connector
 
 The main connection to the Faikin module is `S21`, which will usually have 4 or 5 wires, wired 1:1 from `S21` to Faikin.
+<img src='https://github.com/user-attachments/assets/d3473db9-9a7c-442c-88fd-ace6da606d9c' align=right width=25%>
 
-|Pin|Meaning|
-|---|-------|
-|1|5V - not always connected|
-|2|Tx from aircon - 5V logic|
-|3|Rx to aircon - 5V logic but most models accept 3.3V|
-|4|12V, or 14V, or some such - used to power Faikin|
-|5|GND|
+|Pin|Colour|Meaning|
+|---|------|-------|
+|1|Brown|5V - not always connected|
+|2|Red|Tx from aircon - 5V logic|
+|3|Orange|Rx to aircon - 5V logic but most models accept 3.3V|
+|4|Yellow|12V, or 14V, or some such - used to power Faikin|
+|5|Blue|GND|
+
+The colour guide is based on an official Daikin S21 cable.
+
 
 ## Cabling
 
