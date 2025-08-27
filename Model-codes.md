@@ -15,6 +15,7 @@ This page contains known information about model codes, reported by [FC](S21-Pro
 | ATXM25A5V1B  | 1770 | 3.20 (pv=2, cpv=3, cpv_minor=20)
 | FTHF35VAVMB  | 1353 | 2
 | FTXZ25N      | A2A0 | 1? ("F8" `30 31 00 00`)
+| 4MXL36TVJU   | 3E53 | 0, using "M". Same on different model head units, assuming it's from the compressor
 
 ## The following information is reverse engineered from "Daikin online controller" app
 
