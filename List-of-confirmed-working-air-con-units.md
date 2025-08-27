@@ -156,6 +156,7 @@ See [Wiring](https://github.com/revk/ESP32-Faikin/wiki/Wiring).
 |FX60GV1B| Wall-Mounted | S21 connector - Tested with ESP8266 fork|
 |FTXB12AXVJU|Wall-Mount (US)|CN_WIRED connector|
 |FTX12AXVJU|Wall-Mount|S21 (Type A - Fits Jumper Cables)|
+|FTX12NMVJU|Wall-mount, US, digital interface|S21 [Type A cable](https://www.ebay.com.au/itm/186860715796?var=694922067700)|
 |ATXS25G| Wall-Mounted | S21 connector
 |FTC35NV14| Wall-Mounted | S403 socket present, used [THIS](https://www.ebay.com.au/itm/186860715796?var=695092032792) cable (Type E), all modes working.
 |FTM35JV14<br>FTM50JV14 | Wall-Mounted | S21 socket present, used [THIS](https://www.ebay.com.au/itm/186860715796?var=694922067700) cable (Type A), Powerful mode not working, all other modes ok.
