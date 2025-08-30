@@ -182,7 +182,7 @@ See [Wiring](https://github.com/revk/ESP32-Faikin/wiki/Wiring).
 | FTY25CVMA<br>FTY25CVMA8 | use control board model 1527351 | S21 present [Type A cable](https://www.ebay.com.au/itm/186860715796?var=694922067700)|
 | FTY35CVMA<br>FTY35CVMA8 | use control board model 1527368 | S21 present [Type A cable](https://www.ebay.com.au/itm/186860715796?var=694922067700)|
 |FWT04GATNMV1|Daikin Fan Coil|CN_WIRED connector|
-|FWT04CATNMV1|Fan Coil (wall mounted)|CN_WIRED connector, see [this comment](https://github.com/revk/ESP32-Faikin/issues/240#issuecomment-2854850882) for pinout (the connector on the board is a `JST 2.0 PH 5-pin male` connector)
+|FWT03CATNMV1<br>FWT04CATNMV1|Fan Coil (wall mounted)|CN_WIRED connector, see [this comment](https://github.com/revk/ESP32-Faikin/issues/240#issuecomment-2854850882) for pinout (the connector on the board is a `JST 2.0 PH 5-pin male` connector)
 |FWT02GT| Daikin Fan Coil | CN_WIR connector interface (slightly different to CN_WIRED)
 |ADEQ100C2VEB|Ducted|[X50A + X35A](https://github.com/revk/ESP32-Faikin/wiki/Wiring#x50a-connector)|
 |FFA60A2VEB9|Cassette|[X50A + X35A](https://github.com/revk/ESP32-Faikin/wiki/Wiring#x50a-connector) no swing controls|
