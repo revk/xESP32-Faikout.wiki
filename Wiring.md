@@ -3,7 +3,7 @@
 
 This is somewhere to collect comments and advice on wiring, leads, plugs/sockets, etc.
 
-There are some pre-made cables available through [eBay](https://www.ebay.com.au/itm/186860715796).
+There are some pre-made cables available through [Faikin Australia](https://faikin.au).
 
 # Connecting 
 
@@ -12,7 +12,7 @@ There are multiple ways to connect to the Faikin module to your Air-Con.
 * `S21` is the primary method of connecting to the Faikin. 
 * `X403` is similar to 'S21' but is not electrically isolated.
 * `X50A` requires another connector 'S35' for power.
-* `CN_WIRED` is the latest supported connector and is still under development.
+* `CN_WIRED` is the latest supported connector.
 
 # `S21` Connector
 
@@ -32,7 +32,7 @@ The colour guide is based on an official Daikin S21 cable.
 
 ## Cabling
 
-The issue with cabling is that different Daikin models have difference connectors. The Faikin is the S21 JST EH male connector. A generic cable is available on Tindie - JST EH female to 5 pin header sockets. This can work with a variety of Daikin models.
+The issue with cabling is that different Daikin models have difference connectors. The Faikin is the S21 JST EH male connector. A generic cable is available on Tindie - JST EH female to 5 pin header sockets. This can work with a variety of Daikin models. There are also some pre-made cables available through [Faikin Australia](https://faikin.au).
 
 <img src="https://github.com/user-attachments/assets/cd300a72-bc44-444b-a3bd-a09fccbfe1ba" align=right width=25%>
 
