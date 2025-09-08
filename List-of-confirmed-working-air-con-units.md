@@ -4,7 +4,7 @@ The code should work with a `BRP069B41`, `BRP069C41`, or similar WiFi modules wo
 
 Mostly models will be `S21` unless otherwise specified. Please do add more detail if you can, or ask in a discussion.
 
-Current [Amazon listing (UK)](https://www.amazon.co.uk/dp/B0C2ZYXNYQ) and [Faikin Australia ](https://www.faikin.au/products/faikin-wifi-controller) are the the models that support 5V working on Tx and Rx.
+Current [Amazon listing (UK)](https://www.amazon.co.uk/dp/B0C2ZYXNYQ) and [Faikin Australia](https://www.faikin.au/products/faikin-wifi-controller) are the the models that support 5V working on Tx and Rx.
 
 # Connector
 
