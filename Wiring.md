@@ -87,11 +87,11 @@ Some have found [success](https://github.com/revk/ESP32-Faikin/issues/208) and o
 
 **Note that there are two types of S403 sockets out in the wild**
 
-One type uses a JST XAP connector (these have been seen in multi-head/multi-split type systems) - these are being called [Type D](https://www.ebay.com.au/itm/186860715796?var=694922067703)
+One type uses a JST XAP connector (these have been seen in multi-head/multi-split type systems) - these are being called [Type D](https://www.faikin.au/products/type-d-faikin-and-cable)
 
 ![Type D socket](https://github.com/user-attachments/assets/ee9b67d2-0e11-4eb7-906a-eff683c513bd)
 
-The other one uses an unknown connector, however a modified JST PAP connector fits (these have been seen in more modern multi-head/multi-split type systems) - these are being called [Type E](https://www.ebay.com.au/itm/186860715796?var=695092032792)
+The other one uses an unknown connector, however a modified JST PAP connector fits (these have been seen in more modern multi-head/multi-split type systems) - these are being called [Type E](https://www.faikin.au/products/type-e-faikin-and-cable)
 
 ![IMG_3903](https://github.com/user-attachments/assets/d786cfa5-bf39-4bcf-966d-4f1cc5f921e2)
 
@@ -106,14 +106,14 @@ For `X50A` you need power from `X35A` as well. More information can be found [he
 
 **Note that there are two types of X50A sockets out in the wild**
 
-One type uses a Molex micro-lock connector (these have been seen in ceiling cassette type systems) - these are being called [Type F](https://www.ebay.com.au/itm/186860715796?var=695104515212)
+One type uses a Molex micro-lock connector (these have been seen in ceiling cassette type systems) - these are being called [Type F](https://www.faikin.au/products/type-f-faikin-and-cable)
 
 ![IMG_3923](https://github.com/user-attachments/assets/3de9b489-1122-4e19-9d28-059184620aed)
 
-The other uses a JST EH connector (mostly in ducted systems) - these are being called [Type C](https://www.ebay.com.au/itm/186860715796?var=694922067702)
+The other uses a JST EH connector (mostly in ducted systems) - these are being called [Type C](https://www.faikin.au/products/type-c-faikin-and-cable)
 ![Type C X50A socket](https://github.com/user-attachments/assets/0c6b4ead-5811-4c27-9abf-91460b291b18)
 
-The X35A sockets are the same on both variations. Both cables are available from [eBay Australia](https://www.ebay.com.au/itm/186860715796)
+The X35A sockets are the same on both variations. Both cables are available from [Faikin Australia](https://faikin.au)
 
 
 # `CN_WIRED` Connector
