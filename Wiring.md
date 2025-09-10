@@ -19,7 +19,7 @@ There are multiple ways to connect to the Faikin module to your Air-Con.
 The main connection to the Faikin module is `S21`, which will usually have 4 or 5 wires, wired 1:1 from `S21` to Faikin.
 <img src='https://github.com/user-attachments/assets/d3473db9-9a7c-442c-88fd-ace6da606d9c' align=right width=25%>
 
-The official Daikin S21 cable has one set of colours. There is also a generic cable sold with the Faikin on Tindie which has a different set of colours (I think more logical to have power as black/red).
+The official Daikin S21 cable has one set of colours. There is also a generic cable sold with the Faikin on Tindie which has a different set of colours (I think more logical to have power as black/red). The cables from Australia are different yet again.
 
 |Pin|Daikin Colour|Generic cable colour|Meaning|
 |---|------|-----|-------|
