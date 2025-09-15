@@ -168,7 +168,7 @@ See [Wiring](https://github.com/revk/ESP32-Faikin/wiki/Wiring).
 |FTXV60WVMA| Wall-Mount | Native S21. Econo, Powerful, Stream/filter, Sensor mode, Comfort mode, Quiet outdoor all toggle off. Also known to use [Type D](https://www.faikin.au/collections/faikin-cable-1/products/type-d-faikin-and-cable) and S403 [Type E cable](https://www.faikin.au/collections/faikin-cable-1/products/type-e-faikin-and-cable).
 |FTXS20D3VMW| Wall-Mount 2008 model | Native S21 (cable not provided), Powerful mode does not work, all other modes ok.
 |FTXG35EV1BW| Wall-Mount 2007 model | Native S21 (cable not provided), Powerful mode does not work, all other modes ok.
-|FDXM60F9| Slim Ducted | Uses X50 port, requires a cable. Used the one from the previous offical Wifi Unit.
+|FDXM60F9/FDXM50F3| Slim Ducted | Uses X50 port, requires a cable. Used the one from the previous offical Wifi Unit.
 |GTHT50UV16VZ| Wall-Mounted (Kenya) | S403 connector |
 |FVXMxxFV1B9| Perfera Wall-Mount | (old) S21 Connector - note that it's a slightly bigger connector |
 |FTXS25K3V1B| Wall Mounted | Used S403 Connector [with a pin-to-pin custom cable](https://github.com/revk/ESP32-Faikin/issues/208#issuecomment-2173356231) |
