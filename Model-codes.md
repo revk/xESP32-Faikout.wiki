@@ -1,6 +1,6 @@
 This page contains known information about model codes, reported by [FC](S21-Protocol#fc-command) command.
 
-## Known model IDs (collected by users)
+## Known v2+ Model IDs (collected by users)
 
 | Market model | Code | Protocol version
 |--------------|------| ----------------
@@ -15,7 +15,15 @@ This page contains known information about model codes, reported by [FC](S21-Pro
 | ATXM25A5V1B  | 1770 | 3.20 (pv=2, cpv=3, cpv_minor=20)
 | FTHF35VAVMB  | 1353 | 2
 | FTXZ25N      | A2A0 | 1? ("F8" `30 31 00 00`)
-| 4MXL36TVJU   | 3E53 | 0, using "M". Same on different model head units, assuming it's from the compressor
+
+## Known v0 Model IDs (collected by users)
+
+M and V fields are reversed from the readout order, per command documentation
+
+| Outdoor Model | Indoor Models | M | V | F2 | Notes |
+|---------------|---------------|---|---|----|-------|
+| 4MXL36TVJU    | CTXS07LVJU<br> FTXS12LVJU<br> FTXS15LVJU | 35E3 | 0C00 | 3D:3B:00:80 |
+| RXB35C2V1B    | FTXB25C2V1B   | 2806 | 1000 | 34:3A:00:00 | Unsupported format in unit/system state values
 
 ## The following information is reverse engineered from "Daikin online controller" app
 
