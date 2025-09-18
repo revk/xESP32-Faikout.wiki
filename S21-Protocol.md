@@ -873,6 +873,11 @@ The command is supported in v2+ protocols, but the only seen reply is 'MFFFF' (A
 
 Example payload: 0x33 0x45 0x35 0x33 ; v0 Model: 0x35E3<br>
 
+### V command
+Response code: V, payload size: 4 bytes. 5 bytes total.<br>
+Payload format: 4 digit ASCII hex characters in reverse order.<br>
+Another old, protocol v0 command. Assumed to be some kind of version identifier but unknown.
+
 ### VS000M command
 Indoor unit firmware version<br>
 Response code: VS, payload size: 14 bytes<BR>
