@@ -867,7 +867,7 @@ Queried by BRP069C, seemingly static, meaning unknown.
 ### M command
 Response code: M, payload size: 4 bytes. 5 bytes total.<br>
 Payload format: 4 digit ASCII hex characters in reverse order.<br>
-One of rare, perhaps very old, commands, whose code only consists of one byte. Unknown for sure, but looks like model code for protocol v0, according to https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2313256060<br>
+One of rare, perhaps very old, commands, whose code only consists of one byte. Unknown for sure, but looks like model code for protocol v0, according to https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2313256060<br>. Didn't differ between various indoor unit models connected to the same outdoor unit, so suspected to be related to the outdoor unit.
 
 The command is supported in v2+ protocols, but the only seen reply is 'MFFFF' (ASCII). The controller doesn't seem to do anything about the payload.<br>
 
