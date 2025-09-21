@@ -86,7 +86,7 @@ See [Wiring](https://github.com/revk/ESP32-Faikin/wiki/Wiring).
 |FTXF20D5V1B|Sensira wall-mounted|Working with [ESP8266 port](https://github.com/Sonic-Amiga/ESP8266-Faikin)|
 |FTXF35D5V1B| Sensira wall-mounted | |
 |FTXF42D5V1B| Sensira wall-mounted | |
-|FVXG25K2V1B| Nexura Series Floor Standing Unit | S21, No radiant heating control (as with official controller) |
+|FVXG25K2V1B| Nexura Series Floor Standing Unit | S21, No radiant heating control (as with official controller) [Type A cable](https://www.faikin.au/products/faikin-and-cable-1) |
 |FVXG35K2V1B| Nexura Series Floor Standing Unit | S21, No radiant heating control (as with official controller) |
 |FDXS25EAVMB| Concealed ceiling unit | S21, Older unit (2006) |
 |FDXS50CVMA| Slim Concealed Ceiling Unit | S21 |
