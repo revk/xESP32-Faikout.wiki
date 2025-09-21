@@ -60,7 +60,7 @@ See [Wiring](https://github.com/revk/ESP32-Faikin/wiki/Wiring).
 |FTXJ25MV1BS|Wall mount|S21 [Type A cable](https://www.faikin.au/products/faikin-and-cable-1) [Control board model 5016741](https://gsdb.ds-navi.co.jp/partsimage/5016741.JPG)|
 |FTXM20A2V1B|Wall mount|Fits inside the case|
 |FTXM25A2V1B|Wall mount|Fits inside the case.  S21 [Type B cable](https://www.faikin.au/products/faikin-and-cable-1) |
-|FTXM25F3V1B9|Ducted|Needs cable, uses X50 port|
+|FDXM25F3V1B9|Ducted|X50A [Type C cable](https://www.faikin.au/collections/faikin-cable-1/products/type-c-faikin-and-cable)|
 |ATKSxxE2V1B<br>ATXSxxE2V1B<br>FTKSxxD3VML<br>FTKSxxD3VMW<br>FTXSxxD3VML<br>FTXSxxD3VMW<br>FTKSxxDVMW9<br>FTXSxxDVMW9|Wall-Mount| S21 [Type A cable](https://www.faikin.au/products/faikin-and-cable-1) |
 |FTXS12LVJU|Wall-Mount| S21 [Type A cable](https://www.faikin.au/products/faikin-and-cable-1) |
 |FTXS09LVJU|Wall-Mount| S21 [Type A cable](https://www.faikin.au/products/faikin-and-cable-1) |
@@ -68,12 +68,12 @@ See [Wiring](https://github.com/revk/ESP32-Faikin/wiki/Wiring).
 |FTXS25BVMA|Wall-Mount| S21 [Type A cable](https://www.faikin.au/products/faikin-and-cable-1), powerful not working|
 |FTXSxxDAVMW|Wall-Mount|S21 [Type A cable](https://www.faikin.au/products/faikin-and-cable-1), powerful not working [#329](https://github.com/revk/ESP32-Faikin/issues/329)|
 |FTXSxxD2VMW<br>FTXSxxD2VMW |Wall-Mount|S21 [Type A cable](https://www.faikin.au/products/faikin-and-cable-1), powerful not working [#329](https://github.com/revk/ESP32-Faikin/issues/329)|
-|FTXS35DAVMW|Wall-Mount|S21, powerful not working [#329](https://github.com/revk/ESP32-Faikin/issues/329)|
+|FTXS35DAVMW|Wall-Mount|S21 [Type A cable](https://www.faikin.au/products/faikin-and-cable-1), powerful not working [#329](https://github.com/revk/ESP32-Faikin/issues/329)|
 |FTXSxxKVMA|Wall-Mount|Standard S21 [Type A cable](https://www.faikin.au/products/faikin-and-cable-1), fits inside the case|
 |FTXS35K2V1B|Wall-Mount|S21 [Type A cable](https://www.faikin.au/products/faikin-and-cable-1), fits inside the case|
 |FTXS60BVMB|Wall-Mount|S21, [Type A cable](https://www.faikin.au/products/faikin-and-cable-1) fits inside the case with 20cm patch cable. Uses JST EH 2.5mm Pitch 5P connector ([Aliexpress](https://www.aliexpress.com/item/1005004888361892.html?spm=a2g0o.order_list.order_list_main.35.20e31802S2C4Ye) > Same direction - 20cm - 5P). Use a multimeter to figure out where pins 4 (14.4V) and 5 (GND) are and make sure all wires are 1:1, as even when choosing "Same direction" some wires can still come in reverse order. The best way to ensure you're connecting the plug correctly is to ensure pin 4 (14.4V) is connected to pin 4 on the Faikin board which has a "12V" mark on back. You will need to use an X-acto to carefully lift the lever on the connector to passthrough the cables via the shielded electronics box in order to install the Faikin board outside it - you can also use this opportunity to swap the red and black wires to match pins 4 and 5, respectively. This way the red wire will carry 14.4V and the black wire will be GND, instead of being the green and yellow ones.|
-|FLKS60BVMB|Wall-Mount|S21, same as FTXS60BVMB, had to cross the 1:1 cable.|
-|FTXS71JVMA|Wall-Mount|S21, fits inside the case|
+|FLKS60BVMB|Wall-Mount|S21 [Type A cable](https://www.faikin.au/products/faikin-and-cable-1), same as FTXS60BVMB, had to cross the 1:1 cable.|
+|FTXS71JVMA|Wall-Mount|S21 [Type A cable](https://www.faikin.au/products/faikin-and-cable-1), fits inside the case|
 |FTXS35G2V1B|Wall-Mount|S21, powerful not working [#329](https://github.com/revk/ESP32-Faikin/issues/329)|
 |FTX24UVJU|Wall-Mount|S21, fits inside the case|
 |FTXS15WVJU9|Wall-Mount|S21, fits inside the case|
