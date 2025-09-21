@@ -16,6 +16,7 @@ New software is normally updated automatically. But there are three levels of re
 - Allow more `nak` before giving up on an S21 message type
 - Changed default for `nohourly` to be on, as many units click or beep
 - MQTT (clean) shutdown now includes the various status variables, to keep HA happy
+- Allow settings by MQTT during startup even for unconfirmed settings (so retained settings can be used on MQTT connect)
 
 ## 2025-07-24 Issue
 
