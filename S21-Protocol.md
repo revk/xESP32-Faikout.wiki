@@ -572,7 +572,9 @@ Payload length: 4 bytes<br>
 
 
 ### FC command
-[Model code](Model-codes)<BR>
+> [!TIP]
+> Return values for this command are tracked on the [Model Codes](https://github.com/revk/ESP32-Faikin/wiki/Model-codes/) page.
+
 Response code: GC, payload length: 4 bytes
 
 Payload is 4 ASCII characters in reverse order (byte3 to byte0), which are reported as model= in [/aircon/get_model_info](../Daikin-online-controller-reverse-engineering#airconget_model_info). The controller by itself does not seem to do anything with this string, just pass. 
@@ -865,18 +867,33 @@ Queried by BRP069C, seemingly static, meaning unknown.
 ## Miscellaneous commands
 
 ### M command
+> [!NOTE]
+> Faikin may discard single-byte commands, so when testing over MQTT, something like "MM" tends to be more reliable than "M".
+
+> [!TIP]
+> Return values for this command are tracked on the [Model Codes](https://github.com/revk/ESP32-Faikin/wiki/Model-codes/) page.
+
 Response code: M, payload size: 4 bytes. 5 bytes total.<br>
-Payload format: 4 digit ASCII hex characters in reverse order.<br>
-One of rare, perhaps very old, commands, whose code only consists of one byte. Unknown for sure, but looks like model code for protocol v0, according to https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2313256060<br>. Didn't differ between various indoor unit models connected to the same outdoor unit, so suspected to be related to the outdoor unit.
+Payload format: 4 digit ASCII hex characters in unknown order.<br>
+Example payload: `0x33 0x45 0x35 0x33`; ASCII (wire order) "35E3"<br>
 
-The command is supported in v2+ protocols, but the only seen reply is 'MFFFF' (ASCII). The controller doesn't seem to do anything about the payload.<br>
+One of rare, perhaps very old, commands, whose code only consists of one byte (anything past the first letter is ignored so "M", "Mx" and "M12345" are treated the same). Unknown for sure, but looks like model code for protocol v0, according to https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2313256060<br>. Didn't differ between various indoor unit models connected to the same outdoor unit, so suspected to be related to the outdoor unit.
 
-Example payload: 0x33 0x45 0x35 0x33 ; v0 Model: 0x35E3<br>
+The command is supported in v2+ protocols, but the only seen reply is 'MFFFF' (ASCII). At least some protocol v1 units have return values for both `M` and `GC`, which don't appear similar or related so far. The official wired controller doesn't seem to do anything about the payload.
+
+It seems clear that the returned ASCII string is to be interpreted as an hexadecimal number (akin to the output for `FM`/`GM`), though not much more can be discerned so far, including whether they are to be interpreted in forward or reverse order.
 
 ### V command
+> [!NOTE]
+> Faikin may discard single-byte commands, so when testing over MQTT, something like "VV" tends to be more reliable than "V".
+
+> [!TIP]
+> Return values for this command are tracked on the [Model Codes](https://github.com/revk/ESP32-Faikin/wiki/Model-codes/) page.
+
 Response code: V, payload size: 4 bytes. 5 bytes total.<br>
-Payload format: 4 digit ASCII hex characters in reverse order.<br>
-Another old, protocol v0 command. Assumed to be some kind of version identifier but unknown.
+Payload format: 4 digit ASCII hex characters in unknown order.
+
+Another old, protocol v0 command. Assumed to be some kind of version identifier but unknown. Command payload seems to be ignored, so "V", "Vx" and "V12345" should be equivalent.
 
 ### VS000M command
 Indoor unit firmware version<br>
@@ -887,6 +904,8 @@ Response code: VS, payload size: 14 bytes<BR>
 
 Example payload: 0x31 0x30 0x31 0x37 0x31 0x30 0x32 0x32 0x4D 0x30 0x30 0x30 0x30 0x30 ; firmware version "22017101"<br>
 This command is only polled once. BRP069B41 controller also polls this command, but no HTTP API endpoints are known to expose this information.
+
+On v0 units, this is treated like a normal "V" command.
 
 
 ## F/G Responses
