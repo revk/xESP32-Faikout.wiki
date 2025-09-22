@@ -1,6 +1,6 @@
 This page contains known information about model codes and static fields, reported by [FC](S21-Protocol#fc-command) command and others.
 
-M, V and GC fields are reversed from the readout order, per command documentation.
+Protocol version should be written with the known version numbers (see S21 doc for commands F8 and FY00), unless the readings signal a yet unknown version. All other results except G2 should be written with their returned ASCII value in the same order they are received (even though output is commonly interpreted with the string reversed). G2 should be noted with its hexadecimal notation instead.
 
 ## Known Model IDs (collected by users)
 
@@ -20,6 +20,7 @@ M, V and GC fields are reversed from the readout order, per command documentatio
 | FTXC24AXVJU  | RXC24AXVJU | 2 | 0B66 | 4431 | NAK  | 34:3A:00:80 | 30:30:35:30 | 1 | RzB2 and RzC3 unsupported
 | FTXB25C2V1B  | RXB35C2V1B | 0 | NAK  | 2806 | 1000 | 34:3A:00:00 | NAK | NAK | RzB2 and RzC3 nonstandard format
 | CTXS07LVJU<br> FTXS12LVJU<br> FTXS15LVJU | 4MXL36TVJU | 0 | NAK | 35E3 | 0C00 | 3D:3B:00:80 | NAK | NAK |
+| FTXS12LVJU  | 2MXS18NMVJUA | 0 | NAK | M3E53 | V00C0 | 3D:3B:00:80 | NAK | NAK | @sm-Fifteen, reference for a lot of documented v0 behavior
 
 ## The following information is reverse engineered from "Daikin online controller" app
 
