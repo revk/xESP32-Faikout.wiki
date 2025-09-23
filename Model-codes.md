@@ -4,23 +4,23 @@ Protocol version should be written with the known version numbers (see S21 doc f
 
 ## Known Model IDs (collected by users)
 
-| Indoor Model | Outdoor Model | Protocol version               | GC   | M     | V    | G2          | GK          | GT  | Notes
-|--------------|---------------|--------------------------------|------|-------|------|-------------|-------------|-----|-------
-| ATX20K2V1B   |               |2                               | 0000 |       | 
-| FTXF20D5V1B  |               |3.20                            | 135D |       | 
-| CTXM25RVMA   |               |2 (3.20 ?)                      | 0EB0 |       | 
-| CTXM35RVMA   |               |2 (3.20 ?)                      | 0EB1 |       | 
-| CTXM60RVMA   |               |2 (3.20 ?)                      | 0EB4 |       | 
-| S22ZTES-W    |               |3.0                             | 1A01 | MFFFF | V00A0 | 34:3A:80:80
-| FVXM25       |               |3.20                            | 0EC3 |       | 
-| FTHF35VAVMB  |               |2                               | 1353 |       |
-| ATXM25A5V1B  |               |3.20 (pv=2, cpv=3, cpv_minor=20)| 1770 |       |
-| FTHF35VAVMB  |               |2                               | 1353 |       | 
-| FTXZ25N      |               |1? ("F8" `30 31 00 00`)         | A2A0 | M10D3 | V00E0 | 3C:3B:00:92 | NAK | NAK |
-| FTXC24AXVJU  | RXC24AXVJU    | 2                              | 0B66 | 4431  | NAK   | 34:3A:00:80 | 30:30:35:30 | 1 | RzB2 and RzC3 unsupported
-| FTXB25C2V1B  | RXB35C2V1B    | 0                              | NAK  | 2806  | 1000  | 34:3A:00:00 | NAK | NAK | RzB2 and RzC3 nonstandard format
-| CTXS07LVJU<br> FTXS12LVJU<br> FTXS15LVJU | 4MXL36TVJU | 0     | NAK  | 35E3  | 0C00  | 3D:3B:00:80 | NAK | NAK |
-| FTXS12LVJU  | 2MXS18NMVJUA   | 0                              | NAK  | M3E53 | V00C0 | 3D:3B:00:80 | NAK | NAK | @sm-Fifteen, reference for a lot of documented v0 behavior
+| Indoor Model | Outdoor Model | Protocol version               | GC    | M     | V    | G2          | GK          | GT  | Notes
+|--------------|---------------|--------------------------------|-------|-------|------|-------------|-------------|-----|-------
+| ATX20K2V1B   |               |2                               | 0000  |       | 
+| FTXF20D5V1B  |               |3.20                            | 135D  |       | 
+| CTXM25RVMA   |               |2 (3.20 ?)                      | 0EB0  |       | 
+| CTXM35RVMA   |               |2 (3.20 ?)                      | 0EB1  |       | 
+| CTXM60RVMA   |               |2 (3.20 ?)                      | 0EB4  |       | 
+| S22ZTES-W    |               |3.0                             | 1A01  | MFFFF | V00A0 | 34:3A:80:80
+| FVXM25       |               |3.20                            | 0EC3  |       | 
+| FTHF35VAVMB  |               |2                               | 1353  |       |
+| ATXM25A5V1B  |               |3.20 (pv=2, cpv=3, cpv_minor=20)| 1770  |       |
+| FTHF35VAVMB  |               |2                               | 1353  |       | 
+| FTXZ25N      |               |1? ("F8" `30 31 00 00`)         | A2A0  | M10D3 | V00E0 | 3C:3B:00:92 | NAK | NAK |
+| FTXC24AXVJU  | RXC24AXVJU    | 2                              | C66B0 | M1344 | NAK   | 34:3A:00:80 | 30:30:35:30 | T0001 | @sstanfield, RzB2 and RzC3 NAK'd
+| FTXB25C2V1B  | RXB35C2V1B    | 0                              | NAK   | M6082 | V0001 | 34:3A:00:00 | NAK | NAK | @Skdnn-read, RzB2 is always 0 and RzC3 is a nonstandard format (toggling between 0x4E toggles to 0x4F every ~10s)
+| CTXS07LVJU<br> FTXS12LVJU<br> FTXS15LVJU | 4MXL36TVJU | 0     | NAK   | M3E53 | V00C0 | 3D:3B:00:80 | NAK | NAK | @asund
+| FTXS12LVJU  | 2MXS18NMVJUA   | 0                              | NAK   | M3E53 | V00C0 | 3D:3B:00:80 | NAK | NAK | @sm-Fifteen, reference for a lot of documented v0 behavior
 
 ## The following information is reverse engineered from "Daikin online controller" app
 
