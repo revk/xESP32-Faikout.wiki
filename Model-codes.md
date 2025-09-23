@@ -18,9 +18,10 @@ Protocol version should be written with the known version numbers (see S21 doc f
 | FTHF35VAVMB  |               |2                               | 1353  |       | 
 | FTXZ25N      |               |1? ("F8" `30 31 00 00`)         | A2A0  | M10D3 | V00E0 | 3C:3B:00:92 | NAK | NAK |
 | FTXC24AXVJU  | RXC24AXVJU    | 2                              | C66B0 | M1344 | NAK   | 34:3A:00:80 | 30:30:35:30 | T0001 | @sstanfield, RzB2 and RzC3 NAK'd
-| FTXB25C2V1B  | RXB35C2V1B    | 0                              | NAK   | M6082 | V0001 | 34:3A:00:00 | NAK | NAK | @Skdnn-read, RzB2 is always 0 and RzC3 is a nonstandard format (toggling between 0x4E toggles to 0x4F every ~10s)
+| FTXB25C2V1B  | RXB35C2V1B    | 0                              | NAK   | M6082 | V0001 | 34:3A:00:00 | NAK | NAK | @Skdnn-read, RzB2 is always 0 and RzC3 is a nonstandard format (0x4E toggles to 0x4F every ~10s)
 | CTXS07LVJU<br> FTXS12LVJU<br> FTXS15LVJU | 4MXL36TVJU | 0     | NAK   | M3E53 | V00C0 | 3D:3B:00:80 | NAK | NAK | @asund
 | FTXS12LVJU  | 2MXS18NMVJUA   | 0                              | NAK   | M3E53 | V00C0 | 3D:3B:00:80 | NAK | NAK | @sm-Fifteen, reference for a lot of documented v0 behavior
+| CDK50HVE<br> CDK60HVE |      | ? (F8 and FY00 NAK'd)          | NAK   | NAK   | V400  | 34:32:00:00 |     |     | @woeiwen, units are >20 years old
 
 ## The following information is reverse engineered from "Daikin online controller" app
 
