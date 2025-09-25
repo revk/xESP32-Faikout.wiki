@@ -30,6 +30,7 @@ See [Wiring](https://github.com/revk/ESP32-Faikin/wiki/Wiring).
 |FTKFxxTVMA|Lite cooling only|S403 [Type D cable](https://www.faikin.au/collections/faikin-cable-1/products/type-d-faikin-and-cable)|
 |FDYQxxxL(A/B)1|Ducted|X50A [Type C cable](https://www.faikin.au/collections/faikin-cable-1/products/type-c-faikin-and-cable)|
 |FDYQNxxxLAV1|Ducted|X50A [Type C cable](https://www.faikin.au/collections/faikin-cable-1/products/type-c-faikin-and-cable)|
+|FDYQN125LAV1|Ducted|X50A [Type C cable](https://www.faikin.au/collections/faikin-cable-1/products/type-c-faikin-and-cable)|
 |FDYQN200LBV1|Ducted|X50A [Type C cable](https://www.faikin.au/collections/faikin-cable-1/products/type-c-faikin-and-cable)|
 |FDYQ60DV1|Ducted|X50A [Type C cable](https://www.faikin.au/collections/faikin-cable-1/products/type-c-faikin-and-cable)|
 |FTX(N)xxNMVJU|Aurora (Canada)|S403 [Type E cable](https://www.faikin.au/collections/faikin-cable-1/products/type-e-faikin-and-cable)|
