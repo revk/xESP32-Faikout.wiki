@@ -85,7 +85,7 @@ See [Wiring](https://github.com/revk/ESP32-Faikin/wiki/Wiring).
 |CTXS07LVJU|Wall-Mount||
 |CTXS07WVJU9|Wall-Mount|S21, fits inside the case|
 |CTXS09HVJU|Wall mount|S21 connector present, lead not pre-installed|
-|ADEA71A2VEB|Sky Air, Ducted|Needs cable, uses X35A (power supply) and X50A (communication) ports|
+|	ADEA100A2VEB 	<br>	ADEA125A2VEB 	<br>	ADEA35A2VEB	<br>	ADEA50A2VEB	<br>	ADEA60A2VEB	<br>	ADEA71A2VEB					|	Sky Air |	X50A and X35A [Type C cable](https://www.faikin.au/collections/faikin-cable-1/products/type-c-faikin-and-cable)|
 |FTXM20R2V1B|[Perfera wall-mounted](https://www.daikin.co.uk/en_gb/residential/products-and-advice/product-categories/air-conditioners/perfera-wall-mounted.html)|Working with S21 socket - see [#49](https://github.com/revk/ESP32-Faikin/discussions/49)|
 |FTXF20D5V1B| Sensira wall-mounted | Working with [ESP8266 port](https://github.com/Sonic-Amiga/ESP8266-Faikin) S403 [Type D cable](https://www.faikin.au/collections/faikin-cable-1/products/type-d-faikin-and-cable)|
 |FTXF35D5V1B| Sensira wall-mounted | S403 [Type D cable](https://www.faikin.au/collections/faikin-cable-1/products/type-d-faikin-and-cable) |
