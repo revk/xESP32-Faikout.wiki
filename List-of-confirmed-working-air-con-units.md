@@ -45,7 +45,9 @@ See [Wiring](https://github.com/revk/ESP32-Faikin/wiki/Wiring).
 |FDYA100AV1	FDYA100AV19	FDYA125AV1	FDYA125AV19	FDYA140AV1	FDYA140AV19	FDYA160AV1	FDYA160AV19	FDYA71AV1	FDYA71AV19	FDYA85AV1	FDYA85AV19|Inverter ducted (FDYAxxAV**1** models) <br> Premium inverter ducted (FDYAxxAV**19** models)|Uses X50A port, [Type C cable](https://www.faikin.au/collections/faikin-cable-1/products/type-c-faikin-and-cable) <br> <br> Mainboard (EC117029-24[A]) contained in FDYA160AV19 made in Australia from at least April 2025 uses X50A port, [Type F cable](https://www.faikin.au/collections/faikin-cable-1/products/type-f-faikin-and-cable)|
 |FDYAN160AV1 FDYAN100AV1 FDYAN125AV1 FDYAN140AV1 FDYAN160AV1 FDYAN71AV1  FDYAN85AV1|inverter ducted (Australian)|Uses X50A port, [Type F cable](https://www.faikin.au/collections/faikin-cable-1/products/type-f-faikin-and-cable)|
 |FTKSxxKVMA|L-series|S21 [Type A cable](https://www.faikin.au/products/faikin-and-cable-1)|
-|FTXVxxWVMA|Cora|Standard S21 [Type A cable](https://www.faikin.au/products/faikin-and-cable-1). Also known to use [Type D](https://www.faikin.au/collections/faikin-cable-1/products/type-d-faikin-and-cable) and S403 [Type E cable](https://www.faikin.au/collections/faikin-cable-1/products/type-e-faikin-and-cable)|
+|	FTXV20WVMA	<br>	FTXV25WVMA	<br>	FTXV35WVMA	<br>	FTXV46WVMA	|	Cora	|	S403 [Type D cable](https://www.faikin.au/collections/faikin-cable-1/products/type-d-faikin-and-cable)|
+|	FTXV50WVMA	<br>	FTXV60WVMA	<br>	FTXV71WVMA			|	Cora	|	S403 [Type E cable](https://www.faikin.au/collections/faikin-cable-1/products/type-e-faikin-and-cable)|
+|	FTXV80WVMA	<br>	FTXV90WVMA	<br>	FTXV90WVMA			|	XL series	|	S21 [Type B cable](https://www.faikin.au/products/type-b-faikin-and-cable) |
 |FTXMxxQVMA|Cora|Standard S21 [Type A cable](https://www.faikin.au/products/faikin-and-cable-1)|
 |FTXMxxUVMA|Alira|S21 [Type A cable](https://www.faikin.au/products/faikin-and-cable-1), may also use [Type D](https://www.faikin.au/collections/faikin-cable-1/products/type-d-faikin-and-cable)| 
 | FTXM20UVMA<br>FTXM20UVMZ<br>FTXV20W1VMA<br>FTXV20WVMA<br>FTXV35W2VMA | Control board part number 4025223 | S403 - [Type D](https://www.faikin.au/collections/faikin-cable-1/products/type-d-faikin-and-cable)|
@@ -76,7 +78,7 @@ See [Wiring](https://github.com/revk/ESP32-Faikin/wiki/Wiring).
 |FTXS60BVMB|Wall-Mount|S21, [Type A cable](https://www.faikin.au/products/faikin-and-cable-1) fits inside the case with 20cm patch cable. Uses JST EH 2.5mm Pitch 5P connector ([Aliexpress](https://www.aliexpress.com/item/1005004888361892.html?spm=a2g0o.order_list.order_list_main.35.20e31802S2C4Ye) > Same direction - 20cm - 5P). Use a multimeter to figure out where pins 4 (14.4V) and 5 (GND) are and make sure all wires are 1:1, as even when choosing "Same direction" some wires can still come in reverse order. The best way to ensure you're connecting the plug correctly is to ensure pin 4 (14.4V) is connected to pin 4 on the Faikin board which has a "12V" mark on back. You will need to use an X-acto to carefully lift the lever on the connector to passthrough the cables via the shielded electronics box in order to install the Faikin board outside it - you can also use this opportunity to swap the red and black wires to match pins 4 and 5, respectively. This way the red wire will carry 14.4V and the black wire will be GND, instead of being the green and yellow ones.|
 |FLKS60BVMB|Wall-Mount|S21 [Type A cable](https://www.faikin.au/products/faikin-and-cable-1), same as FTXS60BVMB, had to cross the 1:1 cable.|
 |FTXS71JVMA|Wall-Mount|S21 [Type A cable](https://www.faikin.au/products/faikin-and-cable-1), fits inside the case|
-|FTXS35G2V1B|Wall-Mount|S21, powerful not working [#329](https://github.com/revk/ESP32-Faikin/issues/329)|
+|FTXS35G2V1B|Wall-Mount|S21 [Type A cable](https://www.faikin.au/products/faikin-and-cable-1), powerful not working [#329](https://github.com/revk/ESP32-Faikin/issues/329)|
 |FTX24UVJU|Wall-Mount|S21, fits inside the case|
 |FTXS15WVJU9|Wall-Mount|S21, fits inside the case|
 |FTXS09WVJU9|Wall-Mount|S21, fits inside the case|
@@ -145,7 +147,6 @@ See [Wiring](https://github.com/revk/ESP32-Faikin/wiki/Wiring).
 |ATXF25E| Siesta Wall-Mount | Used S403 Connector [with a pin-to-pin custom cable](https://github.com/revk/ESP32-Faikin/issues/208#issuecomment-2173356231)|
 |FTXMxxR2V1B| Perfera Wall-Mount | S21 Connector on upper PCB at the upper side - isolated from mains - PAP connector - 5V supply voltage available and working fine with a ESP32 WROOM |
 |FTXM35R| Perfera Wall-Mount | Used the new S21 JST-PA Connector with 2.0mm pitch, [see pictures for details](https://imgur.com/a/8W8kXKi).
-|FTXV71WVMA| Daikin Cora Reverse Cycle Split System (Australian model) | Direct to S403 connector, no mods needed, 2mm JST Shaved down fits. High Voltage Caution required. May also use S21 [Type A cable](https://www.faikin.au/products/faikin-and-cable-1). Also known to use [Type D cable](https://www.faikin.au/collections/faikin-cable-1/products/type-d-faikin-and-cable) and S403 [Type E cable](https://www.faikin.au/collections/faikin-cable-1/products/type-e-faikin-and-cable)|
 |ATXC25CV1B| Wall-mount | Native S21, used an ESP C6 with a bump converter from 14Vcc to 5Vcc and a logic TTL converter for Rx and Tx. Not all queries working - getting NAK from S21 for RH/RI/Ra/RL queries |
 |FTXF35C5V1B| Wall-mount 2021/06 | Native S21, the supplied connector did not work. But a set of female to female dupont cables did the job. 
 |FTXG26EV1BW| Wall-Mount | Native S21, the supplied connector did work but a female to female cables required.|
@@ -166,10 +167,8 @@ See [Wiring](https://github.com/revk/ESP32-Faikin/wiki/Wiring).
 |FTM35JV14<br>FTM50JV14 | Wall-Mounted | S21 socket present, used [THIS](https://www.faikin.au/products/faikin-and-cable-1) cable (Type A), Powerful mode not working, all other modes ok.
 |FTV15AXV14<br>FTV20AXV14 | Wall-Mounted | CN_WIRED socket present, used [THIS](https://www.faikin.au/collections/faikin-cable-1/products/type-g-faikin-and-cable) cable (Type G), all modes working.
 |3WM05J-AILFA-R56<br>3WM07J-AILFA-R56 | Wall-Mounted, Control board model 4017046 | CN_WIRED socket present, used [THIS](https://www.faikin.au/collections/faikin-cable-1/products/type-g-faikin-and-cable) cable (Type G), all modes working.
-**Any not working - please advise.**
 |FBQ71C7VEB |Ducted|Has X50 port, but port is disabled - Tried with ESP8266 port - DOES NOT WORK|
 |FTXV35UVMA| Wall-Mount | Native S21. Econo, Powerful, Stream/filter, Sensor mode, Comfort mode, Quiet outdoor all toggle off.
-|FTXV60WVMA| Wall-Mount | Native S21. Econo, Powerful, Stream/filter, Sensor mode, Comfort mode, Quiet outdoor all toggle off. Also known to use [Type D](https://www.faikin.au/collections/faikin-cable-1/products/type-d-faikin-and-cable) and S403 [Type E cable](https://www.faikin.au/collections/faikin-cable-1/products/type-e-faikin-and-cable).
 |FTXS20D3VMW| Wall-Mount 2008 model | Native S21 (cable not provided), Powerful mode does not work, all other modes ok.
 |FTXG35EV1BW| Wall-Mount 2007 model | Native S21 (cable not provided), Powerful mode does not work, all other modes ok.
 |FDXM60F9/FDXM50F3| Slim Ducted | Uses X50 port, requires a cable. Used the one from the previous offical Wifi Unit.
