@@ -175,7 +175,6 @@ If model code, returned by [FC](#fc-command) is '0000' (the case on ATX20KV1B), 
 "BRP069" column indicates whether a command is used by original Daikin controller. "Optional" means that the command is not mandatory, and the A/C is allowed to respond NAK. "Rudimentary" means that the command is supported, but the response looks like a stub and most likely not used.
 | Command           | Response | Payload length | Semantics                                              | v1  | v2  | v3  | BRP069    | Notes
 | ----------------- | -------- | -------------- | ------------------------------------------------------ | --- | --- | --- | --------- | -----
-| A<x>              | C<x>     | 1 (i.e. `x`)   | Ping ?                                                 | ?   | Yes | Yes | No        | Replies back with the same payload. On payloads longer than 1 byte replies something.
 | [M](#m-command)   | M        | 4              | Supposedly model code for protocol v1                  | Yes | Rudimentary | Rudimentary | <=v2  | Reports 'FFFF' (ASCII) for v2+ conditioners. BRP069B41 queries but appears to ignore it.
 | V                 | V        | 4              |                                                        |     | Yes | Yes  | No | 4 digit hex, seems constant per unit
 | [VS000M](#vs000m-command) | VS | 14           | Indoor unit firmware version                           |     | Yes | Yes  | >=v3.01 | Only polled once
@@ -865,6 +864,17 @@ Queried by BRP069C, seemingly static, meaning unknown.
 Queried by BRP069C, seemingly static, meaning unknown.
 
 ## Miscellaneous commands
+
+### A command
+
+Payload format: 4 digit ASCII hex characters in reverse order.<br>
+Response code: C, payload size: 5 bytes. 6 bytes total.<br>
+Example payload: `A1000`; Meaning (presumed): `0x0001`<br>
+Example response: `C100D4`; Meaning (presumed): `0x*001` is `0x4D`
+
+Presumably for reading a physical memory address. Like Rz\*\*, it performs no input validation and will interpret the checksum as part of the payload if said payload is too short. It will also accept pretty much anything as its payload, including any ASCII character that is not a hexadecimal digit or, indeed, any non-ASCII 8 bit value. The payload is returned as-is, with any non-ASCII characters intact, and with the "final" byte (believed to be the most significant byte, so the one that wouldn't change on a sequential read) truncated. Both parts of the response payload are presumed to be in reverse order. The response payload also tends to change when the same command is sent multiple time, at least for certain payloads (like "0000"), so this couldn't be some kind of ROM dump command.
+
+The internal "conversion" from non-hexadecimal values to hex ones is unknown.
 
 ### M command
 > [!NOTE]
