@@ -14,6 +14,7 @@ See [Wiring](https://github.com/revk/ESP32-Faikin/wiki/Wiring).
 
 |Model|Description|Notes|
 |-----|-----------|-----|
+| FFA25A2VEB9<br> FFA25A2VEB9<br> FFA25A2VEB9<br> FFA25A2VEB9<br> | Control board part number [4024680](https://gsdb.ds-navi.co.jp/partsimage/5022765.JPG) | X50A and X35A present [Type C cable](https://www.faikin.au/collections/faikin-cable-1/products/type-c-faikin-and-cable) |
 | FJAP22BA<br>	FJAP28BA<br>	FJAP36BA<br>	FJAP45BA<br>	FJAP56BA<br>	FJAP63BA<br>	FJAP71BA<br>	FXAQ20AVLT<br>	FXAQ20AVM<br>	FXAQ20AVM2<br>	FXAQ20AVM4<br>	FXAQ20AVMS<br>	FXAQ25AVLT<br>	FXAQ25AVM<br>	FXAQ25AVM2<br>	FXAQ25AVM4<br>	FXAQ25AVMS<br>	FXAQ32AVLT<br>	FXAQ32AVM<br>	FXAQ32AVM2<br>	FXAQ32AVM4<br>	FXAQ32AVMS<br>	FXAQ40AVLT<br>	FXAQ40AVM<br>	FXAQ40AVM2<br>	FXAQ40AVM4<br>	FXAQ40AVMS<br>	FXAQ50AVLT<br>	FXAQ50AVM<br>	FXAQ50AVM2<br>	FXAQ50AVM4<br>	FXAQ50AVMS<br>	FXAQ63AVLT<br>	FXAQ63AVM<br>	FXAQ63AVM2<br>	FXAQ63AVM4<br>	FXAQ63AVMS<br> | Control board part number [4024680](https://gsdb.ds-navi.co.jp/partsimage/4024680.JPG) | X50A and X35A present [Type F cable](https://www.faikin.au/collections/faikin-cable-1/products/type-f-faikin-and-cable) (Molex micro-lock socket) |
 | FTXZ25NV1B<br>FTXZ35NV1B<br>FTXZ50NV1B<br> | US7 Ururu Sahara | S21 present [Type A cable](https://www.faikin.au/products/faikin-and-cable-1) <br> Control of features unique to the to the US7 (humiditiy control etc.) currently not supported. Currently everything that is shared with a regular Daikin split system works, as far as we know.
 | FTXF20WVMA<br>FTXF25WVMA<br>FTXF35WVMA<br>FTXF46WVMA<br>FTXF50WVMA | Daikin Lite series | S403 [Type D cable](https://www.faikin.au/collections/faikin-cable-1/products/type-d-faikin-and-cable)|
@@ -59,8 +60,8 @@ See [Wiring](https://github.com/revk/ESP32-Faikin/wiki/Wiring).
 |FTXM20YVMA<br>FTXM25YVMA<br>FTXM35YVMA|Alira X split system|S403 [Type D cable](https://www.faikin.au/collections/faikin-cable-1/products/type-d-faikin-and-cable). Advice: check control board for pre-installed [BRP067A42](https://www.google.com/search?q=BRP067A42&sca_esv=dc14eecb5d35f592&sxsrf=AE3TifPQ2YCJt8oFn70j3geDfIrUp6OhPw:1752485665421&source=hp&biw=1920&bih=911&ei=Ic90aJS4F_O9vr0PzIfMyQc&iflsig=AOw8s4IAAAAAaHTdMXraE4C0-yVFIdEnOueLNxvKTxWh&ved=0ahUKEwjUzLzshbyOAxXznq8BHcwDM3kQ4dUDCBc&oq=BRP067A42&gs_lp=EgNpbWciCUJSUDA2N0E0MjIHECMYJxjJAkiIHlDQClj3FHABeACQAQCYAZoBoAGxAqoBAzAuMrgBDMgBAPgBAvgBAYoCC2d3cy13aXotaW1nmAIDoAK2AqgCCsICChAjGCcYyQIY6gLCAgUQABiABJgDA5IHAzEuMqAHywKyBwMwLjK4B7MCwgcFMi4wLjHIBwQ&sclient=img&udm=2) (Daikin OEM MOBILE CONTROLLER) which will instead require [Type B cable](https://www.faikin.au/products/type-b-faikin-and-cable) |
 |FTXB12BXVJU|Entra wall mount|S21, lead not pre-installed, fits inside the case|
 |FTXJ25MV1BS|Wall mount|S21 [Type A cable](https://www.faikin.au/products/faikin-and-cable-1) [Control board model 5016741](https://gsdb.ds-navi.co.jp/partsimage/5016741.JPG)|
-|FTXM20A2V1B|Wall mount|Fits inside the case|
-|FTXM25A2V1B|Wall mount|Fits inside the case.  S21 [Type B cable](https://www.faikin.au/products/faikin-and-cable-1) |
+|FTXM20A2V1B|Wall mount|Fits inside the case.  S21 [Type B cable](https://www.faikin.au/products/faikin-and-cable-1)|
+|FTXM25A2V1B|Wall mount|Fits inside the case.  S21 [Type B cable](https://www.faikin.au/products/faikin-and-cable-1)|
 |FDXM25F3V1B9|Ducted|X50A [Type C cable](https://www.faikin.au/collections/faikin-cable-1/products/type-c-faikin-and-cable)|
 |ATKSxxE2V1B<br>ATXSxxE2V1B<br>FTKSxxD3VML<br>FTKSxxD3VMW<br>FTXSxxD3VML<br>FTXSxxD3VMW<br>FTKSxxDVMW9<br>FTXSxxDVMW9|Wall-Mount| S21 [Type A cable](https://www.faikin.au/products/faikin-and-cable-1) |
 |FTXS12LVJU|Wall-Mount| S21 [Type A cable](https://www.faikin.au/products/faikin-and-cable-1) |
