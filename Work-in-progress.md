@@ -8,6 +8,8 @@ New software is normally updated automatically. But there are three levels of re
 2. *Beta* release, more often, tested first, new features - you can set your unit to load *beta* releases.
 3. *Test* live builds, this is on `test.revk.uk` and may not be stable, only use if I ask you to by changing `otahost`.
 
+Note that factory and beta releases do not always contain all target types. If you need one built and have means to test, let me know and I'll make a beta for you to test before releasing.
+
 ## 2025-08 Beta
 
 - ESP IDF 5.5
