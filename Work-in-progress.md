@@ -10,7 +10,9 @@ New software is normally updated automatically. But there are three levels of re
 
 Note that factory and beta releases do not always contain all target types. If you need one built and have means to test, let me know and I'll make a beta for you to test before releasing.
 
-## 2025-08 Beta
+## 2025-09 Beta
+
+## 2025-09 Issue
 
 - ESP IDF 5.5
 - Web config edit mqtt port
