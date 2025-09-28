@@ -48,6 +48,8 @@ See [Wiring](https://github.com/revk/ESP32-Faikin/wiki/Wiring).
 |	FTXV20WVMA	<br>	FTXV25WVMA	<br>	FTXV35WVMA	<br>	FTXV46WVMA	|	Cora	|	S403 [Type D cable](https://www.faikin.au/collections/faikin-cable-1/products/type-d-faikin-and-cable)|
 |	FTXV50WVMA	<br>	FTXV60WVMA	<br>	FTXV71WVMA			|	Cora	|	S403 [Type E cable](https://www.faikin.au/collections/faikin-cable-1/products/type-e-faikin-and-cable)|
 |	FTXV80WVMA	<br>	FTXV90WVMA	<br>	FTXV90WVMA			|	XL series	|	S21 [Type B cable](https://www.faikin.au/products/type-b-faikin-and-cable) |
+|	FTXV20W2VMA	<br>	FTXV25W2VMA	<br>	FTXV35W2VMA	<br>	FTXV46W2VMA	|	Cora (Rev 2)	|	S403 [Type D cable](https://www.faikin.au/collections/faikin-cable-1/products/type-d-faikin-and-cable)|
+|	FTXV50W2VMA	<br>	FTXV60W2VMA	<br>	FTXV71W2VMA			|	Cora (Rev 2)	|	S403 [Type E cable](https://www.faikin.au/collections/faikin-cable-1/products/type-e-faikin-and-cable)|
 |FTXMxxQVMA|Cora|Standard S21 [Type A cable](https://www.faikin.au/products/faikin-and-cable-1)|
 |FTXMxxUVMA|Alira|S21 [Type A cable](https://www.faikin.au/products/faikin-and-cable-1), may also use [Type D](https://www.faikin.au/collections/faikin-cable-1/products/type-d-faikin-and-cable)| 
 | FTXM20UVMA<br>FTXM20UVMZ<br>FTXV20W1VMA<br>FTXV20WVMA<br>FTXV35W2VMA | Control board part number 4025223 | S403 - [Type D](https://www.faikin.au/collections/faikin-cable-1/products/type-d-faikin-and-cable)|
