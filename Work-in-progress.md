@@ -12,6 +12,8 @@ Note that factory and beta releases do not always contain all target types. If y
 
 ## 2025-09 Beta
 
+- Handle `A` messages responding `C`, and `M`/`V` messages responding `M`/`V` to allow more testing
+
 ## 2025-09 Issue
 
 - ESP IDF 5.5
