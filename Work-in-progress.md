@@ -13,6 +13,7 @@ Note that factory and beta releases do not always contain all target types. If y
 ## 2025-09 Beta
 
 - Handle `A` messages responding `C`, and `M`/`V` messages responding `M`/`V` to allow more testing
+- Experimental changes to allow sending short `M` and `V` messages - if these are every to be used then code needs more changes
 
 ## 2025-09 Issue
 
