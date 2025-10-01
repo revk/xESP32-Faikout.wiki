@@ -28,7 +28,8 @@ See [Wiring](https://github.com/revk/ESP32-Faikin/wiki/Wiring).
 |FTXS12WVJU9| Wall mount, Canada | S21 [Type A cable](https://www.faikin.au/products/faikin-and-cable-1)|
 |FDMA71AV1A| Ducted, New Zealand | X50A port, uses [Type C cable](https://www.faikin.au/collections/faikin-cable-1/products/type-c-faikin-and-cable)|
 |FTXVxxLVMA|XL series|S21 [Type A cable](https://www.faikin.au/products/faikin-and-cable-1)|
-|FTKFxxTVMA|Lite cooling only|S403 [Type D cable](https://www.faikin.au/collections/faikin-cable-1/products/type-d-faikin-and-cable)|
+|	FTKF20TVMA	<br>	FTKF25TVMA <br> FTKF35TVMA <br>	FTKF46TVMA	<br> FTKF50TVMA	|	Lite series	|	S403 [Type D cable](https://www.faikin.au/collections/faikin-cable-1/products/type-d-faikin-and-cable)|
+|	FTKF60TVMA	<br>	FTKF71TVMA |	Lite series	|	S403 [Type E cable](https://www.faikin.au/collections/faikin-cable-1/products/type-e-faikin-and-cable)|
 |FDYQxxxL(A/B)1|Ducted|X50A [Type C cable](https://www.faikin.au/collections/faikin-cable-1/products/type-c-faikin-and-cable)|
 |FDYQNxxxLAV1|Ducted|X50A [Type C cable](https://www.faikin.au/collections/faikin-cable-1/products/type-c-faikin-and-cable)|
 |FDYQN125LAV1|Ducted|X50A [Type C cable](https://www.faikin.au/collections/faikin-cable-1/products/type-c-faikin-and-cable)|
