@@ -10,10 +10,13 @@ New software is normally updated automatically. But there are three levels of re
 
 Note that factory and beta releases do not always contain all target types. If you need one built and have means to test, let me know and I'll make a beta for you to test before releasing.
 
-## 2025-09 Beta
+## 2025-10 Beta
+
+## 2025-10 Issue
 
 - Handle `A` messages responding `C`, and `M`/`V` messages responding `M`/`V` to allow more testing
 - Experimental changes to allow sending short `M` and `V` messages - if these are every to be used then code needs more changes
+- Factory ATE support code
 
 ## 2025-09 Issue
 
