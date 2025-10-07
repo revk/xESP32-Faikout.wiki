@@ -12,6 +12,8 @@ Note that factory and beta releases do not always contain all target types. If y
 
 ## 2025-10 Beta
 
+- Changed default `otahost` to `ota.faikin.uk`
+
 ## 2025-10 Issue
 
 - Handle `A` messages responding `C`, and `M`/`V` messages responding `M`/`V` to allow more testing
