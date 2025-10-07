@@ -12,13 +12,12 @@ Note that factory and beta releases do not always contain all target types. If y
 
 ## 2025-10 Beta
 
-- Changed default `otahost` to `ota.faikin.uk`
-
 ## 2025-10 Issue
 
 - Handle `A` messages responding `C`, and `M`/`V` messages responding `M`/`V` to allow more testing
 - Experimental changes to allow sending short `M` and `V` messages - if these are every to be used then code needs more changes
 - Factory ATE support code
+- Changed default `otahost` to `ota.faikin.uk`
 
 ## 2025-09 Issue
 
