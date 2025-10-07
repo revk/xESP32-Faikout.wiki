@@ -1,6 +1,6 @@
 This page contains known information about model codes and static fields, reported by [FC](S21-Protocol#fc-command) command and others.
 
-Protocol version should be written with the known version numbers (see S21 doc for commands F8 and FY00), unless the readings signal a yet unknown version. All other results except G2 should be written with their returned ASCII value in the same order they are received (even though output is commonly interpreted with the string reversed). G2 should be noted with its hexadecimal notation instead.
+Protocol version should be written with the [known version numbers](https://github.com/revk/ESP32-Faikin/wiki/S21-Protocol#protocol-versions) (determined using commands F8 and FY00), unless the readings signal a yet unknown version. All other results except G2 should be written with their returned ASCII value in the same order they are received (even though output is commonly interpreted with the string reversed). G2 should be noted with its hexadecimal notation instead.
 
 ## Known Model IDs (collected by users)
 
@@ -21,7 +21,7 @@ Protocol version should be written with the known version numbers (see S21 doc f
 | FTXB25C2V1B  | RXB35C2V1B    | 0                              | NAK   | M6082 | V0001 | 34:3A:00:00 | NAK   | NAK   | @Skdnn-read, RzB2 is always 0 and RzC3 is a nonstandard format (0x4E toggles to 0x4F every ~10s)
 | CTXS07LVJU<br> FTXS12LVJU<br> FTXS15LVJU | 4MXL36TVJU | 0     | NAK   | M3E53 | V00C0 | 3D:3B:00:80 | NAK   | NAK   | @asund
 | FTXS12LVJU  | 2MXS18NMVJUA   | 0                              | NAK   | M3E53 | V00C0 | 3D:3B:00:80 | NAK   | NAK   | @sm-Fifteen, reference for a lot of documented v0 behavior
-| CDK50HVE<br> CDK60HVE |      | ? (F8 and FY00 NAK'd)          | NAK   | NAK   | V400  | 34:32:00:00 |       |       | @woeiwen, units are >20 years old
+| CDK50HVE<br> CDK60HVE |      | ? (F8 and FY00 NAK'd)          | NAK   | NAK   | V400  | 34:32:00:00 |       |       | [@woeiwen](https://github.com/asund/esphome-daikin-s21/pull/74#issuecomment-3322229115), slim-duct units from ~2002
 
 ## The following information is reverse engineered from "Daikin online controller" app
 
