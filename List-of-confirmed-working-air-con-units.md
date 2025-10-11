@@ -56,6 +56,7 @@ FTKM50QVMA	<br>	FTKM60QVMA	<br>	FTKM71QVMA |	Cora cooling only	| S403 [Type E ca
 | FTXM20UVMA<br>FTXM20UVMZ<br>FTXV20W1VMA<br>FTXV20WVMA<br>FTXV35W2VMA | Control board part number 4025223 | S403 - [Type D](https://www.faikin.au/collections/faikin-cable-1/products/type-d-faikin-and-cable)|
 | FTXM25UVMA<br>FTXM25UVMZ<br>FTXV20W2VMA<br>FTXV25W1VMA<br>FTXV25WVMA | Control board part number 4025224 | S403 - [Type D](https://www.faikin.au/collections/faikin-cable-1/products/type-d-faikin-and-cable)|
 | FTXM35UVMA<br>FTXM35UVMZ<br>FTXV25W2VMA<br>FTXV35W1VMA<br>FTXV35WVMA | Control board part number 4025225 | S403 - [Type D](https://www.faikin.au/collections/faikin-cable-1/products/type-d-faikin-and-cable)|
+| FTXM35M2V1B | Wall mounted | S21 present [Type A cable](https://www.faikin.au/products/faikin-and-cable-1), fits inside the case. |
 | FTXM46UVMA<br>FTXM46UVMZ<br>FTXV46W1VMA<br>FTXV46W2VMA<br>FTXV46WVMA | Control board part number 4025226 | S403 - [Type D](https://www.faikin.au/collections/faikin-cable-1/products/type-d-faikin-and-cable)|
 | FTXM50UVMA<br>FTXM50UVMZ<br>FTXV50WVMA | Control board part number 4025227 | S403 - [Type E](https://www.faikin.au/collections/faikin-cable-1/products/type-e-faikin-and-cable)|
 | FTXM60UVMA<br>FTXM60UVMZ<br>FTXV60WVMA | Control board part number 4025228 | S403 - [Type E](https://www.faikin.au/collections/faikin-cable-1/products/type-e-faikin-and-cable)|
