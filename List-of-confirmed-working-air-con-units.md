@@ -133,7 +133,7 @@ FTKM50QVMA	<br>	FTKM60QVMA	<br>	FTKM71QVMA |	Cora cooling only	| S403 [Type E ca
 |FTXM20R| Perfera 2021 | S21 Connector present, used 1x 5016537, 1x EKRS21. fits perfectly in place of the original WiFi module |
 |FTXR42EV| Wall-Mount | S21 Connector. Everything working correctly except specific humidity modes and outside air renewal of Ururu Sarara models. |
 |FTXR12WVJUW9<br>FTXR09WVJUS9<br>FTXR12WVJUS9|Wall-Mount Emura Series| S21 connector, [Type A cable](https://www.faikin.au/products/faikin-and-cable-1). Cable was factory provided. Module easily fits in mounting location for OEM module. |
-|FTXS20LVMA<br>FTXS20LVMA<br>FTXS25LVMA<br>FTXS35LVMA<br>FTXS46LVMA<br>FTXS50LVMA<br>FTXS60LVMA<br>FTXS71LVMA<br>FTXS85LVMA<br>FTXS90LVMA| L-series reverse cycle | S21 [Type A cable](https://www.faikin.au/products/faikin-and-cable-1)|
+|FTXS20LVMA<br>FTXS25LVMA<br>FTXS35LVMA<br>FTXS46LVMA<br>FTXS50LVMA<br>FTXS60LVMA<br>FTXS71LVMA<br>FTXS85LVMA<br>FTXS95LVMA| L-series reverse cycle | S21 [Type A cable](https://www.faikin.au/products/faikin-and-cable-1)|
 |FTXA42C2V1BW| Wall Mount | S21 Connector present, used 5x F-F dupont jumper cables and one EKRS21 as the EKRS21 is male and faikin board is male. Took original wifi board out and put faikin in its little hole. Fits very nicely. Had to guess which way round the pinout was. Didn't blow it up the wrong way round, so all good! Probably works with all FTXA**C2V1BW range. All features work. | 
 |FTXNG09AXVJU| | S21 Connector present, joined two s21 (EH) male-to-male cables |
 |FVXMxxA2V1B| Perfera Floor Standing Unit | New S21 PA Connector with pitch 2.0mm. Needs JST-EH5 to PA (JST-PAP-05V-S) cable. Fits in place of the original WiFi module, but also works in parallel of it. |
