@@ -10,7 +10,9 @@ New software is normally updated automatically. But there are three levels of re
 
 Note that factory and beta releases do not always contain all target types. If you need one built and have means to test, let me know and I'll make a beta for you to test before releasing.
 
-## 2025-10 Beta
+## 2025-11 Beta
+
+- Report `adv=2/13` and `adv=12/13` combinations on legacy URL
 
 ## 2025-10 Issue
 
