@@ -170,6 +170,7 @@ FTKM50QVMA	<br>	FTKM60QVMA	<br>	FTKM71QVMA |	Cora cooling only	| S403 [Type E ca
 |ATXF35D5V1B| Wall-Mount | Model 2022, S21, used original Daikin-Cables from BRP069B41 (4 leads)|
 |FX60GV1B| Wall-Mounted | S21 connector - Tested with ESP8266 fork|
 |FTXB12AXVJU|Wall-Mount (US)|CN_WIRED connector|
+|FTXB18AXVJU|Wall-Mount (US)|CN_WIRED connector|
 |FTX12AXVJU|Wall-Mount|S21 (Type A - Fits Jumper Cables)|
 |FTX12NMVJU|Wall-mount, US, digital interface|S21 [Type A cable](https://www.faikin.au/products/faikin-and-cable-1)|
 |ATXS25G| Wall-Mounted | S21 connector
