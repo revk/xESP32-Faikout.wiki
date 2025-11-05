@@ -12,7 +12,10 @@ Note that factory and beta releases do not always contain all target types. If y
 
 ## 2025-11 Beta
 
+## 2025-11 Issue
+
 - Report `adv=2/13` and `adv=12/13` combinations on legacy URL
+- Build for all processor variants
 
 ## 2025-10 Issue
 
