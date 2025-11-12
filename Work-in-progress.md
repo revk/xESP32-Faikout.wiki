@@ -12,6 +12,9 @@ Note that factory and beta releases do not always contain all target types. If y
 
 ## 2025-11 Beta
 
+- Rename to Faikout
+- Changed default `otahost` to `ota.faikout.uk`
+
 ## 2025-11 Issue
 
 - Report `adv=2/13` and `adv=12/13` combinations on legacy URL
