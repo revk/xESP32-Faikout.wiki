@@ -14,6 +14,7 @@ See [Wiring](https://github.com/revk/ESP32-Faikin/wiki/Wiring).
 
 |Model|Description|Notes|
 |-----|-----------|-----|
+|FTXM20M2V1B<br> FTXM25M2V1B<br> FTXM35M2V1B<br> FTXM42M2V1B<br> ATXM20M2V1B<br> ATXM25M2V1B<br> ATXM35M2V1B <br> CTXM15M2V1B<br> FTXTM30M2V1B||S403 [Type D cable](https://www.faikin.au/collections/faikin-cable-1/products/type-d-faikin-and-cable)|
 CTXF20TVMA	<br>	CTXF25TVMA	<br>	CTXF35TVMA	|	Multi-Lite |	S403 [Type D cable](https://www.faikin.au/collections/faikin-cable-1/products/type-d-faikin-and-cable)|
 CTXF50TVMA |	Multi-Lite	| S403 [Type E cable](https://www.faikin.au/collections/faikin-cable-1/products/type-e-faikin-and-cable)|
 | FFA25A2VEB9<br> FFA35A2VEB9<br> FFA50A2VEB9<br> FFA60A2VEB9<br> | Control board part number [4024680](https://gsdb.ds-navi.co.jp/partsimage/5022765.JPG) | X50A and X35A present [Type C cable](https://www.faikin.au/collections/faikin-cable-1/products/type-c-faikin-and-cable) |
