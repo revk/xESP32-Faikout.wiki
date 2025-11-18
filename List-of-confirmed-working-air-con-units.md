@@ -113,7 +113,7 @@ FTKM50QVMA	<br>	FTKM60QVMA	<br>	FTKM71QVMA |	Cora cooling only	| S403 [Type E ca
 |FTXMxxRxV1B| Perfera 2022 | new (smaller) S21 port (PAP-05V-S), original Daikin adapter cable to old S21 P/N: EKRS21, all 5 cables need to be connected, usable place for original wifi module 45mm X 36mm (cut PCB to size) below metal shield ([pictures](https://mega.nz/folder/aBlETAwZ#UwIzLawwljJ0Xh9-jTLTZw)) |
 |FTXS35CVMB8| Old 2006 wall mount model | connection via S21 port, all seems to be working except for "Powerful" mode. Home Leave, Silent and Sensor are not available options |
 |FTXS35GVMA| 2010 Wall-Mount | S21 port. Fits perfectly inside the case.
-|FNA35A2VEB9| FAN-A9 Concealed floor standing unit | S21 port, ducted outside of unit |
+|FNA35A2VEB9| FAN-A9 Concealed floor standing unit | S21 port, ducted outside of unit. Note that on the version commercialized in France (Europe ?), there is no S21 port outside the unit. Wiring has to be done with X50A (Type F) and X35A connectors. Everything works perfectly.|
 |FBA71BVLT| Ceiling(TW) | X50A with X35 |
 |CDXS35EAVMA <br/> CDXS18LVJU | Ceiling casette | S21 [Type A cable](https://www.faikin.au/products/faikin-and-cable-1) |
 |CDXS50DVMT| Ceiling(TW) | Original S21 adapter (JST EKR-5) |
