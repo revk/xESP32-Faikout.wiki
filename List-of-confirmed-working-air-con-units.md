@@ -100,7 +100,7 @@ FTKM50QVMA	<br>	FTKM60QVMA	<br>	FTKM71QVMA |	Cora cooling only	| S403 [Type E ca
 |FTXF42D5V1B| Sensira wall-mounted | S403 [Type D cable](https://www.faikin.au/collections/faikin-cable-1/products/type-d-faikin-and-cable) |
 |FVXG25K2V1B <br> FVXG35K2V1B <br> FVXG50K2V1B| Nexura Series Floor Standing Unit | No radiant heating control (as with official controller) S21 [Type A cable](https://www.faikin.au/products/faikin-and-cable-1) |
 | FVXS25KV1A <br> FVXS35KV1A <br> FVXS50KV1A <br> FVXS35LV1A <br> FVXS45LV1A <br> FVXS50LVMA <br> FVXS60LVMA <br> FVXS71LVMA | Floor standing L-series | S21 [Type A cable](https://www.faikin.au/products/faikin-and-cable-1)|
-|FDXS25EAVMB| Concealed ceiling unit | S21, Older unit (2006) |
+|FDXS25EAVMB <br/> FDXS12LVJU| Concealed ceiling unit | S21, Older unit (2006) |
 |FDXS50CVMA| Slim Concealed Ceiling Unit | S21 |
 |FDXS50CVMB| Slim Concealed Ceiling Unit | S21, Older unit (2008) |
 |FTXJ20A2V1BW | Daikin Emura 3 | [Photos](https://github.com/revk/ESP32-Faikin/issues/54) - bought an EKRS21 cable, had to join s21 male-to-male - [More photos to open the device](https://github.com/revk/ESP32-Faikin/discussions/525) |
@@ -115,7 +115,7 @@ FTKM50QVMA	<br>	FTKM60QVMA	<br>	FTKM71QVMA |	Cora cooling only	| S403 [Type E ca
 |FTXS35GVMA| 2010 Wall-Mount | S21 port. Fits perfectly inside the case.
 |FNA35A2VEB9| FAN-A9 Concealed floor standing unit | S21 port, ducted outside of unit |
 |FBA71BVLT| Ceiling(TW) | X50A with X35 |
-|CDXS35EAVMA | Ceiling casette | S21 [Type A cable](https://www.faikin.au/products/faikin-and-cable-1) |
+|CDXS35EAVMA <br/> CDXS18LVJU | Ceiling casette | S21 [Type A cable](https://www.faikin.au/products/faikin-and-cable-1) |
 |CDXS50DVMT| Ceiling(TW) | Original S21 adapter (JST EKR-5) |
 |FTXS25DVMT| Wall-Mount(TW) | Original S21 adapter (JST EKR-5) |
 |FTXV**SVLT| Wall-Mount(TW) | Original S21 adapter (JST EKR-5) |
