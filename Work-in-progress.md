@@ -12,25 +12,25 @@ Note that factory and beta releases do not always contain all target types. If y
 
 ## 2025-11 Beta
 
-## 2025-11-19 Issue
+## 2025-11-19 Release
 
 - Rename to `Faikout` (means change to one MQTT topic, and some tools as well)
 - Changed default `otahost` to `ota.faikout.uk`
 - Added summary MQTT humidity, from BLE sensor
 
-## 2025-11 Issue
+## 2025-11 Release
 
 - Report `adv=2/13` and `adv=12/13` combinations on legacy URL
 - Build for all processor variants
 
-## 2025-10 Issue
+## 2025-10 Release
 
 - Handle `A` messages responding `C`, and `M`/`V` messages responding `M`/`V` to allow more testing
 - Experimental changes to allow sending short `M` and `V` messages - if these are every to be used then code needs more changes
 - Factory ATE support code
 - Changed default `otahost` to `ota.faikin.uk`
 
-## 2025-09 Issue
+## 2025-09 Release
 
 - ESP IDF 5.5
 - Web config edit mqtt port
@@ -40,20 +40,20 @@ Note that factory and beta releases do not always contain all target types. If y
 - MQTT (clean) shutdown now includes the various status variables, to keep HA happy
 - Allow settings by MQTT during startup even for unconfirmed settings (so retained settings can be used on MQTT connect)
 
-## 2025-07-24 Issue
+## 2025-07-24 Release
 
 - ESP IDF 5.4.2
 - Issued for PICO and S3 - plan is only to issue these two from now on
 - Testing updated PCB design (new power regulator)
 
-## 2025-07-15 Issue
+## 2025-07-15 Release
 
 - Clarify `fanstep`, now `fanmode`
 - (library) fixed `maxlength` on hex/base32/base64 input boxes (e.g. `bssid`)
 - (library) reboot in AP mode settings
 - I have updated the logic for flashing with TC2030 - a special cable to loop back tx/rx on latest design boards so we have more testing for shipped boards. Loopback test on startup impacts initial LED colour - normal (non USB non loopback) remains GREEN.
 
-## 2025-06-11 Issue
+## 2025-06-11 Release
 
 - Handle swing V with no swing H, and change name from `noswingw` to `noswingv`, what was it `w`?!
 - Added `noecono` option
@@ -64,7 +64,7 @@ Note that factory and beta releases do not always contain all target types. If y
 - Handle fan settings properly when `RG` code is supported.
 - Added `autotopic` and `autopayload` to allow subscribe to reference temperature from external sensor over MQTT
 
-## 2025-05-05 Issue
+## 2025-05-05 Release
 
 - Show BLE values before BLE device is seen so no refresh needed.
 - Basic Faikin controls (not time or BLE select) even when password set - use `nofaikinauto` to hide totally.
