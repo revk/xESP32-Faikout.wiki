@@ -12,6 +12,8 @@ Note that factory and beta releases do not always contain all target types. If y
 
 ## 2025-11 Beta
 
+## 2025-11 Issue
+
 - Rename to `Faikout` (means change to one MQTT topic, and some tools as well)
 - Changed default `otahost` to `ota.faikout.uk`
 - Added summary MQTT humidity, from BLE sensor
