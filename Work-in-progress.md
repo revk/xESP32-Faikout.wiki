@@ -12,6 +12,8 @@ Note that factory and beta releases do not always contain all target types. If y
 
 ## 2025-11 Beta
 
+- added `minoutside` setting. If outside below this then system powers off
+
 ## 2025-11-19 Release
 
 - Rename to `Faikout` (means change to one MQTT topic, and some tools as well)
