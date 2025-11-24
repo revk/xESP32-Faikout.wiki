@@ -614,7 +614,7 @@ Response code: GK, payload length: 4 bytes
   * bit 0 - Demand mode if available. Daikin controller ignores this bit in protocol <= 2
 
 ### FN command
-ITELC, whatever that means<br>
+ITELC, whatever that means. Perhaps related to the [Intelligent Touch Controller](https://daikincomfort.com/products/commercial-systems/commercial-controls/intelligent-touch-controller-(itc)) product.<br>
 Response code: GN, payload length: 4 bytes<br>
 4 bytes of the payload are displayed by BRP069B41 in reversed order as itelc= parameter in [/aircon/get_monitordata](Daikin-online-controller-reverse-engineering#airconget_monitordata). The exact meaning of this isn't known; "ITELC" isn't mentioned anywhere on the web and in service manuals. Some internal code.
 
