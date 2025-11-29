@@ -14,6 +14,7 @@ See [Wiring](https://github.com/revk/ESP32-Faikin/wiki/Wiring).
 
 |Model|Description|Notes|
 |-----|-----------|-----|
+| FTKM50UV / RKM50UV | Wall Mount (India) | S21, works with Type-D Faikin cable, all core features working (Power, Mode, Temp, Fan, Swing, Powerful, Econo). Tested with Home Assistant + MQTT + Apple Home (Siri). |
 |FTXM20M2V1B<br> FTXM25M2V1B<br> FTXM35M2V1B<br> FTXM42M2V1B<br> ATXM20M2V1B<br> ATXM25M2V1B<br> ATXM35M2V1B <br> CTXM15M2V1B<br> FTXTM30M2V1B||S403 [Type D cable](https://www.faikin.au/collections/faikin-cable-1/products/type-d-faikin-and-cable)|
 CTXF20TVMA	<br>	CTXF25TVMA	<br>	CTXF35TVMA	|	Multi-Lite |	S403 [Type D cable](https://www.faikin.au/collections/faikin-cable-1/products/type-d-faikin-and-cable)|
 CTXF50TVMA |	Multi-Lite	| S403 [Type E cable](https://www.faikin.au/collections/faikin-cable-1/products/type-e-faikin-and-cable)|
