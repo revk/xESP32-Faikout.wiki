@@ -206,7 +206,7 @@ If model code, returned by [FC](#fc-command) is '0000' (the case on ATX20KV1B), 
 | FQ                    | GQ   | 4              |                                                    | No  | Yes | Yes | Yes
 | [FR](#fr-command)     | GR   | 4              | Louver position setting                            | No  | Yes | Yes | Yes
 | FS                    | GS   | 4              |                                                    | No  | Yes | Yes | Yes
-| FT                    | GT   | 4              | Unknown                                            | No  | Yes | Yes | Yes | potentially outdoor unit capacity in units
+| [FT](#ft-command)     | GT   | 4              | Outdoor capacity, unconfirmed                      | No  | Yes | Yes | Yes
 | [FU00](#fu00-command) | GU00 | 32             | Optional v3+ features                              | No  | No  | >=v3.20 | >= v3.20 | Only polled once.
 | [FU02](#fu02-command) | GU02 | 32             | Allowed temperature ranges                         | No  | No  | Yes     | >= v3.01
 | [FU04](#fu04-command) | GU04 | 32             | Unknown                                            | No  | No  | >=v3.20 | >= v3.20 |
@@ -626,6 +626,13 @@ Response code: GR, payload length: 4 bytes
   * '0' - Default position. Also reported on units, which don't support manual angle setting.
   * '1' - '5' - Manual setting in order: Upper position, high middle position, middle position, low middle position, lower position
 * bytes 1 - 3 - always '0' ASCII, reserved.
+
+### FT command
+Thought to be outdoor unit capacity in indoor head units, though unconfirmed.<br>
+Response code: GT, payload length: 1 byte
+* byte 0 - ASCII number
+
+As this is read in the Daikin controller polling loop it could be dynamic and reflect the number of currently communicating indoor units. Does not seem to correspond to capacity in tons/BTUs/kWs.
 
 ## Extension field reading commands "U" (FU\*\*)
 
