@@ -13,6 +13,7 @@ Note that factory and beta releases do not always contain all target types. If y
 ## 2025-11 Beta
 
 - added `minoutside` setting (in ℃). If outside below this then system powers off
+- added `noauto` to suppress auto / heat_cool mode in UI and HA for units with no auto mode
 
 ## 2025-11-19 Release
 
