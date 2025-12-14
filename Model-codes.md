@@ -25,6 +25,7 @@ Protocol version should be written with the [known version numbers](https://gith
 | FTXM28NVLT  | RXM28MVLT      | 0                              |       | M4E53 |       |             |       |       | [@tsunglung](https://github.com/asund/esphome-daikin-s21/issues/80#issuecomment-3408947097)
 | CDK50HVE<br> CDK60HVE |      | ? (F8 and FY00 NAK'd)          | NAK   | NAK   | V400  | 34:32:00:00 |       |       | [@woeiwen](https://github.com/asund/esphome-daikin-s21/pull/74#issuecomment-3322229115), slim-duct units from ~2002
 | FTXM20      | 4MXM68         | 3.20                           | 0000  |       |       | 3D:3B:00:80 | 71:7B:35:31 | T4000 | [tsimo85](https://github.com/asund/esphome-daikin-s21/issues/100#issuecomment-3591353316)
+| FTXM20R5V1B | RXM20R5V1B9    | 3.40                           | CF21  |       |       |             |             |       | [amzaldua](https://github.com/asund/esphome-daikin-s21/issues/100#issuecomment-3648354681) 
 
 ## The following information is reverse engineered from "Daikin online controller" app
 
