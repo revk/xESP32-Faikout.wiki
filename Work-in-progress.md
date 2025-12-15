@@ -10,10 +10,11 @@ New software is normally updated automatically. But there are three levels of re
 
 Note that factory and beta releases do not always contain all target types. If you need one built and have means to test, let me know and I'll make a beta for you to test before releasing.
 
-## 2025-11 Beta
+## 2025-11/12 Beta
 
 - added `minoutside` setting (in ℃). If outside below this then system powers off
 - added `noauto` to suppress auto / heat_cool mode in UI and HA for units with no auto mode
+- configurable S21 retries
 
 ## 2025-11-19 Release
 
