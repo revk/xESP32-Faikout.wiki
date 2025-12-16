@@ -189,8 +189,8 @@ If model code, returned by [FC](#fc-command) is '0000' (the case on ATX20KV1B), 
 | [F2](#f2-command) | G2       | 4              | Optional features                                      | Yes | Yes | Yes | Yes |
 | [F3](#f3-command) | G3       | 4              | On/off timer. "Powerful" mode on some models (?)       | Yes | Yes | Yes | Yes |
 | [F4](#f4-command) | G4       | 4              | Error status(?)                                        | Yes | Yes | Yes | Yes |
-| F5                | G5       | 4              | Swing, humidity setting                                | Yes | Yes | Yes | Yes | Supported values depend on optional features, see [F2](#f2-command)
-| [F6](#f6-command) | G6       | 4              | Powerful, Comfort, Quiet, Streamer, Sensor modes' LED control | | Partial | Yes  | Yes | See description for protocol version details.
+| [F5](#d5f5-commands) | G5    | 4              | Swing, humidity setting                                | Yes | Yes | Yes | Yes | Supported values depend on optional features, see [F2](#f2-command)
+| [F6](#d6f6-commands) | G6    | 4              | Powerful, Comfort, Quiet, Streamer, Sensor modes' LED control | | Partial | Yes  | Yes | See description for protocol version details.
 | F7                | G7       | 4              | Demand mode, econo mode                                | No  | Yes | Yes | Yes
 | [F8](#f8-command) | G8       | 4              | Protocol version (up to v2)                            | Yes | Yes | Rudimentary | Yes
 | F9                | G9       | 4              | Coarse indoor, outdoor temperature (℃), humidity (%)  | No  | Yes | Yes | Yes | Format: bytes 0, 1 are 0x80 + value/2. Byte 2 is '0' + value. Meaning: Byte 0: indoor temperature in C (granularity of 1C, rounded down), byte 1: outdoor temperature in C (granularity of 1C, rounded down), byte 2: indoor humidity in units of 1% (granularity of 5%, rounded down). e.g. `0xac:aa:4e:30` 22C inside, 21C outside, 30% humidity | [1](https://github.com/revk/ESP32-Faikin/issues/408#issuecomment-2294876858)
@@ -465,45 +465,56 @@ Values observed (FTXS**L, protocol v0):
 * `G4 0\x00\xA0\x00` (after resuming from power outage; reading immediately resets the value from `\xA0` to `\x80`)
 
 ### D5/F5 commands
-The D5 command controls the louver swing. It has a 4 character payload.
+The D5 command controls the louver swing. The F6 query reads it out. They have a 4 character payload with the same format.
 
 | Pos | Description        | Values               |
 | --- | ------------------ | -------------------- |
 | 1   | Swing              | 0: Off<br/>1: Vertical swing<br/>2: Horizontal swing<br/>7: Both swing    |
-| 1   | Swing?             | 0: Off<br/>?: On    |
-| 1   | Humidity setting   | 0: Off<br/>`0x3A`: Low<br/>`0x3B`: Standard<br/>`0x3C`: High<br/>`0xFF`: Continuous |
-| 1   | Unknown | 0    |
+| 2   | Swing?             | 0: Off<br/>?: On     |
+| 3   | Humidity setting   | 0: Off<br/>`0x3A`: Low<br/>`0x3B`: Standard<br/>`0x3C`: High<br/>`0xFF`: Continuous |
+| 4   | Unknown            | 0                    |
 
 There's [a sixth "Moisturising" humidity setting](https://planetaklimata.com.ua/instr/Daikin/Daikin_FTXZ-N_RXZ-N_Service_Manual_Eng.pdf#page=101) that is reported as [identical to the Off setting](https://github.com/revk/ESP32-Faikin/issues/700#issuecomment-3148597372) on units that have it. Also, the service manual states that the humidity setting corresponds to "Humidifies __or dehumidifies__ with high/moderate/low power", the meaning of that byte changes based on operation mode.
 
-### D6 command
-The D6 command controls the “powerful” setting. It has a 4 character payload.
+### D6/F6 commands
+The D6 command controls the special modes settings. The F6 query reads it out. They have a 4 character payload with the same format.
 
-| Pos | Description        | Values               |
-| --- | ------------------ | -------------------- |
-| 1   | Powerful | 0: Off<br/>2: On<br/>p: Comfort    |
-| 2   | Unknown  | 0       |
-| 3   | Unknown  | 0       |
-| 4   | Unknown  | 0? 4?   |
+Payload bytes are bit masks:
 
-This command is optional for v2 conditioners. ATX20K2V1B does not support it, returning NAK.
-
-### F6 command
-Special modes status<br>
-Response code: G6, payload length: 4 bytes
-* byte 0: Special modes.
-  * bit 2 - "Powerful" mode on
+* byte0
+  * bit 0 - Zero
+  * bit 1 - "Powerful" mode on
+  * bit 2 - Zero
+  * bit 3 - Zero
+  * bit 4 - Shield bit (0x30)
+  * bit 5 - Shield bit (0x30)
   * bit 6 - "Comfort" mode on
-  * Bit 7 - "Quiet" mode on
+  * bit 7 - "Quiet" mode on
 * byte 1
-  * bit 7 - streamer mode on
-* byte 2 - not used ?
+  * bit 0 - Zero
+  * bit 1 - Zero
+  * bit 2 - Zero
+  * bit 3 - Zero
+  * bit 4 - Shield bit (0x30)
+  * bit 5 - Shield bit (0x30)
+  * bit 6 - Zero
+  * bit 7 - "Streamer" mode on
+* byte 2 - Zero, not used?
 * byte 3 - according to current Faikin code:
-  * Bit 3: "Sensor" mode on
-  * Bits 3, 4 (mask 0x0C): if both set (value & 0x0C == 0x0C), LED is turned off.
+  * bit 0 - Zero
+  * bit 1 - Zero
+  * bit 2 - Sensor LED
+  * bit 3 - "Sensor" mode on (if supported, otherwise LED control)
+    * LED masks (value & mask == mask): 0x0C off, 0x08 dark, 0x04 on
+  * bit 4 - Shield bit (0x30)
+  * bit 5 - Shield bit (0x30)
+  * bit 6 - Zero
+  * bit 7 - Zero
 
 Protocol version specifics:<br>
-Set of available special modes is determined by [FU00](#fu00-command), which is only supported in protocol v3. Early protocol versions (tested on ATX20K2V1B, also reported for FTXS series, which is known to be v0) support this command too, but only report "Powerful" mode. Those conditioners also appear not to support respective [D6](#d6-command) control command. Therefore Faikin currently has no way of controlling special modes on those models. It's unknown whether they can be controlled over S21 protocol in principle.
+D6 is optional for v2 conditioners. ATX20K2V1B does not support it, returning NAK.
+
+Set of available special modes is determined by [FU00](#fu00-command), which is only supported in protocol v3. Early protocol versions (tested on ATX20K2V1B, also reported for FTXS series, which is known to be v0) support F6 too, but only report "Powerful" mode. Those conditioners also appear not to support respective D6 control command. Therefore Faikin currently has no way of controlling special modes on those models. It's unknown whether they can be controlled over S21 protocol in principle.
 
 Commit [0c5f769894365d344012b36846f0b91023840d94](https://github.com/revk/ESP32-Faikin/commit/0c5f769894365d344012b36846f0b91023840d94) suggests that some models don't support this command at all. If such a case "Powerful" mode flag would come from [F3](#command_f3). Unfortunately information on which A/C model exhibits this behavior has been lost.
 
@@ -560,15 +571,10 @@ Set louver angle
 Payload length: 4 bytes<br>
 
 * byte 0
-  ASCII character. Louver position to set. Values are the same as per [FR](#fr-command) byte 0. Writing '?' turns on vertical swing (at least on my ATX20K2V1B, equivalent to sending [D5](#d5-command) with respective value); and writing '0' stops the swing (it it was on), leaving the louver where it was (equivalent to disabling swing via `D5`).
+  ASCII character. Louver position to set. Values are the same as per [FR](#fr-command) byte 0. Writing '?' turns on vertical swing (at least on my ATX20K2V1B, equivalent to sending [D5](#d5f5-commands) with respective value); and writing '0' stops the swing (it it was on), leaving the louver where it was (equivalent to disabling swing via `D5`).
 * byte 1 - 3 - have only seen '0's, look like reserved.
 
 ## State reading commands (F*)
-
-
-
-
-
 
 ### FC command
 > [!TIP]
