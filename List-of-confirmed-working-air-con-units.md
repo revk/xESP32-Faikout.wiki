@@ -101,6 +101,7 @@ FTKM50QVMA	<br>	FTKM60QVMA	<br>	FTKM71QVMA |	Cora cooling only	| S403 [Type E ca
 |FTXF42D5V1B| Sensira wall-mounted | S403 [Type D cable](https://www.faikin.au/collections/faikin-cable-1/products/type-d-faikin-and-cable) |
 |FVXG25K2V1B <br> FVXG35K2V1B <br> FVXG50K2V1B| Nexura Series Floor Standing Unit | No radiant heating control (as with official controller) S21 [Type A cable](https://www.faikin.au/products/faikin-and-cable-1) |
 | FVXS25KV1A <br> FVXS35KV1A <br> FVXS50KV1A <br> FVXS35LV1A <br> FVXS45LV1A <br> FVXS50LVMA <br> FVXS60LVMA <br> FVXS71LVMA | Floor standing L-series | S21 [Type A cable](https://www.faikin.au/products/faikin-and-cable-1)|
+|FVQ100CVEB <br> FVQ100CVEB4 <br> FVQ125CVEB <br> FVQ125CVEB4 <br> FVQ140CVEB <br> FVQ140CVEB4 <br> FVQ50CVE <br> FVQ50CVE4 <br> FVQ60CVE <br> FVQ60CVE4 <br> FVQ71CVEB <br> FVQ71CVEB4|SkyAir floor standing| X50A [Type C cable](https://www.faikin.au/collections/faikin-cable-1/products/type-c-faikin-and-cable)|
 |FDXS25EAVMB <br/> FDXS12LVJU| Concealed ceiling unit | S21, Older unit (2006) |
 |FDXS50CVMA| Slim Concealed Ceiling Unit | S21 |
 |FDXS50CVMB| Slim Concealed Ceiling Unit | S21, Older unit (2008) |
