@@ -205,7 +205,7 @@ FTKM50QVMA	<br>	FTKM60QVMA	<br>	FTKM71QVMA |	Cora cooling only	| S403 [Type E ca
 |ADEQ100C2VEB|Ducted|[X50A + X35A](https://github.com/revk/ESP32-Faikin/wiki/Wiring#x50a-connector)|
 |FFA60A2VEB9|Cassette|[X50A + X35A](https://github.com/revk/ESP32-Faikin/wiki/Wiring#x50a-connector) no swing controls|
 |FTXD50JVEA<br>FTKD50/60/71J Series<br>FTXD50/60/71J Series| All use control board model 2P058884 (EX468) | S21 present [Type A cable]||
-|FTXG25JV1BW<br>FTXG35JV1BW| Wall Mount | S21 [Type A cable]
-
+|FTXG25JV1BW<br>FTXG35JV1BW| Wall Mount | S21 [Type A cable]|
+|FTXF20E5V1B <br> FTXF25E5V1B <br> FTXF35E5V1B <br> FTXF42E5V1B| FTXF-E | [Type-D Faikin cable](https://www.faikin.au/products/type-d-faikin-and-cable)|
 (https://www.faikin.au/products/faikin-and-cable-1), fits inside the case. <br> Only confirmed on FTXD50JVEA, but based on [service manual]
 (https://www.nodevice.com/service-manuals/conditioners/daikin/ftkd50jve/874292) the other listed series use the same board so should also work.
