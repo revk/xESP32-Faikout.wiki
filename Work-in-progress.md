@@ -15,6 +15,7 @@ Note that factory and beta releases do not always contain all target types. If y
 - added `minoutside` setting (in ℃). If outside below this then system powers off
 - added `noauto` to suppress auto / heat_cool mode in UI and HA for units with no auto mode
 - configurable S21 retries
+- tweak layout and text to clarify auto mode controls
 
 ## 2025-11-19 Release
 
