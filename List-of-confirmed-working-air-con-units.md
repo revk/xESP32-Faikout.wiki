@@ -75,8 +75,7 @@ FTKM50QVMA	<br>	FTKM60QVMA	<br>	FTKM71QVMA |	Cora cooling only	| S403 [Type E ca
 |FTXM25A2V1B|Wall mount|Fits inside the case.  S21 [Type B cable](https://www.faikin.au/products/faikin-and-cable-1)|
 |FDXM25F3V1B9|Ducted|X50A [Type C cable](https://www.faikin.au/collections/faikin-cable-1/products/type-c-faikin-and-cable)|
 |ATKSxxE2V1B<br>ATXSxxE2V1B<br>FTKSxxD3VML<br>FTKSxxD3VMW<br>FTXSxxD3VML<br>FTXSxxD3VMW<br>FTKSxxDVMW9<br>FTXSxxDVMW9|Wall-Mount| S21 [Type A cable](https://www.faikin.au/products/faikin-and-cable-1) |
-|FTXS12LVJU|Wall-Mount| S21 [Type A cable](https://www.faikin.au/products/faikin-and-cable-1) |
-|FTXS09LVJU|Wall-Mount| S21 [Type A cable](https://www.faikin.au/products/faikin-and-cable-1) |
+|FTXS09LVJU <br> FTXS18LVJU <br> FTXS12LVJU <br> FTXS15LVJU <br> FTXS24LVJU <br> FTXS30LVJU <br> FTXS36LVJU|Wall-Mount| S21 [Type A cable](https://www.faikin.au/products/faikin-and-cable-1) |
 |FTXS24LVJU|Wall-Mount| S21 [Type A cable](https://www.faikin.au/products/faikin-and-cable-1) |
 |FTXS25BVMA|Wall-Mount| S21 [Type A cable](https://www.faikin.au/products/faikin-and-cable-1), powerful not working|
 |FTXSxxDAVMW|Wall-Mount|S21 [Type A cable](https://www.faikin.au/products/faikin-and-cable-1), powerful not working [#329](https://github.com/revk/ESP32-Faikin/issues/329)|
