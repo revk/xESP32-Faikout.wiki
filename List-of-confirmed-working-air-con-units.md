@@ -91,7 +91,7 @@ FTKM50QVMA	<br>	FTKM60QVMA	<br>	FTKM71QVMA |	Cora cooling only	| S403 [Type E ca
 |FTX24UVJU|Wall-Mount|S21, fits inside the case|
 |FTXS15WVJU9|Wall-Mount|S21, fits inside the case|
 |FTXS09WVJU9|Wall-Mount|S21, fits inside the case|
-|CTXS07LVJU|Wall-Mount||
+|CTXS07LVJU|Wall-Mount|S21 [Type A cable](https://www.faikin.au/products/faikin-and-cable-1)|
 |CTXS07WVJU9|Wall-Mount|S21, fits inside the case|
 |CTXS09HVJU|Wall mount|S21 connector present, lead not pre-installed|
 |	ADEA100A2VEB 	<br>	ADEA125A2VEB 	<br>	ADEA35A2VEB	<br>	ADEA50A2VEB	<br>	ADEA60A2VEB	<br>	ADEA71A2VEB					|	Sky Air |	X50A and X35A [Type C cable](https://www.faikin.au/collections/faikin-cable-1/products/type-c-faikin-and-cable)|
