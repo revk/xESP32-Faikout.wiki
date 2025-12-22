@@ -35,5 +35,15 @@ The connector is a JST S4B-PH-K-S (JST PH 4 pins)
 |4|VSS|Connected to GND|
 
 # Configuration parameters
+Following parameters are added to manage the feature:
+|Parameter name|Default value|Meaning|
+|--|--|--|
+|i2cen|False (disabled)|I2C feature activation|
+|i2chtemp|4.0|Offset to add to remote sensor temp value when providing temp to Daikin board (heating mode)|
+|i2cctemp|-1.5|Offset to add to remote sensor temp value when providing temp to Daikin board (other modes)|
+|i2cslsda|2 on C6 target<br/>9 on other targets|GPIO to use for SDA on I2C slave|
+|i2cslscl|3 on C6 target<br/>10 on other targets|GPIO to use for SCL on I2C slave|
+|i2cmasda|2 on C5 target (can't be modified)<br/>6 on C6 target (can't be modified)<br/>11 on other targets|GPIO to use for SDA on I2C master|
+|i2cmascl|3 on C5 target (can't be modified)<br/>7 on C6 target (can't be modified)<br/>12 on other targets|GPIO to use for SCL on I2C master|
 
 # Software development
