@@ -1,0 +1,31 @@
+> [!Warning]
+> Messing about in your air-con unit can be dangerous with live power, and could damage the unit. Take all precautions necessary and you mess with your air-con unit at your own risk!
+
+Some Daikin models use a temperature and humidity sensor connected using I2C bus.
+By connecting this sensor to the Faikout board (using I2C master on ESP32), and connecting the Faikout board to the Daikin motherboard (using I2C slave on ESP32) it is possible to provide either inlet sensors values or remote sensor values. Inlet sensor is mandatory to have a backup / fallback solution in case the remote sensor is considered as unavailable.
+
+# Hardware
+## ESP32 compatibility
+AS we need two I2C bus to manage both the sensor and the Daikin board, only ESP32 with at least two I2C bus provide this feature:
+* ESP32 S1/S3/C5/C6 are supported
+* ESP32 C3 is not supported
+
+**_Note:_** C5 and C6 have one standard I2C (HP) I2C bus that can be used as master and slave, and one "LP" I2C that can be used only as master and using specific pins. For that reason, the GPIO pins on these targets can be chosen freely for slave I2C only (communication with Daikin board) but are not configurable for master I2C (communication with the sensor).
+
+## Inlet sensor
+
+Inlet sensor is known as HSHCAL101B. It uses a 4 pins connector and supports both 5v and 3.3v high state.
+<img width="700" height="211" alt="HSHCAL101B_pinout" src="https://github.com/user-attachments/assets/0d654224-3a0d-4973-8539-35f56fe378e2" />
+The connector is a JST S4B-PH-K-S (JST PH 4 pins)
+
+## Wiring with sensor
+|Sensor Pin|Meaning|Faikout Pin|
+|----------|-------|------------|
+|1|||
+|1|||
+
+## Wiring with Daikin motherboard
+
+# Configuration parameters
+
+# Software development
