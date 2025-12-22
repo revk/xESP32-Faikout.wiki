@@ -16,6 +16,7 @@ Note that factory and beta releases do not always contain all target types. If y
 - added `noauto` to suppress auto / heat_cool mode in UI and HA for units with no auto mode
 - configurable S21 retries
 - tweak layout and text to clarify auto mode controls
+- Including MR for I2C support from nicolas5000
 
 ## 2025-11-19 Release
 
