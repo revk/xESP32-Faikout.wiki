@@ -30,8 +30,8 @@ The connector is a JST S4B-PH-K-S (JST PH 4 pins)
 |Sensor Pin|Meaning|Faikout Pin|
 |----------|-------|------------|
 |1|VDD|Not connected, or connected to 5v/3.3v converter as 5v reference voltage|
-|2|SCL|Connected to I2C Slave - Serial Clock|
-|3|SDA|Connected to I2C Slave - Serial Data|
+|2|SCL|Connected to I2C Slave - Serial Clock, requires 5v/3.3v converter|
+|3|SDA|Connected to I2C Slave - Serial Data, requires 5v/3.3v converter|
 |4|VSS|Connected to GND|
 
 # Configuration parameters
@@ -47,3 +47,30 @@ Following parameters are added to manage the feature:
 |i2cmascl|3 on C5 target (can't be modified)<br/>7 on C6 target (can't be modified)<br/>12 on other targets|GPIO to use for SCL on I2C master|
 
 # Software development
+
+## I2C values
+The inlet sensor uses:
+* SCL speed at 20kHz
+* Peripheral address = 0x18
+* Register addresses:
+> * 0x10 = humidity value (low byte)
+> * 0x11 = humidity value (high byte)
+> * 0x12 = temp value (low byte)
+> * 0x13 = temp value (high byte)
+We have to reproduce these conditions to communicate with sensor and Daikin boards on the I2C links.
+
+## Temperature and Humidity conversion
+RH = ( HUMI - 1280 ) / 64
+T = ( TEMP - 2096 ) / 50
+
+## Debugging / testing
+Following examples from ESP-IDF can be used to debug / test the feature:
+
+### i2c_tools
+Useful tool to request temp and hum values to Faikout board acting like a Daikin motherboard.
+Once loaded to an ESP32 and connected to Faikout (SDA/SCL/GND), use UART console (idf.py monitor) to send commands:
+* i2cconfig --freq=20000 --sda=5 --scl=4
+* i2cget -c 0x18 -r 0x10 -l 4
+
+### i2c_slave_network_sensor
+This example can be easily modified to send a 4 bytes buffer when register 0x10 to 0x13 are requested by an I2C master.
