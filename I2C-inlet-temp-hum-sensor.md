@@ -21,10 +21,18 @@ The connector is a JST S4B-PH-K-S (JST PH 4 pins)
 ## Wiring with sensor
 |Sensor Pin|Meaning|Faikout Pin|
 |----------|-------|------------|
-|1|||
-|1|||
+|1|VDD|Connected to 3.3v|
+|2|SCL|Connected to I2C Master - Serial Clock|
+|3|SDA|Connected to I2C Master - Serial Data|
+|4|VSS|Connected to GND|
 
 ## Wiring with Daikin motherboard
+|Sensor Pin|Meaning|Faikout Pin|
+|----------|-------|------------|
+|1|VDD|Not connected, or connected to 5v/3.3v converter as 5v reference voltage|
+|2|SCL|Connected to I2C Slave - Serial Clock|
+|3|SDA|Connected to I2C Slave - Serial Data|
+|4|VSS|Connected to GND|
 
 # Configuration parameters
 
