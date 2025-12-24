@@ -17,6 +17,7 @@ Note that factory and beta releases do not always contain all target types. If y
 - configurable S21 retries
 - tweak layout and text to clarify auto mode controls
 - Including MR for I2C support from nicolas5000
+- setting `noauto` not longer sends HA `heat_cool`
 
 ## 2025-11-19 Release
 
