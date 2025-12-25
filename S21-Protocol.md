@@ -762,7 +762,7 @@ These don't seem to change across protocol versions, so version support is omitt
 | RC                | SC   | Temperature set point             | Signed decimal number, **no decimals**, in Celcius                                                                                                                | "SC120+"      | 21°C    |
 | RD                | SD   | On timer setting                  |                                                                                                                                                                   |               |         |
 | RE                | SE   | Off timer setting                 |                                                                                                                                                                   |               |         |
-| RF                | SF   | *Unknown*                         | Only "SF00" so far                                                                                                                                                | "SF00"        |         |
+| [RF](#rf-command) | SF   | Louvre swing settings             | Same info as [F5](#d5f5-commands)                                        | "SF00"        |         |
 | RG                | SG   | Fan setting                       | Seems to always follow "F1", except for "Quiet fan" mode, which F1 reports the same as "Auto fan" mode.                                                           | "SGB"         | Quiet   |
 | [RH](#rh-command) | SH   | Indoor temperature                | Signed decimal number, one decimal, in Celcius                                                                                                                    | "SH562+"      | 26.5°C  |
 | [RI](#ri-command) | SI   | Indoor heat exchanger temperature | Signed decimal number, one decimal, in Celcius                                                                                                                    | "SI572+"      | 27.5°C  |
@@ -777,6 +777,11 @@ These don't seem to change across protocol versions, so version support is omitt
 | [Rd](#rd-command) | Sd   | Compressor frequency (measured)   | Plain decimal number, divided by 10. Rotation speed of the outdoors unit compressor.                                                                              | "Sd450"       | 540 rpm |
 | [Re](#re-command) | Se   | Indoor humidity                   | Plain decimal number. Units with no sensor seem to always report "Se050" (50%).                                                                                   | "Se970"       | 79% RH  |
 | Rg                | Sg   | Compressor on/off                 | Either "Sg0" or "Sg1". Unknown if it registers when the compressor switches off before defrosting.                                                                | "Sg1"         | Online  |
+
+### RF command
+Swing settings<br>
+Response code: SF, payload length: 2 bytes<br>
+Payload format: ASCII hex bytes. Byte 0 has the same coding as F5/G5: '0' - Off, '1' - Vertical, '2' - Horizontal, '7' - Both. Byte 1 is '0' when Off and 'F' when any are on.<br>
 
 ### RH command
 Home temperature<br>
