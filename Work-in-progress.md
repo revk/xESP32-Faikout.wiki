@@ -18,6 +18,7 @@ Note that factory and beta releases do not always contain all target types. If y
 - tweak layout and text to clarify auto mode controls
 - Including MR for I2C support from nicolas5000
 - setting `noauto` not longer sends HA `heat_cool`
+- `nodemand` now does `D7` with `0` regardless. This should have been the case anyway.
 
 ## 2025-11-19 Release
 
