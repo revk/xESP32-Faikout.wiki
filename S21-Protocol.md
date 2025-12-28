@@ -317,21 +317,21 @@ Commands that start with F are mostly used for reading the settings of the indoo
 |                 |       | FV   | GV    | *Unknown*                        | Found by brute-forcing, unused by BRP069B41                           | v2, v3.0, v3.2   |
 
 ### D1/F1/G1
-Power, mode, temperature setpoint, and fan rates.<br/>
+Power, mode, temperature setpoint, and fan speeds.<br/>
 Payload length: 4 characters
 
 | Byte | Description  | Values               |
 | ---- | ------------ | -------------------- |
 | 0    | Power        | 0: 0ff<br/> 1: On    |
 | 1    | Mode         | 0: Auto, Cooling<br/>1: Auto<br/>2: Dry<br/>3: Cool<br/>4: Heat<br/>6: Fan<br/>7: Auto, Heating |
-| 2    | Setpoint     | @: 18.0C<br/>A: 18.5C<br/>…<br/>W: 29.5C<br/>X: 30.0C<br/>0x80: N/A (for dry mode) |
+| 2    | Setpoint     | @: 18.0C<br/>A: 18.5C<br/>…<br/>W: 29.5C<br/>X: 30.0C<br/>`0x80`: N/A (for dry mode) |
 | 3    | Fan          | 3: Low<br/>4: Mid-low<br/>5: Medium<br/>6: Mid-high<br/>7: High<br/>A: Auto<br/>B: Quiet or Q for Night? |
 
 #### Operating mode
 Writes of values "0", "1" and "7" are treated as identical by D1, and all apply auto mode. When reading back with F1 (also RB), the unit will return "0" in G1 if auto mode is cooling or "7" if auto mode is heating (or was last cooling/heating if idle or off).
 
 #### Fan speed setting
-Command D1 will acknowledge and apply the quiet ("B") fan setting, but command F1 will read it back as if the fan was set to "Auto" mode. Command RG, however, which uses the same mode values as D1 and F1, will correctly return "B" if the fan is in quiet mode.
+Command D1 will acknowledge and apply the quiet ("B") fan setting, but command F1 will read it back as if the fan was set to "Auto" mode. Command [RG](#rgsg-uppercase), however, which uses the same mode values as D1 and F1, will correctly return "B" if the fan is in quiet mode.
 
 ### D2/F2/G2
 #### D2
@@ -422,15 +422,15 @@ Values observed (FTXS**L, protocol v0):
 * `G4 0\x00\xA0\x00` (after resuming from power outage; reading immediately resets the value from `\xA0` to `\x80`)
 
 ### D5/F5/G5
-Louvre swing settings.<br/>
+Louver swing settings.<br/>
 Payload length: 4 characters
 
-| Byte | Description      | Values                 |
-| ---- | ---------------- | ---------------------- |
-| 0    | Swing            | 0: Off<br/>1: Vertical<br/>2: Horizontal<br/>7: Both |
-| 1    | Swing Enabled    | 0: Off<br/>?: On       |
+| Byte | Description      | Values                                                                              |
+| ---- | ---------------- | ----------------------------------------------------------------------------------- |
+| 0    | Swing            | 0: Off<br/>1: Vertical<br/>2: Horizontal<br/>7: Both                                |
+| 1    | Swing Enabled    | 0: Off<br/>?: Any Swing On                                                          |
 | 2    | Humidity setting | 0: Off<br/>`0x3A`: Low<br/>`0x3B`: Standard<br/>`0x3C`: High<br/>`0xFF`: Continuous |
-| 3    | Unknown          | 0<br/>0x80 in response |
+| 3    | Unknown          | 0<br/>0x80 in response                                                              |
 
 There's [a sixth "Moisturising" humidity setting](https://planetaklimata.com.ua/instr/Daikin/Daikin_FTXZ-N_RXZ-N_Service_Manual_Eng.pdf#page=101) that is reported as [identical to the Off setting](https://github.com/revk/ESP32-Faikout/issues/700#issuecomment-3148597372) on units that have it. Also, the service manual states that the humidity setting corresponds to "Humidifies __or dehumidifies__ with high/moderate/low power", the meaning of that byte changes based on operation mode. See [G2](#g2) for supported mode combinations.
 
@@ -589,7 +589,7 @@ Payload length: 4 characters
 
 | Byte | Description  | Values |
 | ---- | ------------ | ------ |
-| 0    | Louvre angle | ?: Swing is active, no constant setting<br/>0: Default position. Also reported on units which don't support manual angle setting.<br/>1: Upper position<br/>2: high middle position<br/>3: Middle position<br/>4: Low middle position<br/>5: Lower position|
+| 0    | Louver angle | ?: Swing is active, no constant setting<br/>0: Default position. Also reported on units which don't support manual angle setting.<br/>1: Upper position<br/>2: high middle position<br/>3: Middle position<br/>4: Low middle position<br/>5: Lower position|
 | 1    | Unknown      | 0      |
 | 2    | Unknown      | 0      |
 | 3    | Unknown      | 0      |
@@ -716,79 +716,171 @@ The returned value is an 4-byte hexadecimal string of unknown purpose.<br/>
 BRP069B41 controller only queries this command once in lifetime. Therefore it clearly has to do with A/C identification.
 Example payload from FTXF20D5V1B: {'E', '4', '0', '2'}
 
-## Sensor reading commands (R*)
+## Sensor reading commands (R*) and responses (S*)
 
-Commands whose return values are mostly neatly formatted, ready to display strings representing volatile sensor data.
+Commands whose return values are mostly neatly formatted, reverse ASCII, ready to display strings representing volatile sensor data.
 
 These don't seem to change across protocol versions, so version support is omitted in the table.
 
-| Cmd               | Resp | Semantics                         | Note                                                                                                                                                              | Example value | Meaning |
-| ----------------- | ---- | --------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------- | ------- |
-| RA                | SA   | Power on/off                      | Either "SA0" or "SA1".                                                                                                                                            | "SA1"         | Online  |
-| RB                | SB   | Current indoor unit setting       | Seems to always follow "F1", except for "Auto mode" which switches between "RB0" and "RB7" depending on whether the unit is trying to cool or heat, respectively. | "RB4"         | Heat    |
-| RC                | SC   | Temperature set point             | Signed decimal number, **no decimals**, in Celcius                                                                                                                | "SC120+"      | 21°C    |
-| RD                | SD   | On timer setting                  |                                                                                                                                                                   |               |         |
-| RE                | SE   | Off timer setting                 |                                                                                                                                                                   |               |         |
-| [RF](#rf-command) | SF   | Louvre swing settings             | Same info as [F5](#d5f5g5)                                                                                                                                        | "SF1F"        | Vertical swing |
-| RG                | SG   | Fan setting                       | Seems to always follow "F1", except for "Quiet fan" mode, which F1 reports the same as "Auto fan" mode.                                                           | "SGB"         | Quiet   |
-| [RH](#rh-command) | SH   | Indoor temperature                | Signed decimal number, one decimal, in Celcius                                                                                                                    | "SH562+"      | 26.5°C  |
-| [RI](#ri-command) | SI   | Indoor heat exchanger temperature | Signed decimal number, one decimal, in Celcius                                                                                                                    | "SI572+"      | 27.5°C  |
-| RK                | SK   | Fan speed tap                     | Plain decimal number, divided by 10, "tap" means one of the finite fan speed targets                                                                              | "SK670"       | 760 rpm |
-| [RL](#rl-command) | SL   | Fan speed (measured)              | Plain decimal number, divided by 10.                                                                                                                              | "SL570"       | 750 rpm |
-| RM                | SM   | Louvre angle set point            | Signed decimal number, one decimal, in degrees. Snaps to target values, then SN slowly follows.                                                                   | "SM780+"      | 87.0°   |
-| [RN](#rn-command) | SN   | Louvre angle (measured)           | Signed decimal number, one decimal, in degrees.                                                                                                                   | "SN510+"      | 15.0°   |
-| RW                | SW   | *Unknown*                         | "SW00" and "SW09" observed on offline units                                                                                                                       | "SW09"        |         |
-| [RX](#rx-command) | SX   | Real target temperature           | Signed decimal number, one decimal, in Celcius. Motion sensors and powerful mode mainly affect this value.                                                        | "SX522+"      | 22.5°C  |
-| [Ra](#ra-command) | Sa   | Outside temperature               | Signed decimal number, one decimal, in Celcius.                                                                                                                   | "Sa520+"      | 2.5°C   |
-| [Rb](#rb-command) | Sb   | Indoor unit "pull"                | Ressembles "Indoor frequency command signal", but always switches to "Sb900" during defrost.                                                                      | "Sb700"       | 7/15    |
-| [Rd](#rd-command) | Sd   | Compressor frequency (measured)   | Plain decimal number, divided by 10. Rotation speed of the outdoors unit compressor.                                                                              | "Sd450"       | 540 rpm |
-| [Re](#re-command) | Se   | Indoor humidity                   | Plain decimal number. Units with no sensor seem to always report "Se050" (50%).                                                                                   | "Se970"       | 79% RH  |
-| Rg                | Sg   | Compressor on/off                 | Either "Sg0" or "Sg1". Unknown if it registers when the compressor switches off before defrosting.                                                                | "Sg1"         | Online  |
+| Link                    | Read | Resp. | Semantics                         | Note                                        | Example value | Meaning |
+| ----------------------- | -----| ----- | --------------------------------- | ------------------------------------------- | ------------- | ------- |
+| [link](#rasa-uppercase) | RA   | SA    | Power on/off                      |                                             | "SA1"         | Online  |
+| [link](#rbsb-uppercase) | RB   | SB    | Indoor unit action                |                                             | "RB4"         | Heat    |
+| [link](#rcsc)           | RC   | SC    | Temperature set point             |                                             | "SC120+"      | 21°C    |
+| [link](#rdsd-uppercase) | RD   | SD    | On timer setting                  | Inferior to [G3](#d3f3g3)                   | "441"         | 144     |
+| [link](#rese-uppercase) | RE   | SE    | Off timer setting                 | Inferior to [G3](#d3f3g3)                   | "720"         | 27      |
+| [link](#rfsf)           | RF   | SF    | Louver swing settings             |                                             | "SF1F"        | Vertical swing |
+| [link](#rgsg-uppercase) | RG   | SG    | Fan setting                       | Better information than [G1](#d1f1g1)       | "SGB"         | Quiet   |
+| [link](#rhsh)           | RH   | SH    | Indoor temperature                |                                             | "SH562+"      | 26.5°C  |
+| [link](#risi)           | RI   | SI    | Indoor heat exchanger temperature |                                             | "SI572+"      | 27.5°C  |
+| [link](#rksk)           | RK   | SK    | Fan speed set point               |                                             | "SK670"       | 760 rpm |
+| [link](#rlsl)           | RL   | SL    | Fan speed (measured)              |                                             | "SL570"       | 750 rpm |
+| [link](#rmsm)           | RM   | SM    | Louver angle set point            |                                             | "SM780+"      | 87.0°   |
+| [link](#rnsn)           | RN   | SN    | Louver angle (measured)           |                                             | "SN510+"      | 15.0°   |
+|                         | RW   | SW    | *Unknown*                         | "SW00" and "SW09" observed on offline units | "SW09"        |         |
+| [link](#rxsx)           | RX   | SX    | Real target temperature           |                                             | "SX522+"      | 22.5°C  |
+| [link](#rasa-lowercase) | Ra   | Sa    | Outside temperature               |                                             | "Sa520+"      | 2.5°C   |
+| [link](#rbsb-lowercase) | Rb   | Sb    | Indoor unit "pull"                |                                             | "Sb700"       | 7/15    |
+| [link](#rdsd-lowercase) | Rd   | Sd    | Compressor frequency (measured)   |                                             | "Sd450"       | 540 rpm |
+| [link](#rese-lowercase) | Re   | Se    | Indoor humidity                   |                                             | "Se970"       | 79% RH  |
+| [link](#rgsg-lowercase) | Rg   | Sg    | Compressor on/off                 |                                             | "Sg1"         | Online  |
 
-### RF command
+### RA/SA {#rasa-uppercase}
+Indoor unit power<br/>
+Payload length: 1 character
+
+| Byte | Description | Values           |
+| ---- | ----------- | ---------------- |
+| 0    | Power       | 0: Off<br/>1: On |
+
+Follows power portion of [G1](#d1f1g1).
+
+### RB/SB {#rbsb-uppercase}
+Indoor unit climate action<br/>
+Payload length: 1 character
+
+| Byte | Description  | Values               |
+| ---- | ------------ | -------------------- |
+| 0    | Mode         | 0: Auto, Cooling<br/>1: Auto<br/>2: Dry<br/>3: Cool<br/>4: Heat<br/>6: Fan<br/>7: Auto, Heating |
+
+Follows mode portion of [G1](#d1f1g1).
+
+### RC/SC
+Temperature setpoint (Celcius)<br/>
+Payload length: 4 characters
+
+Signed decimal number, ASCII in reverse order. Example: "120+" would stand for +12.0 C. Unlike temperature sensors, there's no scaling so this value is in whole degrees, **no decimals**.
+
+### RD/SD {#rdsd-uppercase}
+On timer setting<br/>
+Payload length: 3 characters
+
+Plain decimal number, ASCII in reverse order. Example: "441" would stand for 144 10-minute periods from time of setting. Only updated when the timer is first set, doesn't provide indication if active. Follows [G3](#d3f3g3).
+
+### RD/SD {#rdsd-uppercase}
+Off timer setting<br/>
+Payload length: 3 characters
+
+Plain decimal number, ASCII in reverse order. Example: "720" would stand for 27 10-minute periods from time of setting. Only updated when the timer is first set, doesn't provide indication if active. Follows [G3](#d3f3g3).
+
+### RF/SF
 Swing settings<br/>
-Response code: SF, payload length: 2 bytes<br/>
-Payload format: ASCII hex bytes. Byte 0 has the same coding as F5/G5: '0' - Off, '1' - Vertical, '2' - Horizontal, '7' - Both. Byte 1 is '0' when Off and 'F' when any are on.<br/>
+Payload length: 2 characters
 
-### RH command
-Home temperature<br/>
-Response code: SH, payload length: 4 bytes<br/>
-Payload format: signed ASCII in reverse order with one decimal place implied. Example: '123+' would stand for +32.1 C<br/>
+| Byte | Description      | Values                                               |
+| ---- | ---------------- | ---------------------------------------------------- |
+| 0    | Swing            | 0: Off<br/>1: Vertical<br/>2: Horizontal<br/>7: Both |
+| 1    | Swing Enabled    | 0: Off<br/>F: Any Swing On                           |
 
-### RI command
-Inlet temperature
-Response code: SI, payload length: 4 bytes<br/>
-Payload format: signed ASCII in reverse order with one decimal place implied. Example: '123+' would stand for +32.1 C<br/>
+Similar coding to swing portion of [G5](#d5f5g5).
 
-### RL command
-Fan speed (RPM)<br/>
+### RG/SG {#rgsg-uppercase}
+Fan mode<br/>
+Payload length: 1 character
 
-### RN command
-Louver angle<br/>
-Response code: SN, payload length: 4 bytes<br/>
-Payload formart: signed ASCII in reverse, the same as temperature. On my ATXF20 with swing on i observed the value changing from +000 to +090 and back.
+| Byte | Description  | Values               |
+| ---- | ------------ | -------------------- |
+| 0    | Fan mode     | 3: Low<br/>4: Mid-low<br/>5: Medium<br/>6: Mid-high<br/>7: High<br/>A: Auto<br/>B: Quiet or Q for Night? |
 
-### RX command
-Target temperature<br/>
-Response code: SX, payload length: 4 bytes<br/>
-Payload format: signed ASCII in reverse order with one decimal place implied. Example: '123+' would stand for +32.1 C<br/>
-Temp. the indoor unit is actually trying to match, accounts for any powerful mode or intelligent eye modifiers or similar (heuristics are detailled in [service manuals][^ftxslv_service_man])
+Unlike [G1](#d1f1g1), SG will return "B" for quiet mode.
 
-### Ra command
-Outside temperature
-Response code: Sa, payload length: 4 bytes<br/>
-Payload format: signed ASCII in reverse order with one decimal place implied. Example: '123+' would stand for +32.1 C<br/>
+### RH/SH
+Home temperature (Celcius)<br/>
+Payload length: 4 characters
 
-### Rb command
-Unsigned ASCII decimal. Represents how much this indoor unit currently "pulls" on the compressor. Ranges from 0-15 indicating no load through to maximum load, with a value determined by the difference between the target and indoor temperatures. The compressor uses this signal to determine its target operating frequency (documented in [service manuals][^ftxslv_service_freq]).
+Signed decimal number, ASCII in reverse order, multiplied by 10. Example: "123+" would stand for +32.1 C
 
-### Rd command
-Compressor speed (RPM)
+### RI/SI
+Inlet temperature (Celcius)<br/>
+Payload length: 4 characters
 
-### Re command
-Indoor humidity<br/>
-Response code: Se, payload length: 3 bytes<br/>
-Payload format:3 digit unsigned ASCII decimal in reverse, [e.g. `970` means 79% humidity](https://github.com/revk/ESP32-Faikout/issues/408#issuecomment-2294876858). Units with no humidity sensor seem to always report 50%.
+Signed decimal number, ASCII in reverse order, multiplied by 10. Example: "123+" would stand for +32.1 C
+
+### RK/SK
+Target fan speed (RPM)<br/>
+Payload length: 3 characters
+
+Plain decimal number, ASCII in reverse order, divided by 10. Example: "560" would stand for 760 RPM. Leads [SL](#rlsl).
+
+### RL/SL
+Measured fan speed (RPM)<br/>
+Payload length: 3 characters
+
+Plain decimal number, ASCII in reverse order, divided by 10. Example: "570" would stand for 750 RPM. Lags [SK](#rksk).
+
+### RM/SM
+Target louver angle (degrees)<br/>
+Payload length: 4 characters
+
+Signed decimal number, ASCII in reverse order. On my ATXF20 with swing on I observed the value changing from +000 to +090 and back. Can become negative when unit is off and louver is closed. Leads [SN](#rnsn).
+
+### RN/SN
+Measured louver angle (degrees)<br/>
+Payload length: 4 characters
+
+Signed decimal number, ASCII in reverse order. On my ATXF20 with swing on I observed the value changing from +000 to +090 and back. Can become negative when unit is off and louver is closed. Lags [SM](#rmsm).
+
+### RX/SX
+Target temperature (Celcius)<br/>
+Payload length: 4 characters
+
+Signed decimal number, ASCII in reverse order, multiplied by 10. Example: "123+" would stand for +32.1 C
+
+Temperature the indoor unit is actually trying to match, accounts for any powerful mode or intelligent eye modifiers or similar (heuristics are detailled in [service manuals][^ftxslv_service_man])
+
+### Ra/Sa {#rasa-lowercase}
+Outside temperature (Celcius)<br/>
+Payload length: 4 characters
+
+Signed decimal number, ASCII in reverse order, multiplied by 10. Example: "123+" would stand for +32.1 C
+
+### Rb/Sb {#rbsb-lowercase}
+Indoor unit "pull"<br/>
+Payload length: 3 characters
+
+Plain decimal number, ASCII in reverse order. Example: "300" would stand for 3. Represents how much this indoor unit currently "pulls" on the compressor. Ranges from 0-15 indicating no load through to maximum load, with a value determined by the difference between the target and indoor temperatures. The compressor uses this signal to determine its target operating frequency (documented in [service manuals][^ftxslv_service_freq]). Ressembles "Indoor frequency command signal", but always switches to "Sb900" during defrost.
+
+### Rd/Sd {#rdsd-lowercase}
+Outdoor unit compressor speed (RPM)<br/>
+Payload length: 3 characters
+
+Plain decimal number, ASCII in reverse order, divided by 10. Example: "560" would stand for 650 RPM.
+
+### Re/Se {#rese-lowercase}
+Indoor humidity (%)<br/>
+Payload length: 3 characters
+
+Plain decimal number, ASCII in reverse order. Example: ["970" means 79% humidity](https://github.com/revk/ESP32-Faikout/issues/408#issuecomment-2294876858). Units with no humidity sensor seem to always report 50%.
+
+### Rg/Sg {#rgsg-lowercase}
+Indoor unit compressor active<br/>
+Payload length: 1 character
+
+| Byte | Description | Values           |
+| ---- | ----------- | ---------------- |
+| 0    | Active      | 0: Off<br/>1: On |
+
+Indicates if the indoor unit is currently using the compressor. Unknown if it registers when the compressor switches off before defrosting.
 
 ## Extension sensor reading commands (Rz**)
 
