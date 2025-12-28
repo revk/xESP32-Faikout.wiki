@@ -95,7 +95,7 @@ For version 2 and below `FY00` command isn't supported and causes a `NAK` respon
 
 Version 3 and beyond is indicated by [FY00](#fy00-command) command. The response code is `GY00`, returned version may affect the meaning and/or presence of various other commands.
 
-Additionally, [F2](#d2f2g2), [FK](#fk-command), and [FU00](#fu00-command) commands, if supported. are used to query for optional features supported by the unit.
+Additionally, [F2](#d2f2g2), [FK](#fkgk), and [FU00](#fu00gu00) commands, if supported. are used to query for optional features supported by the unit.
 
 BRP069B41 also has own protocol version; reported in [/aircon/get_model_info](Daikin-online-controller-reverse-engineering#airconget_model_info) as cpv= and cpv_minor= parameters. The controller tries to match own version against reported by the conditioner; and uses lowest common demoninator. For example, with version set to 3.10 in the simulator: pv=3.10,cpv=3,cpv_minor=01 . This means it treats the simulated A/C as conforming to version 3.01, which it knows, despite a higher number has been reported. Based on this we can understand which versions can be seen in the wild.
 The following version numbers have been found to be recognized by BRP069B41: v0, v2, v3.00, v3.01, v3.20.
@@ -132,8 +132,8 @@ The following version numbers have been found to be recognized by BRP069B41: v0,
 * BRP068B41 polling loop: F2 F1 F3 F4 F5 F8 F9 F6 F7 FB FG FK FM FN FP FQ FS FT [sensor]
 * BRP068B41 sensor polling sequence: TBD
 
-FY00 is used to distinguish between v2 and v3 protocols (see [F8](#f8g8) description). v2 protocol units respond with NAK<BR>
-If model code, returned by [FC](#fc-command) is '0000' (the case on ATX20KV1B), FY00 command is skipped completely.
+FY00 is used to distinguish between v2 and v3 protocols (see [F8](#f8g8) description). v2 protocol units respond with NAK<br/>
+If model code, returned by [FC](#fcgc) is '0000' (the case on ATX20KV1B), FY00 command is skipped completely.
 
 ### Protocol version 3.00
 * **"F8" result:** "G8" '0' '2' 0x00 0x00
@@ -159,7 +159,7 @@ If model code, returned by [FC](#fc-command) is '0000' (the case on ATX20KV1B), 
 * **Reported BRP069B41 protocol version:** `pv=3.20,cpv=3,cpv_minor=20`
 * Known models: [FTXF\*\*D](https://github.com/revk/ESP32-Faikout/issues/408#issuecomment-2351006849), [FVXM\*\*?](https://github.com/revk/ESP32-Faikout/issues/408#issuecomment-2329743688), [FVXM\*\*A](https://github.com/revk/ESP32-Faikout/issues/408#issuecomment-2369694160)
 * BRP069B41 startup sequence: F2 F1 F3 F4 F5 F8 F9 F6 F7 FB FG FK FM FN FP FQ FS FT FC FY00 FY10 FY20 FU00 FU02 VS000M DJ5010 D70000
-* BRP069B41 polling loop: F2 F1 F3 F4 F5 F8 F9 F6 F7 FB FG FK FM FN FP FQ FS FT FU02 FU04 [sensor]<BR>
+* BRP069B41 polling loop: F2 F1 F3 F4 F5 F8 F9 F6 F7 FB FG FK FM FN FP FQ FS FT FU02 FU04 [sensor]<br/>
 * BRP069B41 sensor polling sequence: TBD
 * BRP069C41 startup sequence: F2 F1 F3 F4 F5 F8 F9 F6 F7 FB FG FK FM FN FP FQ FS FT FC FY00 FY10 FY20 FU00 FU02 VS000M Rd RL RH RN RI Ra RX FX00 FX10 FX20 FX30 FX40 FX50 FX60 FX70 FX80 Rz52 Rz72 FX90 FXA0 FXB0 FXC0 DY10 DY20
 
@@ -193,61 +193,61 @@ If model code, returned by [FC](#fc-command) is '0000' (the case on ATX20KV1B), 
 | [F2](#d2f2g2)     | G2       | 4              | Optional features                                      | Yes | Yes | Yes | Yes |
 | [F3](#d2f3g3)     | G3       | 4              | On/off timer. "Powerful" mode on some models (?)       | Yes | Yes | Yes | Yes |
 | [F4](#f4g4)       | G4       | 4              | Error status(?)                                        | Yes | Yes | Yes | Yes |
-| [F5](#d5f5g5)     | G5    | 4              | Swing, humidity setting                                | Yes | Yes | Yes | Yes | Supported values depend on optional features, see [F2](#d2f2g2)
-| [F6](#d6f6g6)     | G6    | 4              | Powerful, Comfort, Quiet, Streamer, Sensor modes' LED control | | Partial | Yes  | Yes | See description for protocol version details.
-| [F7](#d7f7g7)                | G7       | 4              | Demand mode, econo mode                                | No  | Yes | Yes | Yes
+| [F5](#d5f5g5)     | G5       | 4              | Swing, humidity setting                                | Yes | Yes | Yes | Yes | Supported values depend on optional features, see [F2](#d2f2g2)
+| [F6](#d6f6g6)     | G6       | 4              | Powerful, Comfort, Quiet, Streamer, Sensor modes' LED control | | Partial | Yes  | Yes | See description for protocol version details.
+| [F7](#d7f7g7)     | G7       | 4              | Demand mode, econo mode                                | No  | Yes | Yes | Yes
 | [F8](#f8g8)       | G8       | 4              | Protocol version (up to v2)                            | Yes | Yes | Rudimentary | Yes
-| [F9](#f9g9)       | G9       | 4              | Coarse indoor, outdoor temperature (℃), humidity (%)  | No  | Yes | Yes | Yes |
+| [F9](#f9g9)       | G9       | 4              | Coarse indoor, outdoor temperature (℃), humidity (%)   | No  | Yes | Yes | Yes |
 | FA                | GA       | 4              |                                                        | No  | Yes | Yes | No
 | FB                | GB       | 4              |                                                        | No  | Yes | Yes | Yes
-| [FC](#fc-command) | GC       | 4              | Model code                                             | No  | Yes | Yes | Yes | Only polled once. First byte appears to indicate unit size/capacity
+| [FC](#fcgc)       | GC       | 4              | Model code                                             | No  | Yes | Yes | Yes | Only polled once. First byte appears to indicate unit size/capacity
 | FG                | GG       | 4              | IR remote counter                                      | No  | Yes | Yes | Yes | increments on each IR command
-| [FK](#fk-command) | GK       | 4              | Optional features (v2+)                                | No  | Yes | Yes | Yes
+| [FK](#fkgk)       | GK       | 4              | Optional features (v2+)                                | No  | Yes | Yes | Yes
 | FL                | GL       | 4              |                                                        | No  | Yes |     |
 | FM                | GM       | 4              | Power consumption                                      | No  | Yes | Yes | Yes | 4 digit ASCII encoded hex number in reverse- indicates total Wh/10
-| [FN](#fn-command)     | GN   | 4              | ITELC. Some Daikin internal code.                  | No  | Yes | Yes | Yes
-| FP                    | GP   | 4              |                                                    | No  | Yes | Yes | Yes
-| FQ                    | GQ   | 4              |                                                    | No  | Yes | Yes | Yes
-| [FR](#fr-command)     | GR   | 4              | Louver position setting                            | No  | Yes | Yes | Yes
-| FS                    | GS   | 4              |                                                    | No  | Yes | Yes | Yes
-| [FT](#ft-command)     | GT   | 4              | Outdoor capacity, unconfirmed                      | No  | Yes | Yes | Yes
-| [FU00](#fu00-command) | GU00 | 32             | Optional v3+ features                              | No  | No  | >=v3.20 | >= v3.20 | Only polled once.
-| [FU02](#fu02-command) | GU02 | 32             | Allowed temperature ranges                         | No  | No  | Yes     | >= v3.01
-| [FU04](#fu04-command) | GU04 | 32             | Unknown                                            | No  | No  | >=v3.20 | >= v3.20 |
-| [FU05](#fu05-command) | GU05 | 32             | Model name                                         | No  | No  | >=v3.40 |
-| [FU15](#fu15-command) | GU05 | 32             | Production information                             | No  | No  | >=v3.40 |
-| [FU25](#fu25-command) | GU05 | 32             | Production order                                   | No  | No  | >=v3.40 |
-| [FU35](#fu35-command) | GU05 | 32             | Indoor unit production information                 | No  | No  | >=v3.40 |
-| [FU45](#fu45-command) | GU05 | 32             | Outdoor unit production information                | No  | No  | >=v3.40 |
-| FV                    | GV   |                | Unknown                                            | No ? | No ? | >= v3.01 ? | No  | Found by brute-forcing; tested on FTXF20D5V1B (v3.20), S22ZTES-W (v3.00) and ATX20K2V1B (v2)
-| FX00                  | GX00 | 2              | Unknown                                            | No  | No  | Optional | Yes
-| FX10                  | GX10 | 2              | Unknown                                            | No  | No  | Optional | Yes
-| FX20                  | GX20 | 4              | Unknown                                            | No  | No  | Optional | Yes
-| FX30                  | GX30 | 2              | Unknown                                            | No  | No  | Optional | Yes
-| FX40                  | GX40 | 2              | Unknown                                            | No  | No  | Optional | Yes
-| FX50                  | GX50 | 2              | Unknown                                            | No  | No  | Optional | Yes
-| FX60                  | GX60 | 4              | Unknown                                            | No  | No  | Optional | Yes
-| FX70                  | GX70 | 4              | Unknown                                            | No  | No  | Optional | Yes
-| FX80                  | GX80 | 4              | Unknown                                            | No  | No  | Optional | Yes
-| FX90                  | GX90 | 4              | Unknown                                            | No  | No  | Optional | Yes
-| FXA0                  | GXA0 | 4              | Unknown                                            | No  | No  | Optional | Yes
-| FXB0                  | GXB0 | 2              | Unknown                                            | No  | No  | Optional | Yes
-| FXC0                  | GXC0 | 2              | Unknown                                            | No  | No  | Optional | Yes
-| FXD0                  | GXD0 | 8              | Unknown                                            | No  | No  | Optional (>=3.40) | Yes
-| FXE0                  | GXE0 | 8              | Unknown                                            | No  | No  | Optional (>=3.40) | Yes
-| FXF0                  | GXF0 | 8              | Unknown                                            | No  | No  | Optional (>=3.40) | Yes
-| FX01                  | GX01 | 8              | Unknown                                            | No  | No  | Optional (>=3.40) | Yes
-| FX11                  | GX11 | 8              | Unknown                                            | No  | No  | Optional (>=3.40) | Yes
-| FX21                  | GX21 | 2              | Unknown                                            | No  | No  | Optional (>=3.40) | Yes
-| FX31                  | GX31 | 8              | Unknown                                            | No  | No  | Optional (>=3.40) | Yes
-| FX41                  | GX41 | 8              | Unknown                                            | No  | No  | Optional (>=3.40) | Yes
-| FX51                  | GX51 | 4              | Unknown                                            | No  | No  | Optional (>=3.40) | Yes
-| FX61                  | GX61 | 2              | Unknown                                            | No  | No  | Optional (>=3.40) | Yes
-| FX71                  | GX71 | 2              | Unknown                                            | No  | No  | Optional (>=3.40) | Yes
-| FX81                  | GX81 | 2              | Unknown                                            | No  | No  | Optional (>=3.40) | Yes
-| [FY00](#fy00-command) | GY00 | 4              | Protocol version (v3+)                             | No  | No  | Yes | Yes | Only polled once
-| [FY10](#fy10-command) | GY10 | 8              | Unknown                                            | No  | No  | Yes | Yes | Only polled once
-| [FY20](#fy20-command) | GY20 | 4              | Unknown                                            | No  | No  | Yes | Yes | Only polled once
+| [FN](#fngn)       | GN       | 4              | ITELC. Some Daikin internal code.                      | No  | Yes | Yes | Yes
+| FP                | GP       | 4              |                                                        | No  | Yes | Yes | Yes
+| FQ                | GQ       | 4              |                                                        | No  | Yes | Yes | Yes
+| [FR](#fr-command) | GR       | 4              | Louver position setting                                | No  | Yes | Yes | Yes
+| FS                | GS       | 4              |                                                        | No  | Yes | Yes | Yes
+| [FT](#ftgt)       | GT       | 4              | Outdoor capacity, unconfirmed                          | No  | Yes | Yes | Yes
+| [FU00](#fu00gu00) | GU00     | 32             | Optional v3+ features                                  | No  | No  | >=v3.20 | >= v3.20 | Only polled once.
+| [FU02](#fu02-command) | GU02 | 32             | Allowed temperature ranges                             | No  | No  | Yes     | >= v3.01
+| [FU04](#fu04-command) | GU04 | 32             | Unknown                                                | No  | No  | >=v3.20 | >= v3.20 |
+| [FU05](#fu05-command) | GU05 | 32             | Model name                                             | No  | No  | >=v3.40 |
+| [FU15](#fu15-command) | GU05 | 32             | Production information                                 | No  | No  | >=v3.40 |
+| [FU25](#fu25-command) | GU05 | 32             | Production order                                       | No  | No  | >=v3.40 |
+| [FU35](#fu35-command) | GU05 | 32             | Indoor unit production information                     | No  | No  | >=v3.40 |
+| [FU45](#fu45-command) | GU05 | 32             | Outdoor unit production information                    | No  | No  | >=v3.40 |
+| FV                    | GV   |                | Unknown                                                | No ? | No ? | >= v3.01 ? | No  | Found by brute-forcing; tested on FTXF20D5V1B (v3.20), S22ZTES-W (v3.00) and ATX20K2V1B (v2)
+| FX00                  | GX00 | 2              | Unknown                                                | No  | No  | Optional | Yes
+| FX10                  | GX10 | 2              | Unknown                                                | No  | No  | Optional | Yes
+| FX20                  | GX20 | 4              | Unknown                                                | No  | No  | Optional | Yes
+| FX30                  | GX30 | 2              | Unknown                                                | No  | No  | Optional | Yes
+| FX40                  | GX40 | 2              | Unknown                                                | No  | No  | Optional | Yes
+| FX50                  | GX50 | 2              | Unknown                                                | No  | No  | Optional | Yes
+| FX60                  | GX60 | 4              | Unknown                                                | No  | No  | Optional | Yes
+| FX70                  | GX70 | 4              | Unknown                                                | No  | No  | Optional | Yes
+| FX80                  | GX80 | 4              | Unknown                                                | No  | No  | Optional | Yes
+| FX90                  | GX90 | 4              | Unknown                                                | No  | No  | Optional | Yes
+| FXA0                  | GXA0 | 4              | Unknown                                                | No  | No  | Optional | Yes
+| FXB0                  | GXB0 | 2              | Unknown                                                | No  | No  | Optional | Yes
+| FXC0                  | GXC0 | 2              | Unknown                                                | No  | No  | Optional | Yes
+| FXD0                  | GXD0 | 8              | Unknown                                                | No  | No  | Optional (>=3.40) | Yes
+| FXE0                  | GXE0 | 8              | Unknown                                                | No  | No  | Optional (>=3.40) | Yes
+| FXF0                  | GXF0 | 8              | Unknown                                                | No  | No  | Optional (>=3.40) | Yes
+| FX01                  | GX01 | 8              | Unknown                                                | No  | No  | Optional (>=3.40) | Yes
+| FX11                  | GX11 | 8              | Unknown                                                | No  | No  | Optional (>=3.40) | Yes
+| FX21                  | GX21 | 2              | Unknown                                                | No  | No  | Optional (>=3.40) | Yes
+| FX31                  | GX31 | 8              | Unknown                                                | No  | No  | Optional (>=3.40) | Yes
+| FX41                  | GX41 | 8              | Unknown                                                | No  | No  | Optional (>=3.40) | Yes
+| FX51                  | GX51 | 4              | Unknown                                                | No  | No  | Optional (>=3.40) | Yes
+| FX61                  | GX61 | 2              | Unknown                                                | No  | No  | Optional (>=3.40) | Yes
+| FX71                  | GX71 | 2              | Unknown                                                | No  | No  | Optional (>=3.40) | Yes
+| FX81                  | GX81 | 2              | Unknown                                                | No  | No  | Optional (>=3.40) | Yes
+| [FY00](#fy00-command) | GY00 | 4              | Protocol version (v3+)                                 | No  | No  | Yes | Yes | Only polled once
+| [FY10](#fy10-command) | GY10 | 8              | Unknown                                                | No  | No  | Yes | Yes | Only polled once
+| [FY20](#fy20-command) | GY20 | 4              | Unknown                                                | No  | No  | Yes | Yes | Only polled once
 
 ## Data formats
 
@@ -285,39 +285,39 @@ ASCII character representing a setpoint temperature that a remote can send to th
 ## State setting (D\*) and state reading (F\*) commands and responses (G\*)
 Commands that start with F are mostly used for reading the settings of the indoor unit. They are sent without a payload. They respond with a message starting with G and the field "name", followed by the current configured value. Commands starting with D are usually for writing those same configuration values, with the same format. These do not get a reply, and are only acknowledged.
 
-| Link | Write  | Read | Resp. | Semantics                                | Note                                                                                                                            | Protocol support   |
-|------| ------ | ---- | ----- | ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- | ------------------ |
+| Link            | Write  | Read | Resp. | Semantics                                | Note                                                                                                                            | Protocol support   |
+| --------------- | ------ | ---- | ----- | ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- | ------------------ |
 | [link](#d1f1g1) | D1     | F1   | G1    | Mode and temperature control             |                                                                                                                                 | v0, v2, v3.0, v3.2 |
-| [link](#d2f2g2) | ~~D2~~ | F2   | G2    | Optional features support               | D2 is probably a stub.                                         | v0, v2, v3.0, v3.2 |
+| [link](#d2f2g2) | ~~D2~~ | F2   | G2    | Optional features support                | D2 is probably a stub.                                                                                                          | v0, v2, v3.0, v3.2 |
 | [link](#d3f3g3) | D3     | F3   | G3    | On/Off timer                             | F3 reads 4 bytes. D3 will accept 3 or 4 bytes, but the 4th value does not seem to get written. Purpose of the 4th byte unclear. | v0, v2, v3.0, v3.2 |
-| [link](#f4g4) |        | F4   | G4    | *Unknown*                                |                                                                                                                                 || v0, v2, v3.0, v3.2 |
-| [link](#d5f5g5) | D5     | F5   | G5    | Swing, humidity setting                  | Supported values depend on optional features, see [G2](#g2) | v0, v2, v3.0, v3.2 |
+| [link](#f4g4)   |        | F4   | G4    | *Unknown*                                |                                                                                                                                 | v0, v2, v3.0, v3.2 |
+| [link](#d5f5g5) | D5     | F5   | G5    | Swing, humidity setting                  | Supported values depend on optional features, see [G2](#g2)                                                                     | v0, v2, v3.0, v3.2 |
 | [link](#d6f6g6) | D6     | F6   | G6    | Special modes (Powerful, Streamer, etc.) |                                                                                                                                 | v2, v3.0, v3.2     |
 | [link](#d7f7g7) | D7     | F7   | G7    | Demand control, econo mode               | BRP069B41 initializes D7 on startup to known value "0000"                                                                       | v2, v3.0, v3.2     |
-| [link](#f8g8) |        | F8   | G8    | Protocol version (legacy)                | Units with protocol v3+ still report as v2 here. V3 compatible controllers also use "FY00".                                     | v0, v2, v3.0, v3.2 |
-| [link](#f9g9) |        | F9   | G9    | Coarse temperatures, humidity (%)        |                                                                                                                                 | v2, v3.0, v3.2     |
+| [link](#f8g8)   |        | F8   | G8    | Protocol version (legacy)                | Units with protocol v3+ still report as v2 here. V3 compatible controllers also use "FY00".                                     | v0, v2, v3.0, v3.2 |
+| [link](#f9g9)   |        | F9   | G9    | Coarse temperatures, humidity (%)        |                                                                                                                                 | v2, v3.0, v3.2     |
 
-| Write | Read | Resp. | Semantics                        | Note                                                                  | Protocol support |
-| ----- | ---- | ----- | -------------------------------- | --------------------------------------------------------------------- | ---------------- |
-|       | FA   | GA    | *Unknown*                        | Unused by BRP069B41, but units reply to it.                           | v2, v3.0, v3.2   |
-|       | FB   | GB    | *Unknown*                        |                                                                       | v2, v3.0, v3.2   |
-|       | FC   | GC    | Model code?                      | Only polled once. First byte appears to indicate unit size/capacity   | v2, v3.0, v3.2   |
-|       | FG   | GG    | IR remote counter                | Increments on each IR command                                         | v2, v3.0, v3.2   |
-| DH    |      |       | *Unknown*                        |                                                                       |                  |
-| DJ    |      |       | *Unknown*                        | Sent by BRP069B41 controller on startup, may be clock-related.        | v2, v3.0, v3.2   |
-|       | FK   | GK    | Optionnal features support (v2+) |                                                                       | v2, v3.0, v3.2   |
-| DL    | FL   | GL    | *Unknown*                        |                                                                       | v2, v3.0, v3.2   |
-|       | FM   | GM    | Lifetime energy consumption      | 4 digit ASCII encoded hex number in reverse- indicates total Wh/10    | v2, v3.0, v3.2   |
-|       | FN   | GN    | *Unknown*                        | Reported as "itelc" by get_monitordata, might be internal model code. | v2, v3.0, v3.2   |
-|       | FP   | GP    | *Unknown*                        |                                                                       | v2, v3.0, v3.2   |
-|       | FQ   | GQ    | *Unknown*                        |                                                                       | v2, v3.0, v3.2   |
-| DR    | FR   | GR    | Louver angle setting             |                                                                       | v2, v3.0, v3.2   |
-|       | FS   | GS    | *Unknown*                        |                                                                       | v2, v3.0, v3.2   |
-|       | FT   | GT    | *Unknown*                        | Potentially related to outdoor unit capacity                          | v2, v3.0, v3.2   |
-|       | FV   | GV    | *Unknown*                        | Found by brute-forcing, unused by BRP069B41                           | v2, v3.0, v3.2   |
+| Link            | Write | Read | Resp. | Semantics                        | Note                                                                  | Protocol support |
+| --------------- | ----- | ---- | ----- | -------------------------------- | --------------------------------------------------------------------- | ---------------- |
+|                 |       | FA   | GA    | *Unknown*                        | Unused by BRP069B41, but units reply to it.                           | v2, v3.0, v3.2   |
+|                 |       | FB   | GB    | *Unknown*                        |                                                                       | v2, v3.0, v3.2   |
+| [link](#fcgc)   |       | FC   | GC    | Model code?                      | Only polled once. First byte appears to indicate unit size/capacity   | v2, v3.0, v3.2   |
+|                 |       | FG   | GG    | IR remote counter                | Increments on each IR command                                         | v2, v3.0, v3.2   |
+| [link](#dh)     | DH    |      |       | *Unknown*                        |                                                                       |                  |
+| [link](#dj)     | DJ    |      |       | *Unknown*                        | Sent by BRP069B41 controller on startup, may be clock-related.        | v2, v3.0, v3.2   |
+| [link](#fkgk)   |       | FK   | GK    | Optionnal features support (v2+) |                                                                       | v2, v3.0, v3.2   |
+|                 | DL    | FL   | GL    | *Unknown*                        |                                                                       | v2, v3.0, v3.2   |
+|                 |       | FM   | GM    | Lifetime energy consumption      | 4 digit ASCII encoded hex number in reverse- indicates total Wh/10    | v2, v3.0, v3.2   |
+| [link](#fngn)   |       | FN   | GN    | *Unknown*                        | Reported as "itelc" by get_monitordata, might be internal model code. | v2, v3.0, v3.2   |
+|                 |       | FP   | GP    | *Unknown*                        |                                                                       | v2, v3.0, v3.2   |
+|                 |       | FQ   | GQ    | *Unknown*                        |                                                                       | v2, v3.0, v3.2   |
+| [link](#drfrgr) | DR    | FR   | GR    | Louver angle setting             |                                                                       | v2, v3.0, v3.2   |
+|                 |       | FS   | GS    | *Unknown*                        |                                                                       | v2, v3.0, v3.2   |
+| [link](#ftgt)   |       | FT   | GT    | *Unknown*                        | Potentially related to outdoor unit capacity                          | v2, v3.0, v3.2   |
+|                 |       | FV   | GV    | *Unknown*                        | Found by brute-forcing, unused by BRP069B41                           | v2, v3.0, v3.2   |
 
 ### D1/F1/G1
-Power, mode, temperature setpoint, and fan rates.
+Power, mode, temperature setpoint, and fan rates.<br/>
 Payload length: 4 characters
 
 | Byte | Description  | Values               |
@@ -335,7 +335,7 @@ Command D1 will acknowledge and apply the quiet ("B") fan setting, but command F
 
 ### D2/F2/G2
 #### D2
-Unknown. Since G2 data is read only it is probably a stub.
+Unknown. Since G2 data is read only it is probably a stub.<br/>
 Payload length: 1 character, even though G2 has a 4 character payload.
 
 | Byte | Description        | Values               |
@@ -343,26 +343,26 @@ Payload length: 1 character, even though G2 has a 4 character payload.
 | 0    | Unknown            | 0                    |
 
 #### G2
-Optional features support
+Optional features support<br/>
 Payload length: 4 bytes
 The G2 response are bitmasks. Omitted bits are always zero.
 
 | Byte | Bit | Description |
-| ---- | --- | ----------- |
-| 0    | 0   | Unknown. Set to 1 on CTXMxxRVMA, ignored by BRP069B41 |
-|      | 2   | Swing (any kind) is available |
-|      | 3   | Horizontal swing is available |
-|      | 4   | Shield bit (0x30) |
-|      | 5   | Shield bit (0x30) |
-| 1    | 0   | Unknown. Set to 1 on CTXMxxRVMA, ignored by BRP069B41 |
-|      | 1   | Always 1, unknown |
-|      | 3   | Unknown. Reflected by BRP069B41 in aircon/model_info. 0: type=C, 1: type=N |
-|      | 4   | Shield bit (0x30) |
-|      | 5   | Shield bit (0x30) |
-| 2    | 7   | Set to 1 by [DJ](#dj-command) command. Purpose is unknown. |
-| 3    | 1   | "Humidity" operation mode is available |
+| ---- | --- | --------------------------------------------------------------------------------- |
+| 0    | 0   | Unknown. Set to 1 on CTXMxxRVMA, ignored by BRP069B41                             |
+|      | 2   | Swing (any kind) is available                                                     |
+|      | 3   | Horizontal swing is available                                                     |
+|      | 4   | Shield bit (0x30)                                                                 |
+|      | 5   | Shield bit (0x30)                                                                 |
+| 1    | 0   | Unknown. Set to 1 on CTXMxxRVMA, ignored by BRP069B41                             |
+|      | 1   | Always 1, unknown                                                                 |
+|      | 3   | Unknown. Reflected by BRP069B41 in aircon/model_info. 0: type=C, 1: type=N        |
+|      | 4   | Shield bit (0x30)                                                                 |
+|      | 5   | Shield bit (0x30)                                                                 |
+| 2    | 7   | Set to 1 by [DJ](#dj) command. Purpose is unknown.                                |
+| 3    | 1   | "Humidity" operation mode is available                                            |
 |      | 4   | "Humidity" setting is available for additional operation modes (see matrix below) |
-|      | 7   | Always 1. Perhaps shield? |
+|      | 7   | Always 1. Perhaps shield?                                                         |
 
 #### Humidity Support
 Humidity settings availability matrix (reverse engineered from Daikin online controller app)
@@ -382,12 +382,12 @@ Support for humidity settings in [D5](#d5f5g5) when an s_humd bit is set:
 | 0          | Auto     | y   | y   | y        | y    | y          |
 | 1          | Cool     | y   | y   | y        | y    | y          |
 | 2          | Heat     | y   | y   | y        | y    | y          |
-| 3          | Fan      | -   | -   | -        | -    | -
+| 3          | Fan      | -   | -   | -        | -    | -          |
 | 4          | Dry      | y   | -   | y        | y    | y          |
 | 5          | Humidify | y   | -   | y        | y    | y          |
 
 ### D3/F3/G3
-On/off timers
+On/off timers<br/>
 Payload length: 4 bytes
 
 | Byte | Description | Values               |
@@ -406,13 +406,14 @@ On majority of units if the timer is disabled, the respective setting bytes are 
 According to commit [0c5f769894365d344012b36846f0b91023840d94](https://github.com/revk/ESP32-Faikout/commit/0c5f769894365d344012b36846f0b91023840d94) on some models bit 1 of byte 3 is used as "Powerful" mode flag. Those models apparently do not support [F6](#f6-command) command, but unfortunately there's no information on which exact model that is, and the v0 units tested so far exhibit no such behaviour. Given the above, that could be a mistake.
 
 ### F4/G4
-Unknown, serial interface error information.
+Unknown, serial interface error information.<br/>
 Payload length: 4 bytes
+
 * byte0: 0x30 ('0')
 * byte1: 0x00
 * byte2
-  * Bit 5: Conditioner internal error flag. If reported as 1, BRP069B41 only polls 4 commands F1-F3-F4-F2 and reports in /aircon/model_info:<br>
-ret=SERIAL IF FAILURE,err=252<br>
+  * Bit 5: Conditioner internal error flag. If reported as 1, BRP069B41 only polls 4 commands F1-F3-F4-F2 and reports in /aircon/model_info:<br/>
+ret=SERIAL IF FAILURE,err=252<br/>
 Experiments show, that once read, the bit resets to 0. It's not known which actions cause it to raise.
 * byte3: 0x30 ('0') or 0x00, probably depending on the protocol version
 
@@ -421,7 +422,7 @@ Values observed (FTXS**L, protocol v0):
 * `G4 0\x00\xA0\x00` (after resuming from power outage; reading immediately resets the value from `\xA0` to `\x80`)
 
 ### D5/F5/G5
-Louvre swing settings.
+Louvre swing settings.<br/>
 Payload length: 4 characters
 
 | Byte | Description      | Values                 |
@@ -434,8 +435,9 @@ Payload length: 4 characters
 There's [a sixth "Moisturising" humidity setting](https://planetaklimata.com.ua/instr/Daikin/Daikin_FTXZ-N_RXZ-N_Service_Manual_Eng.pdf#page=101) that is reported as [identical to the Off setting](https://github.com/revk/ESP32-Faikout/issues/700#issuecomment-3148597372) on units that have it. Also, the service manual states that the humidity setting corresponds to "Humidifies __or dehumidifies__ with high/moderate/low power", the meaning of that byte changes based on operation mode. See [G2](#g2) for supported mode combinations.
 
 ### D6/F6/G6
-Special modes settings.
+Special modes settings.<br/>
 Payload length: 4 characters
+
 The G2 response are bitmasks. Omitted bits are always zero.
 
 | Byte | Bit | Description        |
@@ -457,12 +459,12 @@ The G2 response are bitmasks. Omitted bits are always zero.
 
 D6 is optional for v2 conditioners. ATX20K2V1B does not support it, returning NAK.
 
-Set of available special modes is determined by [FU00](#fu00-command), which is only supported in protocol v3. Early protocol versions (tested on ATX20K2V1B, also reported for FTXS series, which is known to be v0) support F6 too, but only report "Powerful" mode. Those conditioners also appear not to support respective D6 control command. Therefore Faikout currently has no way of controlling special modes on those models. It's unknown whether they can be controlled over S21 protocol in principle.
+Set of available special modes is determined by [FU00](#fu00gu00), which is only supported in protocol v3. Early protocol versions (tested on ATX20K2V1B, also reported for FTXS series, which is known to be v0) support F6 too, but only report "Powerful" mode. Those conditioners also appear not to support respective D6 control command. Therefore Faikout currently has no way of controlling special modes on those models. It's unknown whether they can be controlled over S21 protocol in principle.
 
 Commit [0c5f769894365d344012b36846f0b91023840d94](https://github.com/revk/ESP32-Faikout/commit/0c5f769894365d344012b36846f0b91023840d94) suggests that some models don't support this command at all. If such a case "Powerful" mode flag would come from [F3](#command_f3). Unfortunately information on which A/C model exhibits this behavior has been lost.
 
 ### D7/F7/G7
-“Econo” and demand settings.
+“Econo” and demand settings.<br/>
 Payload length: 4 characters
 
 | Byte | Description | Values                 |
@@ -475,14 +477,14 @@ Payload length: 4 characters
 Demand control limits a system's power consumption to a given percentage. On units that don't support demand control, a value of 100% should be assumed so the resulting ASCII value is '0'.
 
 ### F8/G8
-Protocol version (old, prior to v3). See [Protocol Versions](#protocol-versions) for more details.
+Protocol version (old, prior to v3). See [Protocol Versions](#protocol-versions) for more details.<br/>
 Payload length: 4 characters
 
 | Byte | Description    | Values               |
 | ---- | -------------- | -------------------- |
 | 0    | Demand         | 0                    |
 | 1    | Version Number | ASCII digit. Reported in [/aircon/get_model_info](../Daikin-online-controller-reverse-engineering#airconget_model_info) as pv=`. v0 conditioners may just report 0x00 here (seen in [FTXS50G](https://github.com/revk/ESP32-Faikout/issues/408#issuecomment-2329528749)), but experiments on BRP0690B41 show that there's no difference; the controller most likely masks shield bits out using "value & ~0x30". |
-| 2, 3  | Unknown       | Only seen 0x00 (in ATX20K2V1B, real v2 protocol), or ASCII '0' (in v3 conditioners). Also seems to be ignored by Daikin controller. |
+| 2-3  | Unknown       | Only seen 0x00 (in ATX20K2V1B, real v2 protocol), or ASCII '0' (in v3 conditioners). Also seems to be ignored by Daikin controller. |
 
 This command only reports real version number prior to v3. v3 protocol froze F8 response to '0200' ASCII (which stands for v2) and superseded this command by [FY00](#fy00-command). Daikin controller distinguishes between protocol versions by probing for FY00 command, which is not recognized and returns NAK prior to v3.
 
@@ -495,7 +497,7 @@ Below is a table of known responses for `F8`:
 | `0x30` **`0x00`** `0x00` `0x00` | **0**       | [1](https://github.com/revk/ESP32-Faikout/issues/408#issuecomment-2302695309), [2](https://github.com/revk/ESP32-Faikout/issues/408#issuecomment-2313071951) |
 
 ### F9/G9
-Coarse indoor, outdoor temperature (℃), humidity (%)
+Coarse indoor, outdoor temperature (℃), humidity (%)<br/>
 Payload length: 4 characters
 
 | Byte | Description         | Values                           |
@@ -509,113 +511,112 @@ The values are all rounded down to their granularity.
 
 e.g. `0xac:aa:4e:30` 22C inside, 21C outside, 30% humidity [1](https://github.com/revk/ESP32-Faikout/issues/408#issuecomment-2294876858)
 
-### DH command
-The DH command is unknown.
+### FC/GC
+Model code<br/>
+Payload length: 4 characters
 
-| Pos | Description        | Values               |
-| --- | ------------------ | -------------------- |
-| 1   | Unknown            | 1       |
-| 2   | Unknown            | 1       |
-| 3   | Unknown            | 0       |
-| 4   | Unknown            | 0       |
-
-### DJ command
-Purpose unknown<br>
-Payload length: 4 bytes<br>
-
-This command is send by BRP069B41 controller on startup. The payload is sometimes '2010' and sometimes '2030' ASCII. The effect is the following:
-1. Byte 2 bit 7 in [F2](#d2f2g2) is set to 1
-2. Byte 3 in [F3](#d3f3g3) is changed from 0x00 to 0x30
-
-## Query commands
-The following commands have no payload, when sent to the conditioner. They are used to query various values, and produce a response, whose body contains values requested
-
-### DR command
-Set louver angle
-Payload length: 4 bytes<br>
-
-* byte 0
-  ASCII character. Louver position to set. Values are the same as per [FR](#fr-command) byte 0. Writing '?' turns on vertical swing (at least on my ATX20K2V1B, equivalent to sending [D5](#d5f5-commands) with respective value); and writing '0' stops the swing (it it was on), leaving the louver where it was (equivalent to disabling swing via `D5`).
-* byte 1 - 3 - have only seen '0's, look like reserved.
-
-## State reading commands (F*)
-
-### FC command
 > [!TIP]
 > Return values for this command are tracked on the [Model Codes](https://github.com/revk/ESP32-Faikout/wiki/Model-codes/) page.
-
-Response code: GC, payload length: 4 bytes
 
 Payload is 4 ASCII characters in reverse order (byte3 to byte0), which are reported as model= in [/aircon/get_model_info](../Daikin-online-controller-reverse-engineering#airconget_model_info). The controller by itself does not seem to do anything with this string, just pass.
 
 The model code always looks like a hexadecimal number, nothing like customer-visible model code, printed on the label. This is most likely Daikin's internal model number, which can be looked up in some proprietary database.
 
-### FK command
-Query extra optional features [protocol v2]<br>
-Response code: GK, payload length: 4 bytes
-* byte0
-  * bit 0 - Unknown. Reported as acled= value by BRP069B41 in [/aircon/get_model_info](../Daikin-online-controller-reverse-engineering#airconget_model_info)
-  * bit 1 - Zero
-  * bit 2 -
-  * bit 3 - "Laundry" operation mode is available.
-  * bit 4 - Shield bit (0x30)
-  * bit 5 - Shield bit (0x30)
-  * bit 6 -
-  * bit 7 -
-* byte1
-  * bit 0 - Unknown. Reported as elec= value by BRP069B41 in [/aircon/get_model_info](../Daikin-online-controller-reverse-engineering#airconget_model_info)
-  * bit 1 - Zero
-  * bit 2 - Reported as temp_rng= value by BRP069B41 in [/aircon/get_model_info](../Daikin-online-controller-reverse-engineering#airconget_model_info). Used by Japanese controllers to select between the two temperature ranges.
-  * bit 3 - Reported as m_dtct= value by BRP069B41 in [/aircon/get_model_info](../Daikin-online-controller-reverse-engineering#airconget_model_info). Probably "motion detector" AKA "Intelligent eye" availability
-  * bit 4 - Shield bit (0x30)
-  * bit 5 - Shield bit (0x30)
-  * bit 6 - Unknown. Reported 1 by FTXF20D5V1B
-  * bit 7 - Zero
-* byte2
-  * bit 0 - Unknown. Reported as "ac_dst=" value by BRP069B41 in [/aircon/get_model_info](../Daikin-online-controller-reverse-engineering#airconget_model_info): 0 => ac_dst=jp; 1 => ac_dst=--
-  * bit 1 - Indicates simple "Humidify" mode implementation. When set to 1, humidity setting is not available regardless of respective F2 bits; and BRP069B41 reports s_humd=16 in [/aircon/get_model_info](../Daikin-online-controller-reverse-engineering#airconget_model_info)
-  * bit 2 - Fan controls available. When set to 0, swing bits in F2 response are ignored; and neither fan speed nor swing controls are available in "Daikin online controller" app.
-  * bit 3 - Unknown. Reported as "disp_dry=" value by BRP069B41 in [/aircon/get_model_info](../Daikin-online-controller-reverse-engineering#airconget_model_info)
-  * bit 4 - Shield bit (0x30)
-  * bit 5 - Shield bit (0x30)
-  * bit 6 - Zero
-  * bit 7 - Zero
-* byte3
-  * bit 0 - Demand mode if available. Daikin controller ignores this bit in protocol <= 2
+### DH
+Unknown.<br/>
+Payload length: 4 characters
 
-### FN command
-ITELC, whatever that means. Perhaps related to the [Intelligent Touch Controller](https://daikincomfort.com/products/commercial-systems/commercial-controls/intelligent-touch-controller-(itc)) product.<br>
-Response code: GN, payload length: 4 bytes<br>
+| Byte | Description | Values |
+| ---- | ----------- | ------ |
+| 0    | Unknown     | 1      |
+| 1    | Unknown     | 1      |
+| 2    | Unknown     | 0      |
+| 3    | Unknown     | 0      |
+
+### DJ
+Unknown<br/>
+Payload length: 4 characters
+
+This command is send by BRP069B41 controller on startup. The payload is sometimes '2010' and sometimes '2030' ASCII. The effect is the following:
+1. Byte 2 bit 7 in [F2](#d2f2g2) is set to 1
+2. Byte 3 in [F3](#d3f3g3) is changed from 0x00 to 0x30
+
+### FK/GK
+Query extra optional features [protocol v2]<br/>
+Payload length: 4 bytes
+
+The GK response are bitmasks. Omitted bits are always zero.
+
+| Byte | Bit | Description        |
+| ---- | --- | ------------------ |
+| 0    | 0   | Unknown. Reported as acled= value by BRP069B41 in [/aircon/get_model_info](../Daikin-online-controller-reverse-engineering#airconget_model_info) |
+|      | 2   |                    |
+|      | 3   | "Laundry" operation mode is available. |
+|      | 4   | Shield bit (0x30)  |
+|      | 5   | Shield bit (0x30)  |
+|      | 6   |                    |
+|      | 7   |                    |
+| 1    | 0   | Unknown. Reported as elec= value by BRP069B41 in [/aircon/get_model_info](../Daikin-online-controller-reverse-engineering#airconget_model_info) |
+|      | 2   | Reported as temp_rng= value by BRP069B41 in [/aircon/get_model_info](../Daikin-online-controller-reverse-engineering#airconget_model_info). Used by Japanese controllers to select between the two temperature ranges. |
+|      | 3   | Reported as m_dtct= value by BRP069B41 in [/aircon/get_model_info](../Daikin-online-controller-reverse-engineering#airconget_model_info). Probably "motion detector" AKA "Intelligent eye" availability |
+|      | 4   | Shield bit (0x30)  |
+|      | 5   | Shield bit (0x30)  |
+|      | 6   | Unknown. Reported 1 by FTXF20D5V1B |
+| 2    | 0   | Unknown. Reported as "ac_dst=" value by BRP069B41 in [/aircon/get_model_info](../Daikin-online-controller-reverse-engineering#airconget_model_info): 0 => ac_dst=jp; 1 => ac_dst=-- |
+|      | 1   | Indicates simple "Humidify" mode implementation. When set to 1, humidity setting is not available regardless of respective F2 bits; and BRP069B41 reports s_humd=16 in [/aircon/get_model_info](../Daikin-online-controller-reverse-engineering#airconget_model_info) |
+|      | 2   | Fan controls available. When set to 0, swing bits in F2 response are ignored; and neither fan speed nor swing controls are available in "Daikin online controller" app. |
+|      | 3   | Unknown. Reported as "disp_dry=" value by BRP069B41 in [/aircon/get_model_info](../Daikin-online-controller-reverse-engineering#airconget_model_info) |
+|      | 4   | Shield bit (0x30)  |
+|      | 5   | Shield bit (0x30)  |
+| 3    | 0   | Demand mode if available. Daikin controller ignores this bit in protocol <= 2 |
+|      | 1   |                    |
+|      | 2   |                    |
+|      | 3   |                    |
+|      | 4   | Shield bit (0x30)  |
+|      | 5   | Shield bit (0x30)  |
+|      | 6   |                    |
+|      | 7   |                    |
+
+### FN/GN
+ITELC, whatever that means. Perhaps related to the [Intelligent Touch Controller](https://daikincomfort.com/products/commercial-systems/commercial-controls/intelligent-touch-controller-(itc)) product.<br/>
+Payload length: 4 characters
+
 4 bytes of the payload are displayed by BRP069B41 in reversed order as itelc= parameter in [/aircon/get_monitordata](Daikin-online-controller-reverse-engineering#airconget_monitordata). The exact meaning of this isn't known; "ITELC" isn't mentioned anywhere on the web and in service manuals. Some internal code.
 
-### FR command
-Louver angle setting<br>
-Response code: GR, payload length: 4 bytes
-* byte 0 - ASCII character; reflects the requested louver angle setting:
-  * '?' - Swing is active, no constant setting
-  * '0' - Default position. Also reported on units, which don't support manual angle setting.
-  * '1' - '5' - Manual setting in order: Upper position, high middle position, middle position, low middle position, lower position
-* bytes 1 - 3 - always '0' ASCII, reserved.
+### DR/FR/GR
+Louver angle setting<br/>
+Payload length: 4 characters
 
-### FT command
-Thought to be outdoor unit capacity in indoor head units, though unconfirmed.<br>
-Response code: GT, payload length: 1 byte
-* byte 0 - ASCII number
+| Byte | Description  | Values |
+| ---- | ------------ | ------ |
+| 0    | Louvre angle | ?: Swing is active, no constant setting<br/>0: Default position. Also reported on units which don't support manual angle setting.<br/>1: Upper position<br/>2: high middle position<br/>3: Middle position<br/>4: Low middle position<br/>5: Lower position|
+| 1    | Unknown      | 0      |
+| 2    | Unknown      | 0      |
+| 3    | Unknown      | 0      |
 
-As this is read in the Daikin controller polling loop it could be dynamic and reflect the number of currently communicating indoor units. Does not seem to correspond to capacity in tons/BTUs/kWs.
+Writing '?' turns on vertical swing (at least on my ATX20K2V1B, equivalent to sending [D5](#d5f5g5) with respective value); and writing '0' stops the swing (it it was on), leaving the louver where it was (equivalent to disabling swing via `D5`).
+
+### FT/GT
+Thought to be outdoor unit capacity in indoor head units, though unconfirmed.<br/>
+Payload length: 4 characters
+
+Number in reverse ASCII. As this is read in the Daikin controller polling loop it could be dynamic and reflect the number of currently communicating indoor units. Does not seem to correspond to capacity in tons/BTUs/kWs.
 
 ## Extension field reading commands "U" (FU\*\*)
 
-### FU00 command
-Special modes availability flags
-Response code: GU00, payload length: 32 bytes<br>
-* byte 0 - "Powerful" mode availability flag. 0x33 - enabled, 0x30 - disabled
-* byte 1 - "Econo" mode availability flag. 0x33 - enabled, 0x30 - disabled<br>
-* byte 3 - unknown. Set to 0x33 (enabled) on FTXF20D5V1B, but no mode_info flag was found.
-* byte 3 - unknown
-* byte 4 - unknown. Set to 0x33 (enabled) on FTXF20D5V1B, but no mode_info flag was found.
-* byte 5 - "Streamer" mode availability flag. 0x33 - enabled, 0x30 - disabled
-* the rest - unknown, could be reserved.
+### FU00/GU00
+Special modes availability flags<br/>
+Payload length: 32 bytes
+
+| Byte | Description | Values                                                                   |
+| ---- | ----------- | ------------------------------------------------------------------------ |
+| 0    | Powerful    | `0x33`: "Powerful" mode available<br/>`0x30`: Unavailable                |
+| 1    | Econo       | `0x33`: "Econo" mode available<br/>`0x30`: Unavailable                   |
+| 2    | Unknown     | Set to `0x33` (enabled) on FTXF20D5V1B, but no mode_info flag was found. |
+| 3    | Unknown     |                                                                          |
+| 4    | Unknown     | Set to `0x33` (enabled) on FTXF20D5V1B, but no mode_info flag was found. |
+| 5    | Streamer    | `0x33`: "Streamer" mode available<br/>`0x30`: Unavailable                |
+| 6-31 | Unknown     | Could be reserved                                                        |
 
 Bytes 0, 1 and 5 effectively make up a bitmask, which is reported by Daikin controller as en_spmode= value in [/aircon/get_model_info](Daikin-online-controller-reverse-engineering#airconget_model_info).
 
@@ -624,10 +625,11 @@ Apparently 0x30 and 0x33 are the only legitimate byte values for this command. E
 Example payload from FTXF20D5V1B: 0x33 0x33 0x33 0x30 0x33 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30 0x30
 
 ### FU02 command
-Temperature limits<br>
-Response code: GU00, payload length: 32 bytes<br>
+Temperature limits<br/>
+Response code: GU00, payload length: 32 bytes
+
 * byte 0 - unknown
-* byte 1 - Unknown, also looks like temperature limit. Reported by Daikin controller as atlmt_l= in [/aircon/get_model_info](Daikin-online-controller-reverse-engineering#airconget_model_info) if enabled by byte 0 bit 6 of [FK](#fk-command) command. Valid values are from 0xA0 to 0xB0 (inclusive); the value is determined as: atlmt_l = (byte - 0xA0) / 2.0. This yields range from 0 to 8.0. If byte value is outside of the valid range, the atlmt_l parameter value defaults to zero.
+* byte 1 - Unknown, also looks like temperature limit. Reported by Daikin controller as atlmt_l= in [/aircon/get_model_info](Daikin-online-controller-reverse-engineering#airconget_model_info) if enabled by byte 0 bit 6 of [FK](#fkgk) command. Valid values are from 0xA0 to 0xB0 (inclusive); the value is determined as: atlmt_l = (byte - 0xA0) / 2.0. This yields range from 0 to 8.0. If byte value is outside of the valid range, the atlmt_l parameter value defaults to zero.
 * byte 2 - Minimum allowed temperature for Heat mode. Reported by Daikin controller as hmlmt_l= in [/aircon/get_model_info](Daikin-online-controller-reverse-engineering#airconget_model_info). Valid values are from 0x30 to 0x6F (inclusive); the value is determined as: hmlmt_l = (byte - 0x30) / 2.0 + 10.0. This yields range from 10.0 to 41.5 . If byte value is outside of the valid range, the hmlmt_l parameter is not present.
 * byte 3 - unknown
 * byte 4 - unknown
@@ -636,53 +638,54 @@ Response code: GU00, payload length: 32 bytes<br>
 Example payload from FTXF20D5V1B: 0xA0, 0xA0, 0x30 ,0x31, 0x30, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF.
 
 ### FU04 command
-Unknown<br>
-Response code: GU04, payload length: 32 bytes<br>
-Seems to contain very long hexadecimal value, which slowly increases over time. The A/C has been turned off.<br>
-Example payloads from FTXF20D5V1B:<BR>
-0x36, 0x43, 0x37, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF - non-FF bytes read as 00000000000007C6 (assuming inversion)<BR>
+Unknown<br/>
+Response code: GU04, payload length: 32 bytes
+
+Seems to contain very long hexadecimal value, which slowly increases over time. The A/C has been turned off.<br/>
+Example payloads from FTXF20D5V1B:<br/>
+0x36, 0x43, 0x37, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF - non-FF bytes read as 00000000000007C6 (assuming inversion)<br/>
 0x30, 0x44, 0x37, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF - 00000000000007D0
 
 ### FU05 command
-Model name<br>
-Response code: GU05, payload length: 32 bytes<br>
-Contains conditioner model name, spelled in ASCII, not backwards. The actual string length is 22 bytes; remaining 10 bytes are filled with 0xFF<br>
-Example payload from FTXA35C2V1B:<br>
-0x46 0x54 0x58 0x41 0x33 0x35 0x43 0x32 0x56 0x31 0x42 0x53 0x20 0x20 0x20 0x20 0x20 0x20 0x20 0x20 0x20 0x20 0xFF 0xFF 0xFF 0xFF 0xFF 0xFF 0xFF 0xFF 0xFF 0xFF<BR>
+Model name<br/>
+Response code: GU05, payload length: 32 bytes<br/>
+Contains conditioner model name, spelled in ASCII, not backwards. The actual string length is 22 bytes; remaining 10 bytes are filled with 0xFF<br/>
+Example payload from FTXA35C2V1B:<br/>
+0x46 0x54 0x58 0x41 0x33 0x35 0x43 0x32 0x56 0x31 0x42 0x53 0x20 0x20 0x20 0x20 0x20 0x20 0x20 0x20 0x20 0x20 0xFF 0xFF 0xFF 0xFF 0xFF 0xFF 0xFF 0xFF 0xFF 0xFF<br/>
 On some units the response appears to be all spaces: https://github.com/revk/ESP32-Faikout/issues/408#issuecomment-2395086066
 
 ### FU15 command
-Production information<br>
-bytes 0..3 - Production site? Looks like some Daikin internal code. Reported as prod_site= by [/aircon/get_model_info](Daikin-online-controller-reverse-engineering#airconget_monitordata)<br>
-bytes 4..9 - Production line? Reported as prod_line= by [/aircon/get_model_info](Daikin-online-controller-reverse-engineering#airconget_monitordata)<br>
-byte 10 - Unknown<br>
+Production information<br/>
+bytes 0..3 - Production site? Looks like some Daikin internal code. Reported as prod_site= by [/aircon/get_model_info](Daikin-online-controller-reverse-engineering#airconget_monitordata)<br/>
+bytes 4..9 - Production line? Reported as prod_line= by [/aircon/get_model_info](Daikin-online-controller-reverse-engineering#airconget_monitordata)<br/>
+byte 10 - Unknown<br/>
 bytes 11..31 - Unused ROM space, contain 0xFF
 
 ### FU25 command
-Production order<br>
-bytes 0..14 - Production order? Reported as prod_order= by [/aircon/get_model_info](Daikin-online-controller-reverse-engineering#airconget_monitordata)<br>
+Production order<br/>
+bytes 0..14 - Production order? Reported as prod_order= by [/aircon/get_model_info](Daikin-online-controller-reverse-engineering#airconget_monitordata)<br/>
 bytes 15..31 - Unused ROM space, contain 0xFF
 
 ### FU35 command
 
-Perhaps indoor unit production information. It is known that Onecta is capable of displaying indoor and outdoor unit data, but i (Sonic-Amiga) was unable to make BRP069C41 controller working with S21 protocol; so unable to verify Onecta's interpretation of the data.<br>
+Perhaps indoor unit production information. It is known that Onecta is capable of displaying indoor and outdoor unit data, but i (Sonic-Amiga) was unable to make BRP069C41 controller working with S21 protocol; so unable to verify Onecta's interpretation of the data.<br/>
 
-bytes 0..1 - Reported as prod_inp_site= by [/aircon/get_model_info](Daikin-online-controller-reverse-engineering#airconget_monitordata)<br>
-byte 2 - Reported as prod_inp_base= by [/aircon/get_model_info](Daikin-online-controller-reverse-engineering#airconget_monitordata)<br>
-byte 3 - Reported as prod_inp_dev= by [/aircon/get_model_info](Daikin-online-controller-reverse-engineering#airconget_monitordata)<br>
-bytes 4..11 - Reported as prod_inp_mdate= by [/aircon/get_model_info](Daikin-online-controller-reverse-engineering#airconget_monitordata)<br>
-bytes 12..23 - Reported as prod_inp_serial= by [/aircon/get_model_info](Daikin-online-controller-reverse-engineering#airconget_monitordata)<br>
+bytes 0..1 - Reported as prod_inp_site= by [/aircon/get_model_info](Daikin-online-controller-reverse-engineering#airconget_monitordata)<br/>
+byte 2 - Reported as prod_inp_base= by [/aircon/get_model_info](Daikin-online-controller-reverse-engineering#airconget_monitordata)<br/>
+byte 3 - Reported as prod_inp_dev= by [/aircon/get_model_info](Daikin-online-controller-reverse-engineering#airconget_monitordata)<br/>
+bytes 4..11 - Reported as prod_inp_mdate= by [/aircon/get_model_info](Daikin-online-controller-reverse-engineering#airconget_monitordata)<br/>
+bytes 12..23 - Reported as prod_inp_serial= by [/aircon/get_model_info](Daikin-online-controller-reverse-engineering#airconget_monitordata)<br/>
 bytes 24..31 - Unused ROM space, contain 0xFF
 
 ### FU45 command
 
-Perhaps outdoor unit production information. Similar to the above<br>
+Perhaps outdoor unit production information. Similar to the above<br/>
 
-bytes 0..1 - Reported as prod_outp_site= by [/aircon/get_model_info](Daikin-online-controller-reverse-engineering#airconget_monitordata)<br>
-byte 2 - Reported as prod_outp_base= by [/aircon/get_model_info](Daikin-online-controller-reverse-engineering#airconget_monitordata)<br>
-byte 3 - Reported as prod_outp_dev= by [/aircon/get_model_info](Daikin-online-controller-reverse-engineering#airconget_monitordata)<br>
-bytes 4..11 - Reported as prod_outp_mdate= by [/aircon/get_model_info](Daikin-online-controller-reverse-engineering#airconget_monitordata)<br>
-bytes 12..23 - Reported as prod_outp_serial= by [/aircon/get_model_info](Daikin-online-controller-reverse-engineering#airconget_monitordata)<br>
+bytes 0..1 - Reported as prod_outp_site= by [/aircon/get_model_info](Daikin-online-controller-reverse-engineering#airconget_monitordata)<br/>
+byte 2 - Reported as prod_outp_base= by [/aircon/get_model_info](Daikin-online-controller-reverse-engineering#airconget_monitordata)<br/>
+byte 3 - Reported as prod_outp_dev= by [/aircon/get_model_info](Daikin-online-controller-reverse-engineering#airconget_monitordata)<br/>
+bytes 4..11 - Reported as prod_outp_mdate= by [/aircon/get_model_info](Daikin-online-controller-reverse-engineering#airconget_monitordata)<br/>
+bytes 12..23 - Reported as prod_outp_serial= by [/aircon/get_model_info](Daikin-online-controller-reverse-engineering#airconget_monitordata)<br/>
 bytes 24..31 - Unused ROM space, contain 0xFF
 
 
@@ -692,24 +695,24 @@ Returned as "gx\*\*" by [/aircon/get_monitordata](https://github.com/revk/ESP32-
 ## Extension field reading commands "Y" (FY\*\*)
 
 ### FY00 command
-Protocol version (v3 and beyond)<br>
+Protocol version (v3 and beyond)<br/>
 Response code: GY00, payload length: 4 bytes
 * bytes 0,1: Protocol version minor as inverted ASCII
 * bytes 2,3: Protocol version major as inverted ASCII
-Example: response '0230' stands for protocol version 3.20<br>
+Example: response '0230' stands for protocol version 3.20<br/>
 For protocols version below 3 this command isn't supported and returns NAK; in this case old [F8](#f8g8) is used. In at least one instance, a v0 unit ACKed with `47:00:00:00:00:00`, despite seemingly unsupported.
 
 ### FY10 command
-Unknown<br>
+Unknown<br/>
 Response code: GY00, payload length: 8 bytes
-The returned value is an 8-byte hexadecimal string of unknown purpose. Could be conditioner firmware's git hash.<br>
+The returned value is an 8-byte hexadecimal string of unknown purpose. Could be conditioner firmware's git hash.<br/>
 BRP069B41 controller only queries this command once in lifetime. Therefore it clearly has to do with A/C identification.
 Example payload from FTXF20D5V1B: {'A', '8', 'D', '3', '6', '6', '6', 'F'}
 
 ### FY20 command
-Unknown<br>
+Unknown<br/>
 Response code: GY20, payload length: 4 bytes
-The returned value is an 4-byte hexadecimal string of unknown purpose.<br>
+The returned value is an 4-byte hexadecimal string of unknown purpose.<br/>
 BRP069B41 controller only queries this command once in lifetime. Therefore it clearly has to do with A/C identification.
 Example payload from FTXF20D5V1B: {'E', '4', '0', '2'}
 
@@ -726,7 +729,7 @@ These don't seem to change across protocol versions, so version support is omitt
 | RC                | SC   | Temperature set point             | Signed decimal number, **no decimals**, in Celcius                                                                                                                | "SC120+"      | 21°C    |
 | RD                | SD   | On timer setting                  |                                                                                                                                                                   |               |         |
 | RE                | SE   | Off timer setting                 |                                                                                                                                                                   |               |         |
-| [RF](#rf-command) | SF   | Louvre swing settings             | Same info as [F5](#d5f5-commands)                                        | "SF1F"        | Vertical swing |
+| [RF](#rf-command) | SF   | Louvre swing settings             | Same info as [F5](#d5f5g5)                                                                                                                                        | "SF1F"        | Vertical swing |
 | RG                | SG   | Fan setting                       | Seems to always follow "F1", except for "Quiet fan" mode, which F1 reports the same as "Auto fan" mode.                                                           | "SGB"         | Quiet   |
 | [RH](#rh-command) | SH   | Indoor temperature                | Signed decimal number, one decimal, in Celcius                                                                                                                    | "SH562+"      | 26.5°C  |
 | [RI](#ri-command) | SI   | Indoor heat exchanger temperature | Signed decimal number, one decimal, in Celcius                                                                                                                    | "SI572+"      | 27.5°C  |
@@ -743,38 +746,38 @@ These don't seem to change across protocol versions, so version support is omitt
 | Rg                | Sg   | Compressor on/off                 | Either "Sg0" or "Sg1". Unknown if it registers when the compressor switches off before defrosting.                                                                | "Sg1"         | Online  |
 
 ### RF command
-Swing settings<br>
-Response code: SF, payload length: 2 bytes<br>
-Payload format: ASCII hex bytes. Byte 0 has the same coding as F5/G5: '0' - Off, '1' - Vertical, '2' - Horizontal, '7' - Both. Byte 1 is '0' when Off and 'F' when any are on.<br>
+Swing settings<br/>
+Response code: SF, payload length: 2 bytes<br/>
+Payload format: ASCII hex bytes. Byte 0 has the same coding as F5/G5: '0' - Off, '1' - Vertical, '2' - Horizontal, '7' - Both. Byte 1 is '0' when Off and 'F' when any are on.<br/>
 
 ### RH command
-Home temperature<br>
-Response code: SH, payload length: 4 bytes<br>
-Payload format: signed ASCII in reverse order with one decimal place implied. Example: '123+' would stand for +32.1 C<BR>
+Home temperature<br/>
+Response code: SH, payload length: 4 bytes<br/>
+Payload format: signed ASCII in reverse order with one decimal place implied. Example: '123+' would stand for +32.1 C<br/>
 
 ### RI command
 Inlet temperature
-Response code: SI, payload length: 4 bytes<br>
-Payload format: signed ASCII in reverse order with one decimal place implied. Example: '123+' would stand for +32.1 C<BR>
+Response code: SI, payload length: 4 bytes<br/>
+Payload format: signed ASCII in reverse order with one decimal place implied. Example: '123+' would stand for +32.1 C<br/>
 
 ### RL command
-Fan speed (RPM)<BR>
+Fan speed (RPM)<br/>
 
 ### RN command
-Louver angle<BR>
-Response code: SN, payload length: 4 bytes<br>
+Louver angle<br/>
+Response code: SN, payload length: 4 bytes<br/>
 Payload formart: signed ASCII in reverse, the same as temperature. On my ATXF20 with swing on i observed the value changing from +000 to +090 and back.
 
 ### RX command
-Target temperature<br>
-Response code: SX, payload length: 4 bytes<br>
-Payload format: signed ASCII in reverse order with one decimal place implied. Example: '123+' would stand for +32.1 C<BR>
+Target temperature<br/>
+Response code: SX, payload length: 4 bytes<br/>
+Payload format: signed ASCII in reverse order with one decimal place implied. Example: '123+' would stand for +32.1 C<br/>
 Temp. the indoor unit is actually trying to match, accounts for any powerful mode or intelligent eye modifiers or similar (heuristics are detailled in [service manuals][^ftxslv_service_man])
 
 ### Ra command
 Outside temperature
-Response code: Sa, payload length: 4 bytes<br>
-Payload format: signed ASCII in reverse order with one decimal place implied. Example: '123+' would stand for +32.1 C<BR>
+Response code: Sa, payload length: 4 bytes<br/>
+Payload format: signed ASCII in reverse order with one decimal place implied. Example: '123+' would stand for +32.1 C<br/>
 
 ### Rb command
 Unsigned ASCII decimal. Represents how much this indoor unit currently "pulls" on the compressor. Ranges from 0-15 indicating no load through to maximum load, with a value determined by the difference between the target and indoor temperatures. The compressor uses this signal to determine its target operating frequency (documented in [service manuals][^ftxslv_service_freq]).
@@ -783,8 +786,8 @@ Unsigned ASCII decimal. Represents how much this indoor unit currently "pulls" o
 Compressor speed (RPM)
 
 ### Re command
-Indoor humidity<br>
-Response code: Se, payload length: 3 bytes<br>
+Indoor humidity<br/>
+Response code: Se, payload length: 3 bytes<br/>
 Payload format:3 digit unsigned ASCII decimal in reverse, [e.g. `970` means 79% humidity](https://github.com/revk/ESP32-Faikout/issues/408#issuecomment-2294876858). Units with no humidity sensor seem to always report 50%.
 
 ## Extension sensor reading commands (Rz**)
@@ -849,9 +852,9 @@ Queried by BRP069C, seemingly static, meaning unknown.
 
 ### A command
 
-Payload format: 4 digit ASCII hex characters in reverse order.<br>
-Response code: C, payload size: 5 bytes. 6 bytes total.<br>
-Example payload: `A1000`; Meaning (presumed): `0x0001`<br>
+Payload format: 4 digit ASCII hex characters in reverse order.<br/>
+Response code: C, payload size: 5 bytes. 6 bytes total.<br/>
+Example payload: `A1000`; Meaning (presumed): `0x0001`<br/>
 Example response: `C100D4`; Meaning (presumed): `0x*001` is `0x4D`
 
 Presumably for reading a physical memory address. Like Rz\*\*, it performs no input validation and will interpret the checksum as part of the payload if said payload is too short. It will also accept pretty much anything as its payload, including any ASCII character that is not a hexadecimal digit or, indeed, any non-ASCII 8 bit value. The payload is returned as-is, with any non-ASCII characters intact, and with the "final" byte (believed to be the most significant byte, so the one that wouldn't change on a sequential read) truncated. Both parts of the response payload are presumed to be in reverse order. The response payload also tends to change when the same command is sent multiple time, at least for certain payloads (like "0000"), so this couldn't be some kind of ROM dump command.
@@ -865,11 +868,11 @@ The internal "conversion" from non-hexadecimal values to hex ones is unknown.
 > [!TIP]
 > Return values for this command are tracked on the [Model Codes](https://github.com/revk/ESP32-Faikout/wiki/Model-codes/) page.
 
-Response code: M, payload size: 4 bytes. 5 bytes total.<br>
-Payload format: 4 digit ASCII hex characters in unknown order.<br>
-Example payload: `0x33 0x45 0x35 0x33`; ASCII (wire order) "35E3"<br>
+Response code: M, payload size: 4 bytes. 5 bytes total.<br/>
+Payload format: 4 digit ASCII hex characters in unknown order.<br/>
+Example payload: `0x33 0x45 0x35 0x33`; ASCII (wire order) "35E3"<br/>
 
-One of rare, perhaps very old, commands, whose code only consists of one byte (anything past the first letter is ignored so "M", "Mx" and "M12345" are treated the same). Unknown for sure, but looks like model code for protocol v0, according to https://github.com/revk/ESP32-Faikout/issues/408#issuecomment-2313256060<br>. Didn't differ between various indoor unit models connected to the same outdoor unit, so suspected to be related to the outdoor unit.
+One of rare, perhaps very old, commands, whose code only consists of one byte (anything past the first letter is ignored so "M", "Mx" and "M12345" are treated the same). Unknown for sure, but looks like model code for protocol v0, according to https://github.com/revk/ESP32-Faikout/issues/408#issuecomment-2313256060<br/>. Didn't differ between various indoor unit models connected to the same outdoor unit, so suspected to be related to the outdoor unit.
 
 The command is supported in v2+ protocols, but the only seen reply is 'MFFFF' (ASCII). At least some protocol v1 units have return values for both `M` and `GC`, which don't appear similar or related so far. The official wired controller doesn't seem to do anything about the payload.
 
@@ -882,19 +885,19 @@ It seems clear that the returned ASCII string is to be interpreted as an hexadec
 > [!TIP]
 > Return values for this command are tracked on the [Model Codes](https://github.com/revk/ESP32-Faikout/wiki/Model-codes/) page.
 
-Response code: V, payload size: 4 bytes. 5 bytes total.<br>
+Response code: V, payload size: 4 bytes. 5 bytes total.<br/>
 Payload format: 4 digit ASCII hex characters in unknown order.
 
 Another old, protocol v0 command. Assumed to be some kind of version identifier but unknown. Command payload seems to be ignored, so "V", "Vx" and "V12345" should be equivalent.
 
 ### VS000M command
-Indoor unit firmware version<br>
-Response code: VS, payload size: 14 bytes<BR>
+Indoor unit firmware version<br/>
+Response code: VS, payload size: 14 bytes<br/>
 
 * Bytes 0 - 7 - firmware version in text format in reversed ASCII as usual. Shown as "Indoor unit software" on "Indoor unit" page by Onecta app when using new cloud-only controller. Info provided by [@nikbyte](https://github.com/revk/ESP32-Faikout/issues/342) using FTXA35C2V1B's integrated controller.
 * Bytes 8 - 13 - Always read as '00000M' again in reversed ASCII.
 
-Example payload: 0x31 0x30 0x31 0x37 0x31 0x30 0x32 0x32 0x4D 0x30 0x30 0x30 0x30 0x30 ; firmware version "22017101"<br>
+Example payload: 0x31 0x30 0x31 0x37 0x31 0x30 0x32 0x32 0x4D 0x30 0x30 0x30 0x30 0x30 ; firmware version "22017101"<br/>
 This command is only polled once. BRP069B41 controller also polls this command, but no HTTP API endpoints are known to expose this information.
 
 On v0 units, this is treated like a normal "V" command.
