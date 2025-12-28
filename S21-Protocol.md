@@ -745,7 +745,7 @@ These don't seem to change across protocol versions, so version support is omitt
 | [link](#rese-lowercase) | Re   | Se    | Indoor humidity                   |                                             | "Se970"       | 79% RH  |
 | [link](#rgsg-lowercase) | Rg   | Sg    | Compressor on/off                 |                                             | "Sg1"         | Online  |
 
-### RA/SA {#rasa-uppercase}
+### RA/SA <a name="rasa-uppercase"></a>
 Indoor unit power<br/>
 Payload length: 1 character
 
@@ -755,7 +755,7 @@ Payload length: 1 character
 
 Follows power portion of [G1](#d1f1g1).
 
-### RB/SB {#rbsb-uppercase}
+### RB/SB <a name="rbsb-uppercase"></a>
 Indoor unit climate action<br/>
 Payload length: 1 character
 
@@ -771,13 +771,13 @@ Payload length: 4 characters
 
 Signed decimal number, ASCII in reverse order. Example: "120+" would stand for +12.0 C. Unlike temperature sensors, there's no scaling so this value is in whole degrees, **no decimals**.
 
-### RD/SD {#rdsd-uppercase}
+### RD/SD <a name="rdsd-uppercase"></a>
 On timer setting<br/>
 Payload length: 3 characters
 
 Plain decimal number, ASCII in reverse order. Example: "441" would stand for 144 10-minute periods from time of setting. Only updated when the timer is first set, doesn't provide indication if active. Follows [G3](#d3f3g3).
 
-### RD/SD {#rdsd-uppercase}
+### RE/SE <a name="rese-uppercase"></a>
 Off timer setting<br/>
 Payload length: 3 characters
 
@@ -794,7 +794,7 @@ Payload length: 2 characters
 
 Similar coding to swing portion of [G5](#d5f5g5).
 
-### RG/SG {#rgsg-uppercase}
+### RG/SG <a name="rgsg-uppercase"></a>
 Fan mode<br/>
 Payload length: 1 character
 
@@ -848,31 +848,31 @@ Signed decimal number, ASCII in reverse order, multiplied by 10. Example: "123+"
 
 Temperature the indoor unit is actually trying to match, accounts for any powerful mode or intelligent eye modifiers or similar (heuristics are detailled in [service manuals][^ftxslv_service_man])
 
-### Ra/Sa {#rasa-lowercase}
+### Ra/Sa <a name="rasa-lowercase"></a>
 Outside temperature (Celcius)<br/>
 Payload length: 4 characters
 
 Signed decimal number, ASCII in reverse order, multiplied by 10. Example: "123+" would stand for +32.1 C
 
-### Rb/Sb {#rbsb-lowercase}
+### Rb/Sb <a name="rbsb-lowercase"></a>
 Indoor unit "pull"<br/>
 Payload length: 3 characters
 
 Plain decimal number, ASCII in reverse order. Example: "300" would stand for 3. Represents how much this indoor unit currently "pulls" on the compressor. Ranges from 0-15 indicating no load through to maximum load, with a value determined by the difference between the target and indoor temperatures. The compressor uses this signal to determine its target operating frequency (documented in [service manuals][^ftxslv_service_freq]). Ressembles "Indoor frequency command signal", but always switches to "Sb900" during defrost.
 
-### Rd/Sd {#rdsd-lowercase}
+### Rd/Sd <a name="rdsd-lowercase"></a>
 Outdoor unit compressor speed (RPM)<br/>
 Payload length: 3 characters
 
 Plain decimal number, ASCII in reverse order, divided by 10. Example: "560" would stand for 650 RPM.
 
-### Re/Se {#rese-lowercase}
+### Re/Se <a name="rese-lowercase"></a>
 Indoor humidity (%)<br/>
 Payload length: 3 characters
 
 Plain decimal number, ASCII in reverse order. Example: ["970" means 79% humidity](https://github.com/revk/ESP32-Faikout/issues/408#issuecomment-2294876858). Units with no humidity sensor seem to always report 50%.
 
-### Rg/Sg {#rgsg-lowercase}
+### Rg/Sg <a name="rgsg-lowercase"></a>
 Indoor unit compressor active<br/>
 Payload length: 1 character
 
