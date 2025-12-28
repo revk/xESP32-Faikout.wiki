@@ -769,7 +769,7 @@ Follows mode portion of [G1](#d1f1g1).
 Temperature setpoint (Celcius)<br/>
 Payload length: 4 characters
 
-Signed decimal number, ASCII in reverse order. Example: "120+" would stand for +12.0 C. Unlike temperature sensors, there's no scaling so this value is in whole degrees, **no decimals**.
+Signed decimal number, ASCII in reverse order. Example: "120+" would stand for +21.0 C. Unlike temperature sensors, there's no scaling so this value is in whole degrees, **no decimals**.
 
 ### RD/SD <a name="rdsd-uppercase"></a>
 On timer setting<br/>
