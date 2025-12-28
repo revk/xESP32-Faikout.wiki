@@ -93,7 +93,7 @@ There appear to be different versions of the S21 protocol supported by different
 
 For version 2 and below `FY00` command isn't supported and causes a `NAK` response. In this case protocol version is indicated by older [F8](#command-f8) and corresponding `D8` response. Note that for protocol v3 and above this command still indicates version 2, probably for backwards compatibility with some old software.
 
-Version 3 and beyond is indicated by [FY00](#commands-fy00) command. The response code is `GY00`, returned version may affect the meaning and/or presence of various other commands.
+Version 3 and beyond is indicated by [FY00](#fy00-command) command. The response code is `GY00`, returned version may affect the meaning and/or presence of various other commands.
 
 Additionally, [F2](#d2f2g2), [FK](#fk-command), and [FU00](#fu00-command) commands, if supported. are used to query for optional features supported by the unit.
 
@@ -697,7 +697,7 @@ Response code: GY00, payload length: 4 bytes
 * bytes 0,1: Protocol version minor as inverted ASCII
 * bytes 2,3: Protocol version major as inverted ASCII
 Example: response '0230' stands for protocol version 3.20<br>
-For protocols version below 3 this command isn't supported and returns NAK; in this case old [F8](#f8g8) is used
+For protocols version below 3 this command isn't supported and returns NAK; in this case old [F8](#f8g8) is used. In at least one instance, a v0 unit ACKed with `47:00:00:00:00:00`, despite seemingly unsupported.
 
 ### FY10 command
 Unknown<br>
