@@ -392,10 +392,10 @@ Payload length: 4 bytes
 
 | Byte | Description | Values               |
 | ---- | ----------- | -------------------- |
-| 0    | Enable      | 0x30: Disabled<br/>0x31: On timer set<br/>0x32: Off timer set<br/>0x33: Both timers set |
-| 1    | On Timer    | 0x31: Timer expires 1 period from time set<br/>0xC0: Timer expires 144 periods from time set<br/>0xFE: Disabled |
-| 2    | Off Timer   | 0x31: Timer expires 1 period from time set<br/>0xC0: Timer expires 144 periods from time set<br/>0xFE: Disabled |
-| 3    | Unknown     | Reports 0x00 after bootup, changed to 0x30 by [DJ](#dj-command) on v2+ units. Meaning unknown. Value seems unchanged when writing. |
+| 0    | Enable      | 0: Disabled<br/>1: On timer set<br/>2: Off timer set<br/>3: Both timers set |
+| 1    | On Timer    | `0x31`: Timer expires 1 period from time set<br/>`0xC0`: Timer expires 144 periods from time set<br/>`0xFE`: Disabled |
+| 2    | Off Timer   | `0x31`: Timer expires 1 period from time set<br/>`0xC0`: Timer expires 144 periods from time set<br/>`0xFE`: Disabled |
+| 3    | Unknown     | Reports `0x00` after bootup, changed to `0x30` by [DJ](#dj-command) on v2+ units. Meaning unknown. Value seems unchanged when writing. |
 
 When written with D3, the payload length can be 3 or 4 bytes. The value of byte 4 is ignored when writing.
 
