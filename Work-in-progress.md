@@ -20,6 +20,7 @@ Note that factory and beta releases do not always contain all target types. If y
 - setting `noauto` not longer sends HA `heat_cool`
 - `nodemand` now does `D7` with `0` regardless. This should have been the case anyway.
 - `nodemand` disabled legacy URL for demand. Also handled missing `max_pwr` (defaults 50%).
+- Various library updates
 
 ## 2025-11-19 Release
 
