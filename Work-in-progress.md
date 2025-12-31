@@ -12,7 +12,8 @@ Note that factory and beta releases do not always contain all target types. If y
 
 ## 2026-01 Beta
 
-- ...
+- Exponential backoff on protocol errors trying different options
+- Some library changes, and tweaks for C5 builds
 
 ## 2025-12-31 Release
 
