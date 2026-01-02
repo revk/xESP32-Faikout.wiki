@@ -18,6 +18,8 @@ See [Work in progress and releases](Work-in-progress) for details of changes and
 
 The protocols are reverse engineered, so it is all a bit of guesswork. Sometimes people find features they want, but as I don't have their air-con unit, I cannot see what they need. So there are tools to help debug. You need MQTT. Most of you will be working with `S21` protocol.
 
+Current understanding is maintained on [S21 wiki page](https://github.com/revk/ESP32-Faikout/wiki/S21-Protocol).
+
 1. Sending `setting/nameofac/debug 1` will turn on debug. (send `0` to turn off). This will log the various status messages sent to the air-con, and the responses.
 2. If you can change the setting you want via remote, get before and after debug logs. The clue may be in there as to which field covers what you want.
 
