@@ -14,6 +14,7 @@ Note that factory and beta releases do not always contain all target types. If y
 
 - Exponential backoff on protocol errors trying different options
 - Some library changes, and tweaks for C5 builds
+- Additional Wh (energy), now overing outside units, and inside heating and cooling
 
 ## 2025-12-31 Release
 
