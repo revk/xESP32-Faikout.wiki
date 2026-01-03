@@ -737,7 +737,7 @@ These don't seem to change across protocol versions, so version support is omitt
 | [link](#rlsl)           | RL   | SL    | Fan speed (measured)              |                                             | "SL570"       | 750 rpm |
 | [link](#rmsm)           | RM   | SM    | Louver angle set point            |                                             | "SM780+"      | 87.0°   |
 | [link](#rnsn)           | RN   | SN    | Louver angle (measured)           |                                             | "SN510+"      | 15.0°   |
-|                         | RW   | SW    | *Unknown*                         | "SW00" and "SW09" observed on offline units | "SW09"        |         |
+| [link](#rwsw)           | RW   | SW    | *Unknown*                         | "SW00" and "SW09" observed on offline units | "SW09"        |         |
 | [link](#rxsx)           | RX   | SX    | Real target temperature           |                                             | "SX522+"      | 22.5°C  |
 | [link](#rasa-lowercase) | Ra   | Sa    | Outside temperature               |                                             | "Sa520+"      | 2.5°C   |
 | [link](#rbsb-lowercase) | Rb   | Sb    | Indoor unit "pull"                |                                             | "Sb700"       | 7/15    |
@@ -847,6 +847,12 @@ Payload length: 4 characters
 Signed decimal number, ASCII in reverse order, multiplied by 10. Example: "123+" would stand for +32.1 C
 
 Temperature the indoor unit is actually trying to match, accounts for any powerful mode or intelligent eye modifiers or similar (heuristics are detailled in [service manuals][^ftxslv_service_man])
+
+### RW/SW
+Unknown<br/>
+Payload length: 2 characters
+
+"SW00" and "SW09" observed on offline units
 
 ### Ra/Sa <a name="rasa-lowercase"></a>
 Outside temperature (Celcius)<br/>
