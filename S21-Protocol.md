@@ -199,7 +199,7 @@ If model code, returned by [FC](#fcgc) is '0000' (the case on ATX20KV1B), FY00 c
 | [F8](#f8g8)       | G8       | 4              | Protocol version (up to v2)                            | Yes | Yes | Rudimentary | Yes
 | [F9](#f9g9)       | G9       | 4              | Coarse indoor, outdoor temperature (℃), humidity (%)   | No  | Yes | Yes | Yes |
 | FA                | GA       | 4              |                                                        | No  | Yes | Yes | No
-| FB                | GB       | 4              |                                                        | No  | Yes | Yes | Yes
+| FB                | GB       | 4              | Timer lamp (orange)?                                   | No  | Yes | Yes | Yes
 | [FC](#fcgc)       | GC       | 4              | Model code                                             | No  | Yes | Yes | Yes | Only polled once. First byte appears to indicate unit size/capacity
 | FG                | GG       | 4              | IR remote counter                                      | No  | Yes | Yes | Yes | increments on each IR command
 | [FK](#fkgk)       | GK       | 4              | Optional features (v2+)                                | No  | Yes | Yes | Yes
@@ -300,7 +300,7 @@ Commands that start with F are mostly used for reading the settings of the indoo
 | Link            | Write | Read | Resp. | Semantics                        | Note                                                                  | Protocol support |
 | --------------- | ----- | ---- | ----- | -------------------------------- | --------------------------------------------------------------------- | ---------------- |
 |                 |       | FA   | GA    | *Unknown*                        | Unused by BRP069B41, but units reply to it.                           | v2, v3.0, v3.2   |
-|                 |       | FB   | GB    | *Unknown*                        |                                                                       | v2, v3.0, v3.2   |
+|                 |       | FB   | GB    | Timer lamp (orange)?             | Byte 0 set to "1" sets Timer lamp to ON, "0" sets it to OFF (seen on FTXA20A2V1BW).                                                                      | v2, v3.0, v3.2   |
 | [link](#fcgc)   |       | FC   | GC    | Model code?                      | Only polled once. First byte appears to indicate unit size/capacity   | v2, v3.0, v3.2   |
 |                 |       | FG   | GG    | IR remote counter                | Increments on each IR command                                         | v2, v3.0, v3.2   |
 | [link](#dh)     | DH    |      |       | *Unknown*                        |                                                                       |                  |
