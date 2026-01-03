@@ -204,7 +204,7 @@ If model code, returned by [FC](#fcgc) is '0000' (the case on ATX20KV1B), FY00 c
 | FG                | GG       | 4              | IR remote counter                                      | No  | Yes | Yes | Yes | increments on each IR command
 | [FK](#fkgk)       | GK       | 4              | Optional features (v2+)                                | No  | Yes | Yes | Yes
 | FL                | GL       | 4              |                                                        | No  | Yes |     |
-| FM                | GM       | 4              | Power consumption                                      | No  | Yes | Yes | Yes | 4 digit ASCII encoded hex number in reverse- indicates total Wh/10
+| FM                | GM       | 4              | Energy consumption of all units on same outdoor unit   | No  | Yes | Yes | Yes | 4 digit ASCII encoded hex number in reverse- indicates total Wh/100. Use [FU04](#fu04-command) for energy consumption per indoor unit.
 | [FN](#fngn)       | GN       | 4              | ITELC. Some Daikin internal code.                      | No  | Yes | Yes | Yes
 | FP                | GP       | 4              |                                                        | No  | Yes | Yes | Yes
 | FQ                | GQ       | 4              |                                                        | No  | Yes | Yes | Yes
@@ -213,7 +213,7 @@ If model code, returned by [FC](#fcgc) is '0000' (the case on ATX20KV1B), FY00 c
 | [FT](#ftgt)       | GT       | 4              | Outdoor capacity, unconfirmed                          | No  | Yes | Yes | Yes
 | [FU00](#fu00gu00) | GU00     | 32             | Optional v3+ features                                  | No  | No  | >=v3.20 | >= v3.20 | Only polled once.
 | [FU02](#fu02-command) | GU02 | 32             | Allowed temperature ranges                             | No  | No  | Yes     | >= v3.01
-| [FU04](#fu04-command) | GU04 | 32             | Unknown                                                | No  | No  | >=v3.20 | >= v3.20 |
+| [FU04](#fu04-command) | GU04 | 32             | Lifetime energy consumption (cool/heat) of indoor unit | No  | No  | >=v3.20 | >=v3.20 | 16 digit ASCII encoded hex number in reverse- indicates total Wh/100 for cooling (8 first bytes) and heating (next 8 bytes) |
 | [FU05](#fu05-command) | GU05 | 32             | Model name                                             | No  | No  | >=v3.40 |
 | [FU15](#fu15-command) | GU05 | 32             | Production information                                 | No  | No  | >=v3.40 |
 | [FU25](#fu25-command) | GU05 | 32             | Production order                                       | No  | No  | >=v3.40 |
@@ -307,7 +307,7 @@ Commands that start with F are mostly used for reading the settings of the indoo
 | [link](#dj)     | DJ    |      |       | *Unknown*                        | Sent by BRP069B41 controller on startup, may be clock-related.        | v2, v3.0, v3.2   |
 | [link](#fkgk)   |       | FK   | GK    | Optionnal features support (v2+) |                                                                       | v2, v3.0, v3.2   |
 |                 | DL    | FL   | GL    | *Unknown*                        |                                                                       | v2, v3.0, v3.2   |
-|                 |       | FM   | GM    | Lifetime energy consumption      | 4 digit ASCII encoded hex number in reverse- indicates total Wh/10    | v2, v3.0, v3.2   |
+|                 |       | FM   | GM    | Energy consumption of all units on same outdoor unit      | 4 digit ASCII encoded hex number in reverse- indicates total Wh/100    | v2, v3.0, v3.2   |
 | [link](#fngn)   |       | FN   | GN    | *Unknown*                        | Reported as "itelc" by get_monitordata, might be internal model code. | v2, v3.0, v3.2   |
 |                 |       | FP   | GP    | *Unknown*                        |                                                                       | v2, v3.0, v3.2   |
 |                 |       | FQ   | GQ    | *Unknown*                        |                                                                       | v2, v3.0, v3.2   |
@@ -638,13 +638,17 @@ Response code: GU00, payload length: 32 bytes
 Example payload from FTXF20D5V1B: 0xA0, 0xA0, 0x30 ,0x31, 0x30, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF.
 
 ### FU04 command
-Unknown<br/>
+Lifetime energy consumption (cool/heat) of indoor unit. Seems to include consumption of indoor unit and the part of energy consumed by outddor unit for this indoor unit.<br/>
 Response code: GU04, payload length: 32 bytes
 
-Seems to contain very long hexadecimal value, which slowly increases over time. The A/C has been turned off.<br/>
-Example payloads from FTXF20D5V1B:<br/>
-0x36, 0x43, 0x37, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF - non-FF bytes read as 00000000000007C6 (assuming inversion)<br/>
-0x30, 0x44, 0x37, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF - 00000000000007D0
+* byte 0 to 7 - Lifetime energy consumption in cooling mode. 8 digit ASCII encoded hex number in reverse- indicates total Wh/100.
+* byte 8 to 15 - Lifetime energy consumption in heating mode. 8 digit ASCII encoded hex number in reverse- indicates total Wh/100.
+* byte 16 to 31 - 0x46 (16 bytes to value 'F')
+
+Example payloads from FTXA20A2V1BW (ASCII representation):<br/>
+"44200000B3B20000FFFFFFFFFFFFFFFF"
+* "44200000" means 0x00000244 = 580 => 58,0kWh lifetime energy in cooling mode
+* "B3B20000" means 0X00002B3B = 11067 => 1106,7 kWh lifetime energy in heating mode
 
 ### FU05 command
 Model name<br/>
