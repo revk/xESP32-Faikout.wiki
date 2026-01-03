@@ -226,7 +226,7 @@ If model code, returned by [FC](#fcgc) is '0000' (the case on ATX20KV1B), FY00 c
 | FX30                  | GX30 | 2              | Unknown                                                | No  | No  | Optional | Yes
 | FX40                  | GX40 | 2              | Unknown                                                | No  | No  | Optional | Yes
 | FX50                  | GX50 | 2              | Unknown                                                | No  | No  | Optional | Yes
-| FX60                  | GX60 | 4              | Unknown                                                | No  | No  | Optional | Yes
+| FX60                  | GX60 | 4              | Power consumption of indoor unit                       | No  | No  | Optional | Yes | 4 digit ASCII encoded hex number in reverse- indicates total W/10.
 | FX70                  | GX70 | 4              | Unknown                                                | No  | No  | Optional | Yes
 | FX80                  | GX80 | 4              | Unknown                                                | No  | No  | Optional | Yes
 | FX90                  | GX90 | 4              | Unknown                                                | No  | No  | Optional | Yes
