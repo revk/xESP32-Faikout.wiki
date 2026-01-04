@@ -507,7 +507,7 @@ Payload length: 4 characters
 | 2    | Humidity            | `0x30 + value` %. 5% granularity |
 | 3    | Unknown             | 0                                |
 
-The values are all rounded down to their granularity.
+The values are all rounded down to their granularity. Unsupported values can return `0xFF`.
 
 e.g. `0xac:aa:4e:30` 22C inside, 21C outside, 30% humidity [1](https://github.com/revk/ESP32-Faikout/issues/408#issuecomment-2294876858)
 
