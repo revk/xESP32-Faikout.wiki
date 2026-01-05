@@ -16,6 +16,7 @@ Note that factory and beta releases do not always contain all target types. If y
 - Some library changes, and tweaks for C5 builds
 - S21 Additional Wh (energy), now overing outside units, and inside heating and cooling
 - S21 Added current power
+- S21 humidity on some modules thanks to `hedgepigdaniel`
 
 ## 2025-12-31 Release
 
@@ -23,7 +24,7 @@ Note that factory and beta releases do not always contain all target types. If y
 - added `noauto` to suppress auto / heat_cool mode in UI and HA for units with no auto mode
 - configurable S21 retries
 - tweak layout and text to clarify auto mode controls
-- Including MR for I2C support from nicolas5000
+- Including MR for I2C support from `nicolas5000`
 - setting `noauto` not longer sends HA `heat_cool`
 - `nodemand` now does `D7` with `0` regardless. This should have been the case anyway.
 - `nodemand` disabled legacy URL for demand. Also handled missing `max_pwr` (defaults 50%).
