@@ -170,10 +170,10 @@ If model code, returned by [FC](#fcgc) is '0000' (the case on ATX20KV1B), FY00 c
 * **"F8" result:** "G8 0200"
 * **"FY00" result:** "GY00 0430
 * **Reported BRP069B41 protocol version:** `pv=3.40,cpv=3,cpv_minor=20`
-* Known models: [FTXM\*\*R](https://github.com/revk/ESP32-Faikout/issues/408#issuecomment-2369694160)
-* BRP069C41 startup sequence: TBD
-* BRP069C41 polling loop: TBD
-* BRP069C41 sensor polling sequence: TBD
+* Known models: [FTXM\*\*R](https://github.com/revk/ESP32-Faikout/issues/408#issuecomment-2369694160), CVXM20A3V1B
+* BRP069C41 startup sequence: F2 F1 F3 F4 F5 F8 F9 F6 F7 FB FG FK FM FN FP FQ FS FT FC FY00 FY10 FY20 FU00 FU02 FU05 FU15 FU25 FU35 FU45 FR VS000M Rd RL RH RN RI Ra RX FX00 FX10 FX20 FX30 FX40 FX50 FX60 FX70 FX80 Rz52 Rz72 FX90 FXA0 FXB0 FXC0 FXD0 FXE0 FXF0 FX01 FX11 FX21 FX31 FX41 FX51 FX61 FX71 FX81 DY10 DY20
+* BRP069C41 polling loop: F2 F1 F3 F4 F5 F8 F9 F6 F7 FB FG FK FM FN FP FQ FS FT FR FU02 FU04
+* BRP069C41 sensor polling sequence: Rd RL RH RN RI Ra RX FX00 FX10 FX20 FX30 FX40 FX50 FX60 FX70 FX80 Rz52 Rz72 FX90 FXA0 FXB0 FXC0 FXD0 FXE0 FXF0 FX01 FX11 FX21 FX31 FX41 FX51 FX61 FX71 FX81
 
 ## Commands support matrix for different protocols.
 "BRP069" column indicates whether a command is used by original Daikin controller. "Optional" means that the command is not mandatory, and the A/C is allowed to respond NAK. "Rudimentary" means that the command is supported, but the response looks like a stub and most likely not used.
