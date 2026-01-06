@@ -8,14 +8,17 @@ Protocol version should be written with the [known version numbers](https://gith
 |--------------|---------------|--------------------------------|-------|-------|------|-------------|-------------|-----|-------
 | ATX20K2V1B   |               | 2                              | 0000  |       | 
 | FTXF20D5V1B  |               | 3.20                           | 135D  |       | 
+| CTXA15A2V1BW | 4MXM68A2V1B9  | 3.30                           | 0FBE  | M48A5 | 33:37:83:30 | 3D:3B:00:80 | 71:7B:35:31 | 4000 |
 | CTXM25RVMA   |               | 2 (3.20 ?)                     | 0EB0  |       | 
 | CTXM35RVMA   |               | 2 (3.20 ?)                     | 0EB1  |       | 
 | CTXM60RVMA   |               | 2 (3.20 ?)                     | 0EB4  |       | 
+| CVXM20A3V1B  | 3MXM40A2V1B9  | 3.40                           | 1573  | M8026 | 33:37:83:30 | 35:3A:00:80 | 71:73:35:31 | 3000 | Floor standing
 | S22ZTES-W    |               | 3.0                            | 1A01  | MFFFF | V00A0 | 34:3A:80:80
 | FVXM25       |               | 3.20                           | 0EC3  |       | 
 | FTHF35VAVMB  |               | 2                              | 1353  |       |
 | ATXM25A5V1B  |               |3.20 (pv=2, cpv=3, cpv_minor=20)| 1770  |       |
 | FTHF35VAVMB  |               | 2                              | 1353  |       | 
+| FTXA20A2V1BW | 3MXM40A2V1B9  | 3.30                           | 0FBF  | ME136 | 33:37:83:30 | 3D:3B:80:80 | 71:7B:35:31 | 3000 |
 | FTXZ25N      |               | 1? ("F8" `30 31 00 00`)        | A2A0  | M10D3 | V00E0 | 3C:3B:00:92 | NAK   | NAK   |
 | FTXC24AXVJU  | RXC24AXVJU    | 2                              | C66B0 | M1344 | NAK   | 34:3A:00:80 | K0050 | T1000 | [@sstanfield](https://github.com/asund/esphome-daikin-s21/pull/66#issuecomment-3263993957), RzB2 and RzC3 NAK'd
 | ATXC25CV1B   | ARXC25CV1B    | 2 (F8 0200, FY00 G\0\0\0\0\0)  |       | M1344 | NAK   | 34:3A:80:80 | K0050 |       | [@mx5gr](https://github.com/asund/esphome-daikin-s21/issues/102#issue-3690866560)
@@ -40,13 +43,13 @@ Here is the model number nomenclature Daikin uses outside Japan for **residentia
 
 | Section                                          | Example | Known values                                                                                                                                                                                                                                                                                                       |
 | ------------------------------------------------ | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Unit category + Product type                     | FT      | F: Air-cooled split indoor unit<br>FT: Wall-mounted<br>FD: Slim-duct<br>FV: Floor-standing<br>FF: Ceiling Cassette, 2'x2'<br>FC: Ceiling Cassette, 3'x3'<br><br>C: Multi-system<br>CT: Wall-mounted (multi-only)<br>CD: Slim-duct (multi-only)                                                                     |
+| Unit category + Product type                     | FT      | F: Air-cooled split indoor unit<br>FT: Wall-mounted<br>FD: Slim-duct<br>FV: Floor-standing<br>FF: Ceiling Cassette, 2'x2'<br>FC: Ceiling Cassette, 3'x3'<br><br>C: Multi-system<br>CT: Wall-mounted (multi-only)<br>CD: Slim-duct (multi-only)<br>CV: Floor-standing (multi-only)               |
 | System type                                      | X       | K: Inverter, Cooling only<br>X: Inverter, Heatpump<br>V: Non-inverter, Cooling only<br><br>R: Ceiling Cassette, Cooling only<br>Q: Ceiling Cassette, Heatpump<br>C: Ceiling Cassette, Non-inverter, Cooling only                                                                                                                                                                                       |
-| Classification/Efficiency level                  | S       | \_: R-410A, "Mid" (blank)<br>N: R-410A, Standard<br>S: R-410A, High<br>G: R-410A, Greatest<br><br>F: R-32, Standard/"Mid"<br>C: R-32, "Base"<br>M: R-32, High<br><br>B: "Designed Model" (FTXB-B, ENTRA)<br><br>Z: R-32, Ururu-Sarara? (FTXZ-N)<br>R: R-410, Ururu-Sarara? (FTXR-E, but EMURA is FTXR-W or FTXR-T) |
+| Classification/Efficiency level                  | S       | \_: R-410A, "Mid" (blank)<br>N: R-410A, Standard<br>S: R-410A, High<br>G: R-410A, Greatest<br><br>F: R-32, Standard/"Mid"<br>C: R-32, "Base"<br>M: R-32, High<br><br>A: "Stylish" R-32 (others models?)<br>B: "Designed Model" (FTXB-B, ENTRA)<br><br>Z: R-32, Ururu-Sarara? (FTXZ-N)<br>R: R-410, Ururu-Sarara? (FTXR-E, but EMURA is FTXR-W or FTXR-T) |
 | Nominal capacity                                 | 09      | Cooling capacity in thousands of BTU/hr or hecto-watts, depending on region                                                                                                                                                                                                                                        |
 | Series/Revision/Generation/Major design category | NM      |                                                                                                                                                                                                                                                                                                                    |
 | Power supply                                     | VJ      | VJ: 208/230V, 1-phase, 60 Hz<br>V1: 240V, 1-phase, 50 Hz<br>VM: ???                                                                                                                                                                                                                                                |
-| Standard compatibility                           | U       | U: United States (includes Canada)<br>A: ???<br>B: United Kingdom?                                                                                                                                                                                                                                                 |
+| Standard compatibility                           | U       | U: United States (includes Canada)<br>A: ???<br>B: United Kingdom, France, Europe?                                                                                                                                                                                                                                                 |
 
 Sources:
 * [Daikin US general product catalog](https://backend.daikincomfort.com/docs/default-source/product-documents/general/ct-dgen.pdf), which has most of the nomenclature explained on page 13
