@@ -209,7 +209,7 @@ If model code, returned by [FC](#fcgc) is '0000' (the case on ATX20KV1B), FY00 c
 | FP                | GP       | 4              |                                                        | No  | Yes | Yes | Yes
 | FQ                | GQ       | 4              |                                                        | No  | Yes | Yes | Yes
 | [FR](#fr-command) | GR       | 4              | Louver position setting                                | No  | Yes | Yes | Yes
-| FS                | GS       | 4              |                                                        | No  | Yes | Yes | Yes
+| [FS](#fsgs)       | GS       | 4              | Wifi module operation mode                             | No  | Yes | Yes | Yes
 | [FT](#ftgt)       | GT       | 4              | Outdoor capacity, unconfirmed                          | No  | Yes | Yes | Yes
 | [FU00](#fu00gu00) | GU00     | 32             | Optional v3+ features                                  | No  | No  | >=v3.20 | >= v3.20 | Only polled once.
 | [FU02](#fu02-command) | GU02 | 32             | Allowed temperature ranges                             | No  | No  | Yes     | >= v3.01
@@ -312,7 +312,7 @@ Commands that start with F are mostly used for reading the settings of the indoo
 |                 |       | FP   | GP    | *Unknown*                        |                                                                       | v2, v3.0, v3.2   |
 |                 |       | FQ   | GQ    | *Unknown*                        |                                                                       | v2, v3.0, v3.2   |
 | [link](#drfrgr) | DR    | FR   | GR    | Louver angle setting             |                                                                       | v2, v3.0, v3.2   |
-|                 |       | FS   | GS    | *Unknown*                        |                                                                       | v2, v3.0, v3.2   |
+| [link](#fsgs)   |       | FS   | GS    | Wifi module operation mode       |                                                                       | v2, v3.0, v3.2   |
 | [link](#ftgt)   |       | FT   | GT    | *Unknown*                        | Potentially related to outdoor unit capacity                          | v2, v3.0, v3.2   |
 |                 |       | FV   | GV    | *Unknown*                        | Found by brute-forcing, unused by BRP069B41                           | v2, v3.0, v3.2   |
 
@@ -595,6 +595,17 @@ Payload length: 4 characters
 | 3    | Unknown      | 0      |
 
 Writing '?' turns on vertical swing (at least on my ATX20K2V1B, equivalent to sending [D5](#d5f5g5) with respective value); and writing '0' stops the swing (it it was on), leaving the louver where it was (equivalent to disabling swing via `D5`).
+
+### FS/GS
+Wifi module operation mode. Changed by IR remote control to enable AP mode or WPS. Seems to be '3' (AP mode) by default at power on.<br/>
+Payload length: 4 characters
+
+| Byte | Description | Values                                                                   |
+| ---- | ----------- | ------------------------------------------------------------------------ |
+| 0    | Wifi mode   | '1': -<br/>'2': WPS<br/>'3': AP mode<br/>'4': RUN (SSID+KEY)             |
+| 1    | Counter     | From '0' to 'F' (loop), increment each time Wifi mode is changed. (Wifi module can ignore byte 0 if counter is not increased)        |
+| 2    | Unknown     |                                                                          |
+| 3    | Unknown     |                                                                          |
 
 ### FT/GT
 Thought to be outdoor unit capacity in indoor head units, though unconfirmed.<br/>
