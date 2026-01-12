@@ -12,11 +12,12 @@ Note that factory and beta releases do not always contain all target types. If y
 
 ## 2026-01 Beta
 
-- Exponential backoff on protocol errors trying different options
-- Some library changes, and tweaks for C5 builds
-- S21 Additional Wh (energy), now overing outside units, and inside heating and cooling
-- S21 Added current power
-- S21 humidity on some modules thanks to `hedgepigdaniel`
+- Exponential backoff on protocol errors trying different options.
+- Some library changes, and tweaks for C5 builds.
+- S21 Additional Wh (energy), now overing outside units, and inside heating and cooling.
+- S21 Added current power.
+- S21 humidity on some modules thanks to `hedgepigdaniel`.
+- New *description* field, used for page title, HA name, and MDNS instance.
 
 ## 2025-12-31 Release
 
