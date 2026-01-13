@@ -41,7 +41,9 @@ For read requests, the unit will then reply with the requested data:
 | ---- | ----------------- |
 | `06` | Ack               |
 
-Since certain bytes have special meaning, they cannot be present in data payload. These bytes include: `02`(STX), `03`(ETX), `06`(ACK), `0A`, `15`(NAK). In order to prevent these values from appearing in data stream, Daikin adds some bits, which we call "shield bits" below. Most often these constitute a value of 0x30, which is ASCII for '0'. Therefore in many cases (but not all) data bytes can also be interpreted as valid ASCII. When the calculated checksum is `02` (STX) it is substituted instead with `05` (ENQ).
+Since certain bytes have special meaning, they cannot be present in data payload. These bytes include: `02`(STX), `03`(ETX), `06`(ACK), `0A`, `15`(NAK). In order to prevent these values from appearing in data stream, Daikin adds some bits, which we call "shield bits" below. Most often these constitute a value of 0x30, which is ASCII for '0'. Therefore in many cases (but not all) data bytes can also be interpreted as valid ASCII.
+
+This extends to the checksum. When the calculated checksum is `02` (STX), `03` (ETX) or `06` (ACK), 2 is added to encode the value on the wire instead, resulting in these being transmitted as `04` (EOT), `05` (ENQ), or `08` (BS) respectively.
 
 ## Testing S21 commands with Faikout
 
