@@ -484,7 +484,7 @@ Payload length: 4 characters
 
 | Byte | Description    | Values               |
 | ---- | -------------- | -------------------- |
-| 0    | Demand         | 0                    |
+| 0    | Unknown        | 0                    |
 | 1    | Version Number | ASCII digit. Reported in [/aircon/get_model_info](../Daikin-online-controller-reverse-engineering#airconget_model_info) as pv=`. v0 conditioners may just report 0x00 here (seen in [FTXS50G](https://github.com/revk/ESP32-Faikout/issues/408#issuecomment-2329528749)), but experiments on BRP0690B41 show that there's no difference; the controller most likely masks shield bits out using "value & ~0x30". |
 | 2-3  | Unknown       | Only seen 0x00 (in ATX20K2V1B, real v2 protocol), or ASCII '0' (in v3 conditioners). Also seems to be ignored by Daikin controller. |
 
