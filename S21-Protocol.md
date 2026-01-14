@@ -482,21 +482,18 @@ Demand control limits a system's power consumption to a given percentage. On uni
 Protocol version (old, prior to v3). See [Protocol Versions](#protocol-versions) for more details.<br/>
 Payload length: 4 characters
 
-| Byte | Description    | Values               |
-| ---- | -------------- | -------------------- |
-| 0    | Unknown        | 0                    |
-| 1    | Version Number | ASCII digit. Reported in [/aircon/get_model_info](../Daikin-online-controller-reverse-engineering#airconget_model_info) as pv=`. v0 conditioners may just report 0x00 here (seen in [FTXS50G](https://github.com/revk/ESP32-Faikout/issues/408#issuecomment-2329528749)), but experiments on BRP0690B41 show that there's no difference; the controller most likely masks shield bits out using "value & ~0x30". |
-| 2-3  | Unknown       | Only seen 0x00 (in ATX20K2V1B, real v2 protocol), or ASCII '0' (in v3 conditioners). Also seems to be ignored by Daikin controller. |
-
-This command only reports real version number prior to v3. v3 protocol froze F8 response to '0200' ASCII (which stands for v2) and superseded this command by [FY00](#fy00-command). Daikin controller distinguishes between protocol versions by probing for FY00 command, which is not recognized and returns NAK prior to v3.
+Null-padded string (reverse order) indicating the "protocol version" supported by the unit.
 
 Below is a table of known responses for `F8`:
 
-| D8 Response (hex)               | Protocol Version | Example |
-| ------------------------------- | ---------------- | ------- |
-| `0x30` **`0x32`** `0x00` `0x00` | **2**       | [1](https://github.com/revk/ESP32-Faikout/issues/408#issuecomment-2286458473), [2](https://github.com/revk/ESP32-Faikout/issues/408#issuecomment-2280398582) |
-| `0x30` **`0x32`** `0x30` `0x30` | **2**       | [1](https://github.com/revk/ESP32-Faikout/issues/408#issuecomment-2282645474) |
-| `0x30` **`0x00`** `0x00` `0x00` | **0**       | [1](https://github.com/revk/ESP32-Faikout/issues/408#issuecomment-2302695309), [2](https://github.com/revk/ESP32-Faikout/issues/408#issuecomment-2313071951) |
+| Raw Response                   | Rectified     | Meaning              | Example |
+| ------------------------------ | ------------- | -------------------- | ------- |
+| G 8 0 `0x00` `0x00` `0x00`     | `   0`        | "0" (protocol v0)    | [1](https://github.com/revk/ESP32-Faikout/issues/408#issuecomment-2302695309), [2](https://github.com/revk/ESP32-Faikout/issues/408#issuecomment-2313071951) |
+| G 8 0 1 `0x00` `0x00`          | `  10`        | "10" (protocol v1)   | [1](https://github.com/revk/ESP32-Faikout/issues/700#issuecomment-3148657856) |
+| G 8 0 2 `0x00` `0x00`          | `  20`        | "20" (protocol v2)   | [1](https://github.com/revk/ESP32-Faikout/issues/408#issuecomment-2286458473), [2](https://github.com/revk/ESP32-Faikout/issues/408#issuecomment-2280398582) |
+| G 8 0 2 0 0                    | `0020`        | "20" (protocol v2+)  | [1](https://github.com/revk/ESP32-Faikout/issues/408#issuecomment-2282645474) |
+
+This command only reports real version number up to version 2.0. Protocol v3.0 froze F8 response to '0200' ASCII (which stands for v2) and superseded this command by [FY00](#fy00-command). Daikin controller distinguishes between protocol versions by probing for FY00 command, which is not recognized and returns NAK prior to v3.
 
 ### F9/G9
 Coarse indoor, outdoor temperature (℃), humidity (%)<br/>
