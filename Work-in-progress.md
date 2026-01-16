@@ -19,6 +19,7 @@ Note that factory and beta releases do not always contain all target types. If y
 - S21 humidity on some modules thanks to `hedgepigdaniel`.
 - New *description* field, used for page title, HA name, and MDNS instance.
 - ATE update to test LED using loop back.
+- Added a frost protection temp control
 
 ## 2025-12-31 Release
 
