@@ -20,6 +20,7 @@ Note that factory and beta releases do not always contain all target types. If y
 - New *description* field, used for page title, HA name, and MDNS instance.
 - ATE update to test LED using loop back.
 - Added a frost protection temp control
+- Fix web status showing loopback (was often showing offline0
 
 ## 2025-12-31 Release
 
