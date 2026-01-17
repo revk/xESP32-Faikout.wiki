@@ -4,7 +4,7 @@ Protocol version should be written with the [known version numbers](https://gith
 
 ## Known Model IDs (collected by users)
 
-| Indoor Model | Outdoor Model | Protocol version               | GC    | M     | V    | G2          | GK          | FY20 | Notes
+| Indoor Model | Outdoor Model | Protocol version               | GC    | M     | V    | G2          | GK          | GY20 | Notes
 |--------------|---------------|--------------------------------|-------|-------|------|-------------|-------------|------|-------
 | ATX20K2V1B   |               | 2                              | 0000  |       | 
 | FTXF20D5V1B  |               | 3.20                           | 135D  |       | 
