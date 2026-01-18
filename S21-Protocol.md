@@ -755,7 +755,7 @@ These don't seem to change across protocol versions, so version support is omitt
 | [link](#rxsx)           | RX   | SX    | Real target temperature           |                                             | "SX522+"      | 22.5°C  |
 | [link](#rasa-lowercase) | Ra   | Sa    | Outside temperature               |                                             | "Sa520+"      | 2.5°C   |
 | [link](#rbsb-lowercase) | Rb   | Sb    | Indoor unit "pull"                |                                             | "Sb700"       | 7/15    |
-| [link](#rdsd-lowercase) | Rd   | Sd    | Compressor frequency (measured)   |                                             | "Sd450"       | 540 rpm |
+| [link](#rdsd-lowercase) | Rd   | Sd    | Compressor frequency (measured)   |                                             | "Sd450"       | 54 Hz   |
 | [link](#rese-lowercase) | Re   | Se    | Indoor humidity                   |                                             | "Se970"       | 79% RH  |
 | [link](#rgsg-lowercase) | Rg   | Sg    | Compressor on/off                 |                                             | "Sg1"         | Online  |
 
@@ -881,10 +881,10 @@ Payload length: 3 characters
 Plain decimal number, ASCII in reverse order. Example: "300" would stand for 3. Represents how much this indoor unit currently "pulls" on the compressor. Ranges from 0-15 indicating no load through to maximum load, with a value determined by the difference between the target and indoor temperatures. The compressor uses this signal to determine its target operating frequency (documented in [service manuals][^ftxslv_service_freq]). Ressembles "Indoor frequency command signal", but always switches to "Sb900" during defrost.
 
 ### Rd/Sd <a name="rdsd-lowercase"></a>
-Outdoor unit compressor speed (RPM)<br/>
+Outdoor unit compressor frequency (Hz)<br/>
 Payload length: 3 characters
 
-Plain decimal number, ASCII in reverse order, divided by 10. Example: "560" would stand for 650 RPM.
+Plain decimal number, ASCII in reverse order. Example: "560" would stand for 65 Hertz. At least one unit returned 999 when unsupported.
 
 ### Re/Se <a name="rese-lowercase"></a>
 Indoor humidity (%)<br/>
