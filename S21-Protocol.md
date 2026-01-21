@@ -111,8 +111,22 @@ The following version numbers have been found to be recognized by BRP069B41: v0,
 > [!NOTE]
 > DJ and D7 commands aren't understood. DJ payload varies (saw also DJ2010 and DJ2030). It's unclear what it depends on. Maybe daytime after all ?
 
+### Unversionned protocol
+* **"F8" result:** NAK
+* **"FY00" result:** NAK
+* **Reported BRP069 protocol version:** TBD
+* Known models: [CDK\*\*HVE](https://github.com/asund/esphome-daikin-s21/pull/74#issuecomment-3322229115)
+* Supported R commands: RA, RB, RC, RD, RE, RF, RG, RH, RI, RK, RL, RM, RN, RW, RX, Ra, Rb, Rd, Re, Rg
+* Supported F commands: F1, F2, F3, F4, F5
+* Supported miscellaneous commands: A *(presumed)*, V
+* BRP069B41 startup sequence: TBD
+* BRP069B41 polling loop: F2 F1 F3 F4 F5
+* BRP069B41 sensor polling sequence: Rd RL RH RN RI Ra RX
+
+Similar to version 0, but does not support either protocol versionning commands (F8/FY00). Reports from the (so far) only unit shown to return this also showed that it did not support commands M or Rz\*\*. It also returned NAK on command RN, but that is most likely because it was a slim-duct unit with no fins or louvers.
+
 ### Protocol version 0
-* **"F8" result:** "G8 '0' 0x00 0x00 0x00
+* **"F8" result:** "G8" '0' 0x00 0x00 0x00
 * **"FY00" result:** NAK
 * **Reported BRP069 protocol version:** `pv=0,cpv=0,cpv_minor=00`
 * Known models: [FTXS\*\*L](https://github.com/revk/ESP32-Faikout/issues/408#issuecomment-2313256060), [FTXS\*\*G](https://github.com/revk/ESP32-Faikout/issues/408#issuecomment-2322853834)
@@ -123,8 +137,20 @@ The following version numbers have been found to be recognized by BRP069B41: v0,
 * BRP069B41 polling loop: F2 F1 F3 F4 F5 F8 [sensor]
 * BRP069B41 sensor polling sequence: TBD
 
+### Protocol version 1.0
+* **"F8" result:** "G8" '0' '1' 0x00 0x00
+* **"FY00" result:** NAK
+* **Reported BRP069 protocol version:** TBD
+* Known models: [FTXZ\*\*N](https://github.com/revk/ESP32-Faikout/issues/700#issuecomment-3152051577)
+* Supported R commands: RA, RB, RC, RD, RE, RF, RG, RH, RI, RK, RL, RM, RN, RW, RX, Ra, Rb, Rd, Re, Rg, Rz
+* Supported F commands: F1, F2, F3, F4, F5, F8, F9, FA, FB, FC
+* Supported miscellaneous commands: A, M, V
+* BRP068B41 startup sequence: TBD
+* BRP068B41 polling loop: TBD
+* BRP068B41 sensor polling sequence: TBD
+
 ### Protocol version 2.0
-* **"F8" result:** G8 '0' '2' 0x00 0x00
+* **"F8" result:** "G8" '0' '2' 0x00 0x00
 * **"FY00" result:** NAK
 * **Reported BRP069 protocol version:** `pv=2,cpv=2,cpv_minor=00`
 * Known models: ATX20K2VTB
@@ -146,7 +172,7 @@ If model code, returned by [FC](#fcgc) is '0000' (the case on ATX20KV1B), FY00 c
 * BRP069B41 polling loop: F2 F1 F3 F4 F5 F8 F9 F6 F7 FB FG FK FM FN FP FQ FS FT [sensor]
 * BRP069B41 sensor polling sequence: TBD
 
-### Protocol version 3.10
+### Protocol version 3.00 (alternate)
 * **"F8" result:** "G8 0200"
 * **"FY00" result:** "GY00 0030"
 * **Reported BRP069 protocol version:** `pv=3.00,cpv=3,cpv_minor=00`
@@ -154,6 +180,8 @@ If model code, returned by [FC](#fcgc) is '0000' (the case on ATX20KV1B), FY00 c
 * BRP069B41 startup sequence: F2 F1 F3 F4 F5 F8 F9 F6 F7 FB FG FK FM FN FP FQ FS FT FC FY00 FY10 FY20 M VS000M DJ4030
 * BRP069B41 polling loop: F2 F1 F3 F4 F5 F8 F9 F6 F7 FB FG FK FM FN FP FQ FS FT [sensor]
 * BRP069B41 sensor polling sequence: TBD
+
+The BRP069 uses a slightly different startup sequence when F8 returns "0200" instead of `'0' '2' 0x00 0x00` while FY00 returns "0030". No units using that protocol version have been found so far.
 
 ### Protocol version 3.20
 * **"F8" result:** "G8 0200"
