@@ -12,6 +12,9 @@ Note that factory and beta releases do not always contain all target types. If y
 
 ## 2026-01 Beta
 
+
+## 2026-01-21 Release
+
 - Exponential backoff on protocol errors trying different options.
 - Some library changes, and tweaks for C5 builds.
 - S21 Additional Wh (energy), now overing outside units, and inside heating and cooling.
@@ -20,7 +23,8 @@ Note that factory and beta releases do not always contain all target types. If y
 - New *description* field, used for page title, HA name, and MDNS instance.
 - ATE update to test LED using loop back.
 - Added a frost protection temp control
-- Fix web status showing loopback (was often showing offline0
+- Fix web status showing loopback (was often showing offline
+- try to improve web socket issues, not a lot of luck, safari being special
 
 ## 2025-12-31 Release
 
