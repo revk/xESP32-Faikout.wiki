@@ -1,10 +1,20 @@
 Please update this if you use the Faikin and find it works with your model.
 
-The code should work with a `BRP069B41`, `BRP069C41`, or similar WiFi modules work connecting to `S21` or `X50` ports.
+The code should work with a ` `, `BRP069C41`, or similar WiFi modules work connecting to `S21` or `X50` ports.
 
 Mostly models will be `S21` unless otherwise specified. Please do add more detail if you can, or ask in a discussion.
 
 Current [Amazon listing (UK)](https://www.amazon.co.uk/dp/B0C2ZYXNYQ) and [Faikin Australia](https://www.faikin.au/products/faikin-wifi-controller) are the the models that support 5V working on Tx and Rx.
+
+## **VRV and VRF systems**
+VRV/VRF systems are commercial-grade “variable refrigerant flow” setups where one outdoor unit can run many indoor units. Not all multi-split or multi-head systems are VRV/VRF, so advice is to check. 
+
+Faikin is not currently compatible with VRV/VRF systems.
+
+VRV/VRF systems have been observed in apartments/condos also with shared outdoor equipment. They can often be identified by a blue “VRV” sticker on the outdoor unit. Some indoor units may look the same and have the same model numbers as standard split systems, but use a different communication system in a VRV/VRF setup.
+
+## **OEM WiFi adapters BRP069C41 and similar** (BRP069xxx series)
+Some split systems (common in Europe, but seen elsewhere) come from the factory with a BRP069B41-style OEM Wi-Fi adaptor board already fitted, even if the actual Wi-Fi module is missing. If that adaptor board is present, you can connect Faikin using an S21 Type A cable, or remove/bypass it and plug directly into the indoor unit’s S403 socket using a Type D or Type E cable.
 
 # Connector
 
