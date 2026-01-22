@@ -11,7 +11,7 @@ There are multiple ways to connect to the Faikin module to your Air-Con.
 
 * `S21` is the primary method of connecting to the Faikin. 
 * `X403` is similar to 'S21' but is not electrically isolated.
-* `X50A` requires another connector 'S35' for power.
+* `X50A` requires another connector `XS3A` for power.
 * `CN_WIRED` is the latest supported connector.
 
 # `S21` Connector
