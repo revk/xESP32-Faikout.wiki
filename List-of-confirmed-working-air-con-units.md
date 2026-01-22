@@ -14,7 +14,7 @@ Faikin is not currently compatible with VRV/VRF systems.
 VRV/VRF systems have been observed in apartments/condos also with shared outdoor equipment. They can often be identified by a blue “VRV” sticker on the outdoor unit. Some indoor units may look the same and have the same model numbers as standard split systems, but use a different communication system in a VRV/VRF setup.
 
 ## **OEM WiFi adapters BRP069C41 and similar** (BRP069xxx series)
-Some split systems (common in Europe, but seen elsewhere) come from the factory with a BRP069B41-style OEM Wi-Fi adaptor board already fitted, even if the actual Wi-Fi module is missing. If that adaptor board is present, you can connect Faikin using an S21 Type A cable, or remove/bypass it and plug directly into the indoor unit’s S403 socket using a Type D or Type E cable.
+Some split systems (common in Europe, but seen elsewhere) come from the factory with a `BRP069B41` style OEM Wi-Fi adaptor board already fitted, even if the actual Wi-Fi module is missing. If that adaptor board is present, you can connect Faikin using an `S21` Type A cable, or remove/bypass it and plug directly into the indoor unit’s `S403` socket using a Type D or Type E cable.
 
 # Connector
 
