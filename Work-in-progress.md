@@ -12,6 +12,7 @@ Note that factory and beta releases do not always contain all target types. If y
 
 ## 2026-01 Beta
 
+- setting to disable humidity
 
 ## 2026-01-21 Release
 
