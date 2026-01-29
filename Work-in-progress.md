@@ -13,6 +13,7 @@ Note that factory and beta releases do not always contain all target types. If y
 ## 2026-01 Beta
 
 - setting to disable humidity
+- Consider invalid `FFFF` values in `GU` response
 
 ## 2026-01-21 Release
 
