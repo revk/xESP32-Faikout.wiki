@@ -3,9 +3,7 @@ The "S21 protocol" is the name given to the serial protocol used by Daikin indoo
 Commercial and multi-split units, like the Daikin VRV, SkyAir or Altherma lines, will usually use the [P1P2 protocol](https://github.com/Arnold-n/P1P2MQTT/blob/main/doc/PhysicalFormat/README.md) instead, while ducted HVAC units (called "Unitary" by Daikin One) likely have their own different protocol.
 
 ## Data Packets
-The data is a simple 8-bit serial at 2400 baud, even parity, two stop bits.
-
-The packet format uses ASCII a lot, and each packet starts with STX (`0x02`), ends with ETX (`0x03`) and gets an ACK (`0x06`) response. Very crude.
+The data is a simple 8-bit serial at 2400 baud, even parity, two stop bits. The packet format uses ASCII a lot, and each packet starts with STX (`0x02`), ends with ETX (`0x03`) and gets an ACK (`0x06`) response. All communication is driven externally. There's no unsolicited output from the unit itself, it's purely polled. Very crude.
 
 **Packet format (example request from host)**
 
@@ -41,9 +39,7 @@ For read requests, the unit will then reply with the requested data:
 | ---- | ----------------- |
 | `06` | Ack               |
 
-Since certain bytes have special meaning, they cannot be present in data payload. These bytes include: `02`(STX), `03`(ETX), `06`(ACK), `0A`, `15`(NAK). In order to prevent these values from appearing in data stream, Daikin adds some bits, which we call "shield bits" below. Most often these constitute a value of 0x30, which is ASCII for '0'. Therefore in many cases (but not all) data bytes can also be interpreted as valid ASCII.
-
-This extends to the checksum. When the calculated checksum is `02` (STX), `03` (ETX) or `06` (ACK), 2 is added to encode the value on the wire instead, resulting in these being transmitted as `04` (EOT), `05` (ENQ), or `08` (BS) respectively.
+Since certain bytes have special meaning, they cannot be present in data payload. These bytes include: `02`(STX), `03`(ETX), `06`(ACK), `0A`, `15`(NAK). In order to prevent these values from appearing in data stream, Daikin adds some bits, which we call "shield bits" below. Most often these constitute a value of 0x30, which is ASCII for '0'. Therefore in many cases (but not all) data bytes can also be interpreted as valid ASCII. This extends to the checksum. When the calculated checksum is `02` (STX), `03` (ETX), `06` (ACK) or `15` (NAK), 2 is added to encode the value on the wire instead, resulting in these being transmitted as `04` (EOT), `05` (ENQ), `08` (BS) or `17` (ETB), respectively.
 
 ## Testing S21 commands with Faikout
 
