@@ -1038,6 +1038,15 @@ This command is only polled once. BRP069B41 controller also polls this command, 
 
 On v0 units, this is treated like a normal "V" command.
 
+## Open Questions
+
+* No method has been identified yet for reading the [current error code](http://4ae617e62d.nxcli.net/content/assets/DOC/Malfunction-Code-Chart-001.pdf). The protocol has to support this in some way, because Daikin's own wired S21 remote control (BRC073/BRC81A1, not to be confused with the "NAV controller"/BRC1E73, which uses P1P2) is able to detect a non-zero error code and display it. See [issue #569](https://github.com/revk/ESP32-Faikout/issues/569).
+    * The wired remote also reports "MODE CONFLICT" for multizone systems in invalid configurations, like heating and cooling at the same time. This is not an error code, but has also not been found.
+* The state of the "intelligent eye" motion sensor isn't reported by any of the identified commands. It is often possible to compare the setpoint (RC/SC) and target temperature (RX/GX) to indirectly determine whether or not movement has been detected recently, but even as a workaround, it's rather brittle. See [issue #788](https://github.com/revk/ESP32-Faikout/issues/788).
+* Reading the indoor unit action, to determine whether it is defrosting, idle, currently heating/cooling, etc., is not well understood enough to be implemented. Commands RzB2 and RzC3 work on some units, but not all of them, and unsupported `Rz**` commands have the unfortunate quirk of returning garbage data instead of NAK. Something more robust would be desirable, but no other commands so far seem to report that kind of information, and neither the wired remote nor the wireless adapter seem to check for this (only the P1P2 controllers like the Madoka and NAV controller seem to report "Standby" during preheating or defrost). See [issue #556](https://github.com/revk/ESP32-Faikout/issues/556).
+* Overriding the measured room temperature value with data from an external sensor is a desired feature, but whether or not that's possible is still unclear. The S21 wired remote merely displays the reported value from the indoor unit, and has no temperature sensor of its own.
+
+
 [^ftxslv_service_man]: https://www.daikinac.com/content/assets/DOC/ServiceManuals/SiUS091133-FTXS-LFDXS-L-Inverter-Pair-Service-Manual.pdf#page=38
 [^ftxslv_service_freq]: https://www.daikinac.com/content/assets/DOC/ServiceManuals/SiUS091133-FTXS-LFDXS-L-Inverter-Pair-Service-Manual.pdf#page=53
 [^3-min-standby]: https://www.daikinac.com/content/assets/DOC/ServiceManuals/SiUS091133-FTXS-LFDXS-L-Inverter-Pair-Service-Manual.pdf#page=55
