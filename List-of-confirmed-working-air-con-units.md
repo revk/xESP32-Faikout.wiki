@@ -257,3 +257,37 @@ See [Wiring](https://github.com/revk/ESP32-Faikin/wiki/Wiring).
 |FBQ205BA|Blue X50A is inactive|
 |FNBQ205AAD|Blue X50A is inactive|
 |FNBQ205BA|Blue X50A is inactive|
+|FDMG100BV1S|No compatible ports|
+|FDMG125BV1S|No compatible ports|
+|FDMG140BV1S|No compatible ports|
+|FDY100FV1A (till 0110299)|No compatible ports|
+|FDY125FV1B (till 1020203)|No compatible ports|
+|FDY140FV1 (till 1020543)|No compatible ports|
+|FDY45FV1 (till 0050242)|No compatible ports|
+|FDY60FV1A (till 0110640)|No compatible ports|
+|FDY71FV1A (till 1010677)|No compatible ports|
+|FDY90FV1 (till 0110640)|No compatible ports|
+|FDYM04FAV1|No compatible ports|
+|FDYM04FAVAL|No compatible ports|
+|FDYM05FAV1|No compatible ports|
+|FDYM05FAVAL|No compatible ports|
+|FDYM06FAV1|No compatible ports|
+|FDYM06FAV1S|No compatible ports|
+|FDYM06FAVAL|No compatible ports|
+|FDY100FV1A (from 0110300)|No compatible ports|
+|FDY100KFV1|No compatible ports|
+|FDY100LV1|No compatible ports|
+|FDY125FV1B (from 1020204)|No compatible ports|
+|FDY125KFV1|No compatible ports|
+|FDY125LV1|No compatible ports|
+|FDY140FV1 (from 1020544)|No compatible ports|
+|FDY160KFV1|No compatible ports|
+|FDY160LV1|No compatible ports|
+|FDY200LV1|No compatible ports|
+|FDY250LV1|No compatible ports|
+|FDY45FV1 (from 0050243)|No compatible ports|
+|FDY60FV1A (from 0110641)|No compatible ports|
+|FDY71FV1A (from 1010678)|No compatible ports|
+|FDY71KFV1|No compatible ports|
+|FDY71LV1|No compatible ports|
+|FDY90FV1 (from 0110641)|No compatible ports|
