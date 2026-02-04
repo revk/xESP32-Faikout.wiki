@@ -1,9 +1,9 @@
-The "S21 protocol" is the name given to the serial protocol used by Daikin indoor units over what the service manual calls the "HA connector" (which corresponds to [header S21](https://github.com/revk/ESP32-Faikout/wiki/Wiring) on most boards), used to connect wired thermostats and Wi-Fi controllers to residential mini-split installations. It was reverse engineered by inspecting the flows going between indoor air conditioning units and the standard wifi controllers, as well as by [sending arbitrary queries](https://github.com/revk/ESP32-Faikout/blob/main/Manuals/Advanced.md) to see how the unit reacts or how the results change over time. This is an older protocol, but one which there is some documentation on the Internet.
+The "S21 protocol" or officially "Daikin proprietary S21 protocol" is a serial protocol used by a wide range of Daikin indoor units over what the service manual calls the "HA connector" (which corresponds to [header S21](https://github.com/revk/ESP32-Faikout/wiki/Wiring) on most boards, and less often header S403), used to connect wired thermostats and Wi-Fi controllers to residential mini-split installations. No official documentation is publically available, so it is being reverse engineered by inspecting the flows going between indoor air conditioning units and the standard wifi controllers, as well as by [sending arbitrary queries](https://github.com/revk/ESP32-Faikout/blob/main/Manuals/Advanced.md) to see how the unit reacts or how the results change over time.
 
-Commercial and multi-split units, like the Daikin VRV, SkyAir or Altherma lines, will usually use the [P1P2 protocol](https://github.com/Arnold-n/P1P2MQTT/blob/main/doc/PhysicalFormat/README.md) instead, while ducted HVAC units (called "Unitary" by Daikin One) likely have their own different protocol.
+Commercial and multi-split units, like the Daikin VRV, SkyAir or Altherma lines, will usually use the [P1P2 protocol](https://github.com/Arnold-n/P1P2MQTT/blob/main/doc/PhysicalFormat/README.md) instead, while ducted HVAC units (called "Unitary" by Daikin One) likely have their own different protocol. Faikout also supports the serial protocols sent over ports X50A and CN_WIRED, though these are very different from S21, and little if any information found here applies to these other two protocols.
 
 ## Data Packets
-The data is a simple 8-bit serial at 2400 baud, even parity, two stop bits. The packet format uses ASCII a lot, and each packet starts with STX (`0x02`), ends with ETX (`0x03`) and gets an ACK (`0x06`) response. All communication is driven externally. There's no unsolicited output from the unit itself, it's purely polled. Very crude.
+The data is a simple 8-bit serial at 2400 baud, even parity, two stop bits. The packet format uses ASCII a lot, and each packet starts with STX (`0x02`), ends with ETX (`0x03`) and gets an ACK (`0x06`) response. All communication is driven externally. There's no unsolicited output from the unit itself, it's purely polled.
 
 **Packet format (example request from host)**
 
@@ -39,11 +39,11 @@ For read requests, the unit will then reply with the requested data:
 | ---- | ----------------- |
 | `06` | Ack               |
 
-Since certain bytes have special meaning, they cannot be present in data payload. These bytes include: `02`(STX), `03`(ETX), `06`(ACK), `0A`, `15`(NAK). In order to prevent these values from appearing in data stream, Daikin adds some bits, which we call "shield bits" below. Most often these constitute a value of 0x30, which is ASCII for '0'. Therefore in many cases (but not all) data bytes can also be interpreted as valid ASCII. This extends to the checksum. When the calculated checksum is `02` (STX), `03` (ETX), `06` (ACK) or `15` (NAK), 2 is added to encode the value on the wire instead, resulting in these being transmitted as `04` (EOT), `05` (ENQ), `08` (BS) or `17` (ETB), respectively.
+Since certain bytes have special meaning, they cannot be present in data payload. These bytes include: `02`(STX), `03`(ETX), `06`(ACK), `0A`, `15`(NAK). This extends to the checksum. When the calculated checksum is `02` (STX), `03` (ETX), `06` (ACK) or `15` (NAK), 2 is added to encode the value on the wire instead, resulting in these being transmitted as `04` (EOT), `05` (ENQ), `08` (BS) or `17` (ETB), respectively. Most bitfields also have the upper bits remain in a static pattern (usually `0b0011_xxxx`/`0x30`, which is ASCII for '0'), which is likely to prevent these 4 special byte values from appearing in data stream, and are refered to as "shield bits" below. This has the added benefit of of making most data payloads be decodable as printable ASCII.
 
 ## Testing S21 commands with Faikout
 
-The easiest way to probe the S21 pins is to use Faikout's `command/myFaikoutUnit/send` MQTT command (which will require that you have your units connected to an MQTT broker already, like people usually do with Home Assistant). That command takes a payload of either a single plain text ASCII command (such as `D113BA`) or a JSON array of commands to run in order (such as `["D113BA", "F1", "RC", "RG"]`). In response, Faikout will send the debug output of each command over the `info/faikout-salon/tx` and `info/faikout-salon/rx` topics (which can be subscribed together as `info/myFaikoutUnit/#`).
+The easiest way to probe the S21 pins is to use Faikout's `command/myFaikoutUnit/send` MQTT command (which will require that you have your units connected to an MQTT broker already, like people usually do with Home Assistant). That command takes a payload of either a single plain text ASCII command (such as `D113BA`) or a JSON array of commands to run in order (such as `["D113BA", "F1", "RC", "RG"]`). In response, Faikout will send the debug output of each command over the `info/myFaikoutUnit/tx` and `info/myFaikoutUnit/rx` topics (which can be subscribed together as `info/myFaikoutUnit/#`).
 
 ```
 Topic: info/myFaikoutUnit/tx
@@ -80,11 +80,9 @@ Topic: info/myFaikoutUnit/rx
 > [!WARNING]
 > This page documents current knowledge of how the protocol works, but a lot of what these commands do and mean is still unknown.
 
-Majority of command codes consist of two characters. However this rule has exceptions:
-* FUxx, FYxx - v3 protocol commands with extended 4-character codes
-* M - 1-character code, probably obsolete, but Daikin controllers still query it .
+The "core" of the S21 protocol consists mostly of commands which are two alphanumerical characters long. A number of 4-character "extension commands" (like FY\*\* or Rz\*\*) also exist, and newer versions of the protocol tend to mostly add features through these. The way these extension commands are distributed suggests that the two "extension code" characters are meant to be read backwards, such that "FY71" is actually $FY_{17}$.
 
-Most commands have no request payload, apart from F/U which is seen with strings `02` and `04`.
+There are also a handful of "single letter" commands, like A, M and V. Little is known about these, and some might be only kept for legacy support.
 
 ## Protocol Versions
 There appear to be different versions of the S21 protocol supported by different units. The protocol version appears to determine which commands a unit is known to respond to, and official controllers will alter their behavior based version probing. The list of supported R commands doesn't seem to vary across versions.
