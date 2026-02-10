@@ -14,6 +14,7 @@ Note that factory and beta releases do not always contain all target types. If y
 
 - setting to disable humidity
 - Consider invalid `FFFF` values in `GU` response
+- Additional note on settings/Faikout say if HA config has been sent
 
 ## 2026-01-21 Release
 
