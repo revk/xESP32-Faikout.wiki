@@ -139,7 +139,6 @@ See [Wiring](https://github.com/revk/ESP32-Faikin/wiki/Wiring).
 |FTKS35DVMT| Wall-Mount | Old Model(2005)|
 |FBQ50C7VEB| Concealed Ceiling Unit | Uses X50 port |
 |FBQ100C7VEB| Concealed Ceiling Unit | Uses X50A port & X35A (type F cable on faikin.au) |
-|FTXS71LVMA| |S21 Connector present, I used 4 F-F jumper leads between main board and faikin. |
 |FTXA20C2V1BW <br> FTXA25C2V1BW <br> FTXA35C2V1BW <br> FTXA42C2V1BW <br> FTXA50C2V1BW <br> FTXTA30C2V1BW <br/> FTXA20A2V1BW| Stylish |New S21 PA Connector, needs [Type B cable](https://www.faikin.au/products/type-b-faikin-and-cable). Using I2C temperature and humidity sensor.|
 |CTXM15R| Perfera 2021 | S21 Connector present, used 1x 5016537, 1x EKRS21. fits perfectly in place of the original Wi-Fi module |
 |FTXM20R| Perfera 2021 | S21 Connector present, used 1x 5016537, 1x EKRS21. fits perfectly in place of the original Wi-Fi module |
