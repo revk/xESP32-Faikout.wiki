@@ -5,6 +5,18 @@ This is somewhere to collect comments and advice on wiring, leads, plugs/sockets
 
 There are some pre-made cables available through [Faikin Australia](https://faikin.au).
 
+There are currently seven known connector combinations. For convenience, these have been labelled Type A through Type G (the lettering is arbitrary and not meaningful).
+
+If you’d like to make your own cables, here are the technical drawings (by Andrew, Faikin Australia):
+
+[Type A](https://drive.google.com/file/d/1LUryJVU2y0JoXZiptCUOuBOrWEKshucM/view?usp=sharing) <br>
+[Type B](https://drive.google.com/file/d/1-oiA2pGbe1bD7iaTmuvDjmh3kIMH3cB6/view?usp=sharing) <br>
+[Type C](https://drive.google.com/file/d/1gwgos7vhbKp-dVMleIILjRz3ga8MXsMT/view?usp=sharing) <br>
+[Type D](https://drive.google.com/file/d/1jaqPB3MfL3h5n_Ec0-rhEbT_sRJEDx5D/view?usp=sharing) <br>
+[Type E](https://drive.google.com/file/d/1L7hQev3HLfo-cQ2voWMAdhgBqaZ_iY_Q/view?usp=sharing) <br>
+[Type F](https://drive.google.com/file/d/1ZkDOrq_2vA9A-TSNRkrLmCmE-DZ57tvK/view?usp=sharing) <br>
+[Type G](https://drive.google.com/file/d/1gFStc_YPgbvBbJal_Qi4_m0wkA-yg0Tt/view?usp=sharing) <br>
+
 # Connecting 
 
 There are multiple ways to connect to the Faikin module to your Air-Con.
