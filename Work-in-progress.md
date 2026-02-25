@@ -17,6 +17,7 @@ Note that factory and beta releases do not always contain all target types. If y
 - Additional note on settings/Faikout say if HA config has been sent
 - Changed S21 poll online/offline logic to handle units that do not like some messages
 - HA LED setting control (on `hawitches`)
+- Fix bug in recent beta that unsupported messages caused a crash (to upgrade, power Faikout not connected to aircon and then upgrade)
 
 ## 2026-01-21 Release
 
