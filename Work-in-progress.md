@@ -18,7 +18,7 @@ Note that factory and beta releases do not always contain all target types. If y
 - Changed S21 poll online/offline logic to handle units that do not like some messages
 - HA LED setting control (on `hawitches`)
 - Fix bug in recent beta that unsupported messages caused a crash (to upgrade, power Faikout not connected to aircon and then upgrade)
-- Additional debug on mqtt `state` message for https
+- Improve reporting of HVAC action to HA when using remove sensor and manually overriding mode
 
 ## 2026-01-21 Release
 
